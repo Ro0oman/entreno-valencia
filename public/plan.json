@@ -1,0 +1,115 @@
+{
+  "actualizado": "2026-12-09T12:30:00+01:00",
+  "aviso": "Martes y domingo se corre. El resto de la semana, boxeo, fuerza y bici.",
+  "inicio": "2026-12-09",
+
+  "objetivos": [
+    {
+      "fecha": "2027-01-10",
+      "hora": "09:30",
+      "nombre": "10K Valencia Ibercaja by Kiprun",
+      "corto": "10K",
+      "lugar": "Paseo de la Alameda",
+      "meta": "52-53 min",
+      "estado": "confirmada"
+    },
+    {
+      "fecha": "2027-02-14",
+      "nombre": "Media Maratón Ciutat de Torrent",
+      "corto": "Media",
+      "lugar": "Ciutat de l'Esport, Parc Central",
+      "estado": "por decidir",
+      "nota": "Fecha sin confirmar (en 2026 fue el 15 feb). Se decide después del 10K."
+    }
+  ],
+
+  "semanaTipo": {
+    "lunes": [
+      { "tipo": "fuerza", "titulo": "Fuerza B", "detalle": "Pierna + ejercicios del fisio. 30-45 min, sin ir al fallo." }
+    ],
+    "martes": [
+      { "tipo": "carrera", "titulo": "Rodaje fácil", "detalle": "30-40 min suaves. Si el pulso se sale del rango, frena.", "pulso": "145-162" }
+    ],
+    "miercoles": [
+      { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00" }
+    ],
+    "jueves": [
+      { "tipo": "flexible", "titulo": "Día libre", "detalle": "Rodillo suave, Fuerza A o descanso. Elige según cómo estés." }
+    ],
+    "viernes": [
+      { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00" }
+    ],
+    "sabado": [
+      { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00" }
+    ],
+    "domingo": [
+      { "tipo": "carrera", "titulo": "Tirada", "detalle": "Rodaje largo y suave.", "pulso": "145-162" }
+    ]
+  },
+
+  "dias": {
+    "2026-12-01": { "sesiones": [ { "tipo": "boxeo", "titulo": "Boxeo", "estado": "hecho", "dato": "58 min · 121 ppm" } ] },
+    "2026-12-04": { "sesiones": [ { "tipo": "boxeo", "titulo": "Boxeo", "estado": "hecho", "dato": "64 min · 125 ppm" } ] },
+    "2026-12-05": { "sesiones": [ { "tipo": "boxeo", "titulo": "Boxeo", "estado": "hecho", "dato": "66 min · 140 ppm" } ] },
+    "2026-12-07": { "sesiones": [ { "tipo": "boxeo", "titulo": "Boxeo", "estado": "hecho", "dato": "77 min · 136 ppm" } ] },
+    "2026-12-08": { "sesiones": [ { "tipo": "bici", "titulo": "Bici", "estado": "hecho", "dato": "26,4 km · 1h11 · 169 ppm" } ] },
+
+    "2026-12-13": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Tirada 6 km", "detalle": "Vuelves a correr: fácil de verdad.", "pulso": "145-162" }
+    ] },
+    "2026-12-20": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Tirada 7 km", "detalle": "Suave de principio a fin.", "pulso": "145-162" }
+    ] },
+    "2026-12-27": { "sesiones": [
+      { "tipo": "carrera", "titulo": "8 km con ritmo 10K", "detalle": "2 km suaves + 3 × 1 km a ~5:15/km (2 min trotando entre medias) + suave hasta completar 8 km." }
+    ] },
+    "2027-01-03": { "sesiones": [
+      { "tipo": "carrera", "titulo": "7 km con ritmo 10K", "detalle": "Último toque de ritmo: 3 km suaves + 2 km a ~5:15/km + 2 km suaves." }
+    ] },
+
+    "2027-01-04": {
+      "sesiones": [ { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." } ],
+      "nota": "Semana de carrera: se baja la carga."
+    },
+    "2027-01-05": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Rodaje corto", "detalle": "25-30 min suaves + 4 rectas de 20 s, sueltas.", "pulso": "145-162" }
+    ] },
+    "2027-01-07": { "sesiones": [
+      { "tipo": "descanso", "titulo": "Descanso", "detalle": "Semana de carrera: nada de nada." }
+    ] },
+    "2027-01-08": { "sesiones": [
+      { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Técnica y poco más. No te vacíes." }
+    ] },
+    "2027-01-09": { "sesiones": [
+      { "tipo": "descanso", "titulo": "Sin boxeo", "detalle": "Mañana corres. Como mucho, 15 min de trote + 3 rectas." }
+    ] },
+    "2027-01-10": { "sesiones": [
+      { "tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. Objetivo 52-53 min: sal a ~5:15/km y no te emociones el primer km." }
+    ] },
+    "2027-01-11": { "sesiones": [
+      { "tipo": "descanso", "titulo": "Recuperar", "detalle": "Sin fuerza. Como mucho, los ejercicios del fisio." }
+    ] },
+    "2027-01-12": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Rodaje muy suave", "detalle": "20-30 min para soltar piernas.", "pulso": "145-162" }
+    ] },
+
+    "2027-01-17": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Tirada 10 km", "detalle": "Solo si vas a la media. Suave.", "pulso": "145-162", "provisional": true }
+    ] },
+    "2027-01-24": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Tirada 12 km", "detalle": "Solo si vas a la media. Suave.", "pulso": "145-162", "provisional": true }
+    ] },
+    "2027-01-31": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Tirada 15 km", "detalle": "Solo si vas a la media. La más larga del bloque.", "pulso": "145-162", "provisional": true }
+    ] },
+    "2027-02-07": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Tirada 10 km", "detalle": "Solo si vas a la media. Empiezas a bajar.", "pulso": "145-162", "provisional": true }
+    ] },
+    "2027-02-13": { "sesiones": [
+      { "tipo": "descanso", "titulo": "Sin boxeo", "detalle": "Si vas a la media, mañana corres.", "provisional": true }
+    ] },
+    "2027-02-14": { "sesiones": [
+      { "tipo": "objetivo", "titulo": "Media Maratón Ciutat de Torrent", "corto": "21K", "detalle": "Por decidir, y fecha sin confirmar.", "provisional": true }
+    ] }
+  }
+}

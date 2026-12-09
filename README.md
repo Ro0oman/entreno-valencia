@@ -1,176 +1,102 @@
 # entreno-valencia
 
-Panel de entrenamiento para la **Maratón de Valencia, 6 dic 2026 — objetivo sub-4h**.
+Calendario de entrenamiento de Roman: qué toca **hoy**, **mañana**, la semana y el mes,
+y la cuenta atrás a las carreras. Vive en **https://entreno.romandev.app**.
 
-Dos vistas:
-- **Hoy** — qué toca, el pulso objetivo y dos o tres notas. Nada más.
-- **Progreso** — días restantes, ritmo a 148-162 ppm (la métrica que decide el sub-4h) y km/semana contra lo previsto.
+Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`**.
 
-Sin dependencias más allá de Express. Sin base de datos. Los datos son un JSON en un volumen.
+---
+
+## Cómo se actualiza
+
+1. Roman le dice a Claude en el chat cómo está o qué cambia ("hoy no puedo ir a boxeo",
+   "me duele el gemelo", "muévelo al jueves").
+2. Claude edita `public/plan.json`, cambia `actualizado` y hace commit + push a `main`.
+3. La web lo ve sola:
+   - lee `plan.json` del propio servidor **y** de `raw.githubusercontent.com` a la vez,
+     y se queda con el que tenga el `actualizado` más reciente;
+   - así, aunque Coolify tarde en redesplegar (o no tenga el auto-deploy activado),
+     el cambio aparece en unos 5 minutos, que es lo que cachea GitHub;
+   - al volver a abrir la pestaña recarga el plan y recalcula qué día es.
+
+---
+
+## `plan.json`
+
+```jsonc
+{
+  "actualizado": "2026-12-09T12:30:00+01:00", // súbelo en cada cambio: decide qué copia gana
+  "aviso": "Texto corto arriba del todo (opcional)",
+  "inicio": "2026-12-09",          // desde aquí se aplica la semana tipo
+  "fin": "2027-06-30",             // opcional
+
+  "objetivos": [                   // carreras: cuenta atrás y lista
+    { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia…", "corto": "10K",
+      "lugar": "…", "meta": "52-53 min", "estado": "confirmada" }
+  ],
+
+  "semanaTipo": {                  // lunes, martes, miercoles, jueves, viernes, sabado, domingo
+    "miercoles": [ { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "…" } ]
+  },
+
+  "dias": {                        // lo que cambia un día concreto
+    "2026-12-13": {
+      "sesiones": [ { "tipo": "carrera", "titulo": "Tirada 6 km", "pulso": "145-162" } ],
+      "nota": "Nota del entrenador para ese día",
+      "registro": "Lo que Roman contó ese día (cansado, molestias…)"
+    }
+  }
+}
+```
+
+**Precedencia de un día:** si `dias[fecha]` trae `sesiones`, mandan esas (aunque sea `[]`,
+que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se muestran siempre.
+
+**Campos de una sesión:**
+
+| Campo | Para qué |
+|---|---|
+| `tipo` | `carrera` · `boxeo` · `fuerza` · `bici` · `flexible` · `descanso` · `objetivo` · `otro` |
+| `titulo` | Lo que se lee en grande |
+| `detalle` | Instrucciones |
+| `hora` | `"18:00"` |
+| `pulso` | `"145-162"` (se pinta en ppm) |
+| `corto` | Abreviatura en el calendario para `objetivo` (`"10K"`) |
+| `provisional` | `true` → se pinta con borde discontinuo |
+| `estado` | `"hecho"` · `"saltado"` |
+| `dato` | Lo que salió (`"26,4 km · 1h11 · 169 ppm"`) |
+
+Antes de hacer push: `node -e "JSON.parse(require('fs').readFileSync('public/plan.json'))"`.
 
 ---
 
 ## Estructura
 
 ```
-server.js             API + servidor estático
-public/plan.js        ← EL PLAN. El archivo que tocas para cambiar entrenos.
-public/coros-plan.js  Volcado del plan de maratón de COROS (generado, no se edita)
-public/hechos.js      Sesiones ya corridas, importadas de COROS (generado)
-public/app.js         Lógica del frontend
+server.js          Express: estáticos + cabeceras + /salud
+public/plan.json   ← EL PLAN
+public/app.js      Calendario (sin dependencias)
 public/index.html
 public/styles.css
 Dockerfile
-data/                 Volumen persistente (gitignored)
 ```
 
-El plan va en dos mitades:
-
-| Tramo | Dónde vive | Quién manda |
-|---|---|---|
-| 13 jul → 16 ago | `plan.js` → `BASE` | Escrito a mano |
-| 17 ago → 6 dic | `coros-plan.js` → `AGENDA` | COROS, volcado del conector |
-
-`plan.js` traduce el volcado a fichas y le superpone lo que COROS no sabe: la
-pliometría opcional y el afinado de la última semana.
-
-> **Fuerza A y parque de barras: retirados el 16 ago 2026.** Roman deja de
-> hacerlos. La única fuerza del calendario es la que trae el plan de COROS, y
-> de esa el conector solo da la duración: los ejercicios están en la app de
-> COROS. Los bloques `fuerzaA()`, `FUERZA_B` y `parque()` siguen en `plan.js`
-> porque la fase base (julio-agosto) los usa y esa parte es histórico.
-
 ---
 
-## Desplegar en Coolify
+## Coolify
 
-1. **Sube el repo a GitHub** (ver más abajo).
+Mismo despliegue que antes: **Build Pack** `Dockerfile`, **puerto** `3000`, dominio
+`https://entreno.romandev.app`. Ya no hacen falta `APP_PIN`, `SESSION_SECRET` ni el
+volumen `/app/data` (se pueden dejar; no molestan).
 
-2. En Coolify: **+ New → Application → Public/Private Repository**, apuntando a este repo.
+Para que cada push redespliegue solo: en la app de Coolify, **Advanced → Auto Deploy**
+activado, con el webhook de GitHub o la GitHub App de Coolify conectada al repo.
 
-3. **Build Pack:** `Dockerfile`.
-
-4. **Port:** `3000`.
-
-5. **Environment variables:**
-
-   | Variable | Valor |
-   |---|---|
-   | `APP_PIN` | Tu PIN. Ponlo largo, no `1234`. |
-   | `SESSION_SECRET` | `openssl rand -hex 32` |
-
-6. **Persistent Storage → Add volume:**
-
-   | Campo | Valor |
-   |---|---|
-   | Name | `entreno-data` |
-   | Destination Path | `/app/data` |
-
-   > ⚠️ Sin este volumen, cada despliegue borra tus sesiones. No te lo saltes.
-
-7. **Domains:** `https://entreno.romandev.app`
-   (crea antes el registro DNS `A` de `entreno` → la IP del servidor). Coolify pide el certificado a Let's Encrypt solo.
-
-8. **Deploy.**
-
-Comprobación: `curl https://entreno.romandev.app/salud` → `{"ok":true,"sesiones":0}`
-
----
+Comprobación: `curl https://entreno.romandev.app/salud` → `{"ok":true}`
 
 ## Local
 
 ```bash
 npm install
-cp .env.example .env      # rellena APP_PIN y SESSION_SECRET
-APP_PIN=1234 SESSION_SECRET=loquesea DATA_DIR=./data npm run dev
-# → http://localhost:3000
+npm run dev      # → http://localhost:3000
 ```
-
----
-
-## Subir a GitHub
-
-```bash
-cd entreno-valencia
-git init -b main
-git add .
-git commit -m "Panel de entrenamiento: fase base + pliometría"
-
-gh repo create entreno-valencia --private --source=. --push
-# o, a mano:
-# git remote add origin git@github.com:TU_USUARIO/entreno-valencia.git
-# git push -u origin main
-```
-
-`data/` y `.env` están en `.gitignore`. Que sigan ahí.
-
----
-
-## API
-
-| Método | Ruta | Qué hace |
-|---|---|---|
-| `POST` | `/api/login` | `{pin}` → `{token}` |
-| `GET` | `/api/sesiones` | Todas las sesiones |
-| `POST` | `/api/sesiones` | `{date, km, hr, pace}`. Una por día: si repites fecha, se sobrescribe. |
-| `DELETE` | `/api/sesiones/:date` | Borra la de ese día |
-| `GET` | `/salud` | Healthcheck |
-
-`pace` va en **segundos por km** (6:45/km = 405).
-
-Auth: token HMAC en `Authorization: Bearer`. Es un PIN para un usuario, no un sistema de identidad. Suficiente para lo que es.
-
----
-
-## Backup
-
-```bash
-# El estado entero cabe en un archivo
-docker cp $(docker ps -qf name=entreno):/app/data/sesiones.json ./backup.json
-```
-
----
-
-## COROS
-
-El conector de COROS (MCP, **solo lectura**) es la fuente de los dos ficheros
-generados. No hace falta Strava, ni la API de partner, ni subir el `.fit`.
-
-### Traer el plan (`coros-plan.js`)
-
-Se vuelca entero cuando COROS recalcula el plan. En el chat: *"actualiza el
-plan de COROS"*. Por debajo es `queryTrainingSchedule` por rangos de fechas,
-volcado literal a `AGENDA`.
-
-Lo que el conector **da**: fecha, código del entreno, distancia, tiempo
-estimado y carga (TL).
-Lo que **no da**: la estructura interna. `S5716` es un id de plantilla de
-COROS; los bloques y los ritmos siguen solo en el reloj. La app lo dice en la
-ficha en vez de disimularlo, y deduce la intensidad de la carga por km (un
-rodaje aeróbico puro sale siempre a ~10,2 TL/km; todo lo que suba lleva ritmo).
-
-### Traer lo entrenado (`hechos.js`)
-
-En el chat: *"importa lo que he entrenado"*. Por debajo, `querySportRecords`
-devuelve fecha, distancia, ritmo medio, FC media y duración de cada sesión —
-justo lo que acepta `POST /api/sesiones`.
-
-Va al repo y no a la API porque el volumen necesita el PIN y el repo no: se
-actualiza el fichero, `git push`, Coolify redespliega y la app lo ve. De
-regalo, el histórico queda versionado: si el volumen se pierde, esto sigue.
-
-**Precedencia:** manda la API. Si un día se registró a mano o con el `.fit`,
-esa entrada gana — el `.fit` trae deriva, zonas y splits que el conector no
-da. `hechos.js` solo rellena huecos.
-
-> El `.fit` sigue funcionando y sigue siendo lo mejor para una sesión que
-> quieras mirar con lupa. Ya no es obligatorio para que cuenten los km.
-
----
-
-## Pendiente (fase 3)
-
-- Semáforo automático con FC reposo, HRV y sueño (el conector ya los da:
-  `queryRestingHeartRate`, `querySleepHrv`, `queryRecoveryStatus`).
-- Km acumulados por zapatilla (jubilar las Vomero a 700).
-- Traer también el desacople sin `.fit`, desde `queryActivityLapData`.
