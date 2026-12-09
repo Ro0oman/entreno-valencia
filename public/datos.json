@@ -1,0 +1,1081 @@
+{
+ "actualizado": "2026-12-09T12:51:18+01:00",
+ "actividades": [
+  {
+   "id": "482309356407259639",
+   "fecha": "2026-12-08",
+   "inicio": 1796738887,
+   "fin": 1796742349,
+   "deporte": 900,
+   "tipo": "paseo",
+   "duracion_s": 3462,
+   "distancia_km": 4.31,
+   "ritmo_s_km": 803,
+   "fc_media": 100
+  },
+  {
+   "id": "482304488873427144",
+   "fecha": "2026-12-08",
+   "inicio": 1796718971,
+   "fin": 1796723466,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 4256,
+   "distancia_km": 26.42,
+   "velocidad_kmh": 22.4,
+   "fc_media": 169
+  },
+  {
+   "id": "482289037191709073",
+   "fecha": "2026-12-07",
+   "inicio": 1796662008,
+   "fin": 1796666651,
+   "deporte": 906,
+   "tipo": "boxeo",
+   "nombre": "Boxeo",
+   "duracion_s": 4642,
+   "fc_media": 136
+  },
+  {
+   "id": "482234350983741543",
+   "fecha": "2026-12-05",
+   "inicio": 1796459382,
+   "fin": 1796463334,
+   "deporte": 906,
+   "tipo": "boxeo",
+   "nombre": "Boxeo",
+   "duracion_s": 3952,
+   "fc_media": 140
+  },
+  {
+   "id": "482219485558767821",
+   "fecha": "2026-12-04",
+   "inicio": 1796403723,
+   "fin": 1796407557,
+   "deporte": 906,
+   "tipo": "boxeo",
+   "nombre": "Boxeo",
+   "duracion_s": 3830,
+   "fc_media": 125
+  },
+  {
+   "id": "482149418536042699",
+   "fecha": "2026-12-01",
+   "inicio": 1796143035,
+   "fin": 1796146532,
+   "deporte": 906,
+   "tipo": "boxeo",
+   "nombre": "Boxeo",
+   "duracion_s": 3496,
+   "fc_media": 121
+  },
+  {
+   "id": "482095574141665484",
+   "fecha": "2026-11-29",
+   "inicio": 1795939256,
+   "fin": 1795945930,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 5914,
+   "distancia_km": 34.15,
+   "velocidad_kmh": 20.8,
+   "fc_media": 165
+  },
+  {
+   "id": "481963978222764032",
+   "fecha": "2026-11-23",
+   "inicio": 1795453886,
+   "fin": 1795455714,
+   "deporte": 100,
+   "tipo": "carrera",
+   "duracion_s": 1829,
+   "distancia_km": 4.12,
+   "ritmo_s_km": 443,
+   "fc_media": 145
+  },
+  {
+   "id": "481935577751519635",
+   "fecha": "2026-11-22",
+   "inicio": 1795347529,
+   "fin": 1795349916,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2387,
+   "fc_media": 110
+  },
+  {
+   "id": "481865915535753216",
+   "fecha": "2026-11-19",
+   "inicio": 1795088955,
+   "fin": 1795090391,
+   "deporte": 100,
+   "tipo": "carrera",
+   "duracion_s": 1436,
+   "distancia_km": 3.38,
+   "ritmo_s_km": 425,
+   "fc_media": 147
+  },
+  {
+   "id": "481772557440156155",
+   "fecha": "2026-11-15",
+   "inicio": 1794731546,
+   "fin": 1794742538,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 7651,
+   "distancia_km": 53.26,
+   "velocidad_kmh": 25.1,
+   "fc_media": 167
+  },
+  {
+   "id": "481608679202783536",
+   "fecha": "2026-11-08",
+   "inicio": 1794127000,
+   "fin": 1794132112,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 4855,
+   "distancia_km": 34.87,
+   "velocidad_kmh": 25.9,
+   "fc_media": 168
+  },
+  {
+   "id": "481608679202783534",
+   "fecha": "2026-11-07",
+   "inicio": 1794089855,
+   "fin": 1794090057,
+   "deporte": 100,
+   "tipo": "carrera",
+   "duracion_s": 202,
+   "distancia_km": 0.49,
+   "ritmo_s_km": 415,
+   "fc_media": 122
+  },
+  {
+   "id": "481597049238749587",
+   "fecha": "2026-11-07",
+   "inicio": 1794088530,
+   "fin": 1794088703,
+   "deporte": 100,
+   "tipo": "carrera",
+   "duracion_s": 163,
+   "distancia_km": 0.11,
+   "ritmo_s_km": 1467,
+   "fc_media": 112
+  },
+  {
+   "id": "481588594056659145",
+   "fecha": "2026-11-07",
+   "inicio": 1794050028,
+   "fin": 1794052119,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Resistencia de 5 km - Respiración",
+   "duracion_s": 2091,
+   "distancia_km": 5.09,
+   "ritmo_s_km": 411,
+   "fc_media": 156
+  },
+  {
+   "id": "481517643612848429",
+   "fecha": "2026-11-04",
+   "inicio": 1793787178,
+   "fin": 1793791335,
+   "deporte": 200,
+   "tipo": "bici",
+   "nombre": "Bici polígono: 3x8' tempo",
+   "duracion_s": 3633,
+   "distancia_km": 20.8,
+   "velocidad_kmh": 20.6,
+   "fc_media": 157
+  },
+  {
+   "id": "481495066045612432",
+   "fecha": "2026-11-03",
+   "inicio": 1793706574,
+   "fin": 1793708793,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Resistencia fundamental 4 km - Respirac ión",
+   "duracion_s": 2219,
+   "distancia_km": 5.32,
+   "ritmo_s_km": 417,
+   "fc_media": 152
+  },
+  {
+   "id": "481476232611922419",
+   "fecha": "2026-11-02",
+   "inicio": 1793636293,
+   "fin": 1793638723,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2430,
+   "fc_media": 116
+  },
+  {
+   "id": "481447096092754222",
+   "fecha": "2026-11-01",
+   "inicio": 1793524701,
+   "fin": 1793530163,
+   "deporte": 200,
+   "tipo": "bici",
+   "nombre": "Bici con 2 bloques de tempo (80 min)",
+   "duracion_s": 5094,
+   "distancia_km": 29.9,
+   "velocidad_kmh": 21.1,
+   "fc_media": 150
+  },
+  {
+   "id": "481360348220260655",
+   "fecha": "2026-10-28",
+   "inicio": 1793202144,
+   "fin": 1793206535,
+   "deporte": 200,
+   "tipo": "bici",
+   "nombre": "Bici suave 60 min (tope 150)",
+   "duracion_s": 4016,
+   "distancia_km": 22.78,
+   "velocidad_kmh": 20.4,
+   "fc_media": 145
+  },
+  {
+   "id": "481315047860109615",
+   "fecha": "2026-10-26",
+   "inicio": 1793035622,
+   "fin": 1793038267,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2623,
+   "fc_media": 103
+  },
+  {
+   "id": "481283925990211587",
+   "fecha": "2026-10-25",
+   "inicio": 1792921153,
+   "fin": 1792923349,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Rodaje de vuelta 5 km",
+   "duracion_s": 2196,
+   "distancia_km": 5.28,
+   "ritmo_s_km": 416,
+   "fc_media": 149
+  },
+  {
+   "id": "481259666941182056",
+   "fecha": "2026-10-24",
+   "inicio": 1792827115,
+   "fin": 1792831893,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 4537,
+   "distancia_km": 30.32,
+   "velocidad_kmh": 24.1,
+   "fc_media": 175
+  },
+  {
+   "id": "481196478577017332",
+   "fecha": "2026-10-21",
+   "inicio": 1792594283,
+   "fin": 1792596558,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2180,
+   "fc_media": 102
+  },
+  {
+   "id": "481168984075436133",
+   "fecha": "2026-10-20",
+   "inicio": 1792489926,
+   "fin": 1792493824,
+   "deporte": 200,
+   "tipo": "bici",
+   "nombre": "Bici tranquila 70 min",
+   "duracion_s": 3639,
+   "distancia_km": 22.6,
+   "velocidad_kmh": 22.4,
+   "fc_media": 160
+  },
+  {
+   "id": "481150924006392012",
+   "fecha": "2026-10-19",
+   "inicio": 1792424746,
+   "fin": 1792426744,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Rodaje fácil 40 min",
+   "duracion_s": 1924,
+   "distancia_km": 4.97,
+   "ritmo_s_km": 387,
+   "fc_media": 149
+  },
+  {
+   "id": "481012706321662153",
+   "fecha": "2026-10-13",
+   "inicio": 1791910359,
+   "fin": 1791911704,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Vuelta a correr: 20 min suave",
+   "duracion_s": 1217,
+   "distancia_km": 3.12,
+   "ritmo_s_km": 390,
+   "fc_media": 142
+  },
+  {
+   "id": "480980694856663241",
+   "fecha": "2026-10-12",
+   "inicio": 1791788525,
+   "fin": 1791792649,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 3892,
+   "distancia_km": 26.58,
+   "velocidad_kmh": 24.6,
+   "fc_media": 162
+  },
+  {
+   "id": "480936589566968110",
+   "fecha": "2026-10-10",
+   "inicio": 1791617199,
+   "fin": 1791628381,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 7410,
+   "distancia_km": 54.53,
+   "velocidad_kmh": 26.5,
+   "fc_media": 160
+  },
+  {
+   "id": "480917648224321541",
+   "fecha": "2026-10-09",
+   "inicio": 1791555096,
+   "fin": 1791557800,
+   "deporte": 900,
+   "tipo": "paseo",
+   "duracion_s": 2704,
+   "distancia_km": 3.77,
+   "ritmo_s_km": 718,
+   "fc_media": 99
+  },
+  {
+   "id": "480914475587764424",
+   "fecha": "2026-10-09",
+   "inicio": 1791542924,
+   "fin": 1791546013,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 3089,
+   "fc_media": 105
+  },
+  {
+   "id": "480872723671711849",
+   "fecha": "2026-10-07",
+   "inicio": 1791386929,
+   "fin": 1791390473,
+   "deporte": 200,
+   "tipo": "bici",
+   "nombre": "Bici suave 50 min",
+   "duracion_s": 3204,
+   "distancia_km": 21.06,
+   "velocidad_kmh": 23.7,
+   "fc_media": 161
+  },
+  {
+   "id": "480850616401297410",
+   "fecha": "2026-10-06",
+   "inicio": 1791303368,
+   "fin": 1791308111,
+   "deporte": 900,
+   "tipo": "paseo",
+   "duracion_s": 4744,
+   "distancia_km": 5.56,
+   "ritmo_s_km": 853,
+   "fc_media": 89
+  },
+  {
+   "id": "480794602511565101",
+   "fecha": "2026-10-04",
+   "inicio": 1791097509,
+   "fin": 1791107288,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 4571,
+   "distancia_km": 34.52,
+   "velocidad_kmh": 27.2,
+   "fc_media": 154
+  },
+  {
+   "id": "480732469369274468",
+   "fecha": "2026-10-01",
+   "inicio": 1790865064,
+   "fin": 1790867988,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2924,
+   "fc_media": 105
+  },
+  {
+   "id": "480665006707343565",
+   "fecha": "2026-09-28",
+   "inicio": 1790612297,
+   "fin": 1790616653,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 3233,
+   "distancia_km": 17.99,
+   "velocidad_kmh": 20,
+   "fc_media": 152
+  },
+  {
+   "id": "480609532909748730",
+   "fecha": "2026-09-26",
+   "inicio": 1790406243,
+   "fin": 1790409997,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 3754,
+   "distancia_km": 20.28,
+   "velocidad_kmh": 19.5,
+   "fc_media": 148
+  },
+  {
+   "id": "480548021730312195",
+   "fecha": "2026-09-23",
+   "inicio": 1790177453,
+   "fin": 1790180864,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 3411,
+   "distancia_km": 19.19,
+   "velocidad_kmh": 20.3,
+   "fc_media": 134
+  },
+  {
+   "id": "480497194816798821",
+   "fecha": "2026-09-21",
+   "inicio": 1789987944,
+   "fin": 1789991517,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 3573,
+   "distancia_km": 21.28,
+   "velocidad_kmh": 21.4,
+   "fc_media": 152
+  },
+  {
+   "id": "480479522100117709",
+   "fecha": "2026-09-20",
+   "inicio": 1789921384,
+   "fin": 1789925621,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 2983,
+   "distancia_km": 14.63,
+   "velocidad_kmh": 17.7,
+   "fc_media": 137
+  },
+  {
+   "id": "480457418587799657",
+   "fecha": "2026-09-19",
+   "inicio": 1789839716,
+   "fin": 1789843327,
+   "deporte": 201,
+   "tipo": "bici",
+   "nombre": "Ciclo Indoor",
+   "duracion_s": 3611,
+   "fc_media": 131
+  },
+  {
+   "id": "480411109176672759",
+   "fecha": "2026-09-17",
+   "inicio": 1789668987,
+   "fin": 1789670789,
+   "deporte": 201,
+   "tipo": "bici",
+   "nombre": "Ciclo Indoor",
+   "duracion_s": 1801,
+   "distancia_km": 12.5,
+   "velocidad_kmh": 25,
+   "fc_media": 126
+  },
+  {
+   "id": "480383253363064935",
+   "fecha": "2026-09-16",
+   "inicio": 1789566544,
+   "fin": 1789567030,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 484,
+   "fc_media": 75
+  },
+  {
+   "id": "480383253363064934",
+   "fecha": "2026-09-15",
+   "inicio": 1789491023,
+   "fin": 1789492493,
+   "deporte": 402,
+   "tipo": "fuerza",
+   "nombre": "Entrenamiento de fuerza de piernas",
+   "duracion_s": 1469,
+   "fc_media": 118,
+   "series": 20
+  },
+  {
+   "id": "480352007205453828",
+   "fecha": "2026-09-15",
+   "inicio": 1789447717,
+   "fin": 1789450402,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "6k carrera fácil",
+   "duracion_s": 2685,
+   "distancia_km": 6.01,
+   "ritmo_s_km": 446,
+   "fc_media": 132
+  },
+  {
+   "id": "480338438866895048",
+   "fecha": "2026-09-14",
+   "inicio": 1789395220,
+   "fin": 1789400113,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 4096,
+   "fc_media": 81
+  },
+  {
+   "id": "480309971286786350",
+   "fecha": "2026-09-13",
+   "inicio": 1789293181,
+   "fin": 1789293789,
+   "deporte": 904,
+   "tipo": "otro",
+   "nombre": "Yoga",
+   "duracion_s": 608,
+   "fc_media": 94
+  },
+  {
+   "id": "480306924546458301",
+   "fecha": "2026-09-13",
+   "inicio": 1789279345,
+   "fin": 1789282648,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "9km carrera fácil",
+   "duracion_s": 3254,
+   "distancia_km": 7.68,
+   "ritmo_s_km": 424,
+   "fc_media": 134
+  },
+  {
+   "id": "480286660083351656",
+   "fecha": "2026-09-12",
+   "inicio": 1789204728,
+   "fin": 1789207218,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2490,
+   "fc_media": 122
+  },
+  {
+   "id": "480284195308994761",
+   "fecha": "2026-09-12",
+   "inicio": 1789193773,
+   "fin": 1789197566,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "8k carrera fácil",
+   "duracion_s": 3705,
+   "distancia_km": 8.71,
+   "ritmo_s_km": 426,
+   "fc_media": 145
+  },
+  {
+   "id": "480266625136754993",
+   "fecha": "2026-09-11",
+   "inicio": 1789128898,
+   "fin": 1789132589,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 3691,
+   "fc_media": 81
+  },
+  {
+   "id": "480190273501036544",
+   "fecha": "2026-09-08",
+   "inicio": 1788844780,
+   "fin": 1788847662,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "8k carrera fácil",
+   "duracion_s": 2394,
+   "distancia_km": 5.72,
+   "ritmo_s_km": 419,
+   "fc_media": 139
+  },
+  {
+   "id": "480152254184194051",
+   "fecha": "2026-09-06",
+   "inicio": 1788704172,
+   "fin": 1788706234,
+   "deporte": 900,
+   "tipo": "paseo",
+   "duracion_s": 2062,
+   "distancia_km": 2.68,
+   "ritmo_s_km": 768,
+   "fc_media": 96
+  },
+  {
+   "id": "480144194946498760",
+   "fecha": "2026-09-06",
+   "inicio": 1788671145,
+   "fin": 1788676486,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Tirada larga 18k",
+   "duracion_s": 5258,
+   "distancia_km": 12.68,
+   "ritmo_s_km": 415,
+   "fc_media": 140
+  },
+  {
+   "id": "480122978076491881",
+   "fecha": "2026-09-05",
+   "inicio": 1788595497,
+   "fin": 1788597460,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 1963,
+   "fc_media": 119
+  },
+  {
+   "id": "480121128285667428",
+   "fecha": "2026-09-05",
+   "inicio": 1788586205,
+   "fin": 1788590557,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "8 km carrera fácil + 6 sprints",
+   "duracion_s": 3909,
+   "distancia_km": 8.97,
+   "ritmo_s_km": 436,
+   "fc_media": 141
+  },
+  {
+   "id": "480080162619163125",
+   "fecha": "2026-09-03",
+   "inicio": 1788435998,
+   "fin": 1788437954,
+   "deporte": 402,
+   "tipo": "fuerza",
+   "nombre": "Entrenamiento abdominal",
+   "duracion_s": 1905,
+   "fc_media": 115,
+   "series": 32
+  },
+  {
+   "id": "480079613668655110",
+   "fecha": "2026-09-03",
+   "inicio": 1788434965,
+   "fin": 1788435914,
+   "deporte": 904,
+   "tipo": "otro",
+   "nombre": "Yoga",
+   "duracion_s": 949,
+   "fc_media": 97
+  },
+  {
+   "id": "480075081406513454",
+   "fecha": "2026-09-03",
+   "inicio": 1788415258,
+   "fin": 1788419020,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "8k carrera fácil",
+   "duracion_s": 3581,
+   "distancia_km": 8.72,
+   "ritmo_s_km": 411,
+   "fc_media": 148
+  },
+  {
+   "id": "480052336601891017",
+   "fecha": "2026-09-02",
+   "inicio": 1788330847,
+   "fin": 1788334291,
+   "deporte": 900,
+   "tipo": "paseo",
+   "duracion_s": 3444,
+   "distancia_km": 4.57,
+   "ritmo_s_km": 754,
+   "fc_media": 101
+  },
+  {
+   "id": "480035708367568996",
+   "fecha": "2026-09-01",
+   "inicio": 1788270573,
+   "fin": 1788272345,
+   "deporte": 402,
+   "tipo": "fuerza",
+   "nombre": "Entrenamiento de fuerza de piernas",
+   "duracion_s": 1757,
+   "fc_media": 119,
+   "series": 24
+  },
+  {
+   "id": "480028322902868269",
+   "fecha": "2026-09-01",
+   "inicio": 1788241971,
+   "fin": 1788244828,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "6k carrera fácil",
+   "duracion_s": 2487,
+   "distancia_km": 6,
+   "ritmo_s_km": 414,
+   "fc_media": 145
+  }
+ ],
+ "hevy": [
+  {
+   "id": "19682601-2818-40ca-afcd-58581cfbaef1",
+   "fecha": "2026-11-22",
+   "inicio": 1795347483,
+   "fin": 1795349910,
+   "titulo": "Pierna + gym · Fase 1 (30 min)",
+   "ejercicios": 6,
+   "series": 19,
+   "volumen_kg": 1920
+  },
+  {
+   "id": "8548176a-74e3-446a-ba75-4dc2f4d266ea",
+   "fecha": "2026-11-02",
+   "inicio": 1793635963,
+   "fin": 1793638663,
+   "titulo": "Pierna + gym · Fase 1 (30 min)",
+   "ejercicios": 6,
+   "series": 19,
+   "volumen_kg": 2244
+  },
+  {
+   "id": "ca2f68ec-6b37-4f1c-9c83-d29e9ee4742a",
+   "fecha": "2026-10-26",
+   "inicio": 1793035610,
+   "fin": 1793038208,
+   "titulo": "Tren superior · Fase 1 (30 min)",
+   "ejercicios": 8,
+   "series": 16,
+   "volumen_kg": 1620
+  },
+  {
+   "id": "8cad0f30-87c0-415e-9d8a-3542a3ac774a",
+   "fecha": "2026-10-21",
+   "inicio": 1792594267,
+   "fin": 1792596554,
+   "titulo": "Pierna + gym · Fase 1 (30 min)",
+   "ejercicios": 6,
+   "series": 18,
+   "volumen_kg": 2152
+  },
+  {
+   "id": "81c2652b-c8c0-4e03-bad4-e6a904798748",
+   "fecha": "2026-10-09",
+   "inicio": 1791542896,
+   "fin": 1791545997,
+   "titulo": "Fuerza A - Full body (vuelta)",
+   "ejercicios": 9,
+   "series": 22,
+   "volumen_kg": 2634
+  },
+  {
+   "id": "8abd0e6f-b9ca-447b-aae6-5037c454cdc1",
+   "fecha": "2026-10-01",
+   "inicio": 1790865044,
+   "fin": 1790867986,
+   "titulo": "Fuerza A - Full body (vuelta)",
+   "ejercicios": 9,
+   "series": 22,
+   "volumen_kg": 2574
+  },
+  {
+   "id": "def2aff0-e57e-432d-a538-e46b05d9b4f3",
+   "fecha": "2026-09-14",
+   "inicio": 1789395210,
+   "fin": 1789399421,
+   "titulo": "Plan de Readaptación y Fuerza",
+   "ejercicios": 5,
+   "series": 17,
+   "volumen_kg": 120
+  },
+  {
+   "id": "354089f9-114b-459f-96d9-c5a54431c698",
+   "fecha": "2026-09-12",
+   "inicio": 1789204845,
+   "fin": 1789207260,
+   "titulo": "Entreno matutino ☀️",
+   "ejercicios": 6,
+   "series": 12,
+   "volumen_kg": 0
+  },
+  {
+   "id": "f0635782-fa80-4a96-873a-d47e02e0203c",
+   "fecha": "2026-09-11",
+   "inicio": 1789128862,
+   "fin": 1789132554,
+   "titulo": "Plan de Readaptación y Fuerza",
+   "ejercicios": 5,
+   "series": 17,
+   "volumen_kg": 960
+  },
+  {
+   "id": "a96adc58-51ac-451d-bf1f-b517a8363280",
+   "fecha": "2026-09-05",
+   "inicio": 1788595477,
+   "fin": 1788597455,
+   "titulo": "DÍA FULL calistenia",
+   "ejercicios": 6,
+   "series": 10,
+   "volumen_kg": 0
+  }
+ ],
+ "carga": [
+  {
+   "fecha": "2026-12-09",
+   "estado": "Optimized",
+   "corta": 55,
+   "larga": 52,
+   "ratio": 1.05
+  },
+  {
+   "fecha": "2026-12-08",
+   "estado": "Optimized",
+   "corta": 65,
+   "larga": 53,
+   "ratio": 1.22
+  },
+  {
+   "fecha": "2026-12-07",
+   "estado": "Maintaining",
+   "corta": 40,
+   "larga": 47,
+   "ratio": 0.85
+  },
+  {
+   "fecha": "2026-12-06",
+   "estado": "Performance",
+   "corta": 30,
+   "larga": 45,
+   "ratio": 0.66
+  },
+  {
+   "fecha": "2026-12-05",
+   "estado": "Performance",
+   "corta": 35,
+   "larga": 47,
+   "ratio": 0.74
+  },
+  {
+   "fecha": "2026-12-04",
+   "estado": "Performance",
+   "corta": 27,
+   "larga": 45,
+   "ratio": 0.6
+  },
+  {
+   "fecha": "2026-12-03",
+   "estado": "Performance",
+   "corta": 31,
+   "larga": 46,
+   "ratio": 0.67
+  },
+  {
+   "fecha": "2026-12-02",
+   "estado": "Performance",
+   "corta": 36,
+   "larga": 47,
+   "ratio": 0.76
+  },
+  {
+   "fecha": "2026-12-01",
+   "estado": "Maintaining",
+   "corta": 42,
+   "larga": 48,
+   "ratio": 0.87
+  },
+  {
+   "fecha": "2026-11-30",
+   "estado": "Maintaining",
+   "corta": 41,
+   "larga": 48,
+   "ratio": 0.85
+  },
+  {
+   "fecha": "2026-11-29",
+   "estado": "Maintaining",
+   "corta": 48,
+   "larga": 50,
+   "ratio": 0.96
+  },
+  {
+   "fecha": "2026-11-28",
+   "estado": "Decreasing",
+   "corta": 14,
+   "larga": 42,
+   "ratio": 0.33
+  },
+  {
+   "fecha": "2026-11-27",
+   "estado": "Decreasing",
+   "corta": 16,
+   "larga": 42,
+   "ratio": 0.38
+  },
+  {
+   "fecha": "2026-11-26",
+   "estado": "Decreasing",
+   "corta": 19,
+   "larga": 42,
+   "ratio": 0.45
+  },
+  {
+   "fecha": "2026-11-25",
+   "estado": "Performance",
+   "corta": 22,
+   "larga": 42,
+   "ratio": 0.52
+  },
+  {
+   "fecha": "2026-11-24",
+   "estado": "Performance",
+   "corta": 26,
+   "larga": 42,
+   "ratio": 0.61
+  },
+  {
+   "fecha": "2026-11-23",
+   "estado": "Performance",
+   "corta": 30,
+   "larga": 43,
+   "ratio": 0.69
+  },
+  {
+   "fecha": "2026-11-22",
+   "estado": "Performance",
+   "corta": 29,
+   "larga": 44,
+   "ratio": 0.65
+  },
+  {
+   "fecha": "2026-11-21",
+   "estado": "Performance",
+   "corta": 32,
+   "larga": 44,
+   "ratio": 0.72
+  },
+  {
+   "fecha": "2026-11-20",
+   "estado": "Maintaining",
+   "corta": 37,
+   "larga": 45,
+   "ratio": 0.82
+  },
+  {
+   "fecha": "2026-11-19",
+   "estado": "Maintaining",
+   "corta": 43,
+   "larga": 47,
+   "ratio": 0.91
+  },
+  {
+   "fecha": "2026-11-18",
+   "estado": "Maintaining",
+   "corta": 46,
+   "larga": 47,
+   "ratio": 0.97
+  },
+  {
+   "fecha": "2026-11-17",
+   "estado": "Optimized",
+   "corta": 53,
+   "larga": 48,
+   "ratio": 1.1
+  },
+  {
+   "fecha": "2026-11-16",
+   "estado": "Optimized",
+   "corta": 62,
+   "larga": 49,
+   "ratio": 1.26
+  },
+  {
+   "fecha": "2026-11-15",
+   "estado": "Optimized",
+   "corta": 73,
+   "larga": 51,
+   "ratio": 1.43
+  },
+  {
+   "fecha": "2026-11-14",
+   "estado": "Performance",
+   "corta": 28,
+   "larga": 44,
+   "ratio": 0.63
+  },
+  {
+   "fecha": "2026-11-13",
+   "estado": "Performance",
+   "corta": 33,
+   "larga": 45,
+   "ratio": 0.73
+  },
+  {
+   "fecha": "2026-11-12",
+   "estado": "Maintaining",
+   "corta": 38,
+   "larga": 46,
+   "ratio": 0.82
+  },
+  {
+   "fecha": "2026-11-11",
+   "estado": "Maintaining",
+   "corta": 45,
+   "larga": 47,
+   "ratio": 0.95
+  },
+  {
+   "fecha": "2026-11-10",
+   "estado": "Optimized",
+   "corta": 52,
+   "larga": 48,
+   "ratio": 1.08
+  },
+  {
+   "fecha": "2026-11-09",
+   "estado": "Optimized",
+   "corta": 61,
+   "larga": 49,
+   "ratio": 1.24
+  }
+ ],
+ "forma": [
+  {
+   "fecha": "2026-12-09",
+   "vo2max": 52,
+   "umbral_s_km": 298,
+   "p5k_s": 1433,
+   "p10k_s": 2992,
+   "pmedia_s": 6692
+  }
+ ]
+}

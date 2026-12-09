@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Entreno">
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -31,39 +31,79 @@
   </header>
 
   <main class="scroll" id="main">
-    <p class="aviso" id="aviso" hidden></p>
+    <section id="vPlan" role="tabpanel" aria-labelledby="tPlan">
+      <p class="aviso" id="aviso" hidden></p>
 
-    <section class="dupla" id="dupla" aria-label="Hoy y mañana">
-      <p class="cargando">Cargando el plan…</p>
-    </section>
+      <section class="dupla" id="dupla" aria-label="Hoy y mañana">
+        <p class="cargando">Cargando el plan…</p>
+      </section>
 
-    <section class="bloque" aria-labelledby="hSemana">
-      <div class="bloque-cab">
-        <h2 id="hSemana">Esta semana</h2>
-      </div>
-      <div class="semana" id="semana"></div>
-    </section>
-
-    <section class="bloque" aria-labelledby="hMes">
-      <div class="bloque-cab">
-        <h2 id="hMes">—</h2>
-        <div class="mes-nav">
-          <button type="button" id="mesAnt" aria-label="Mes anterior">‹</button>
-          <button type="button" id="mesHoy">Hoy</button>
-          <button type="button" id="mesSig" aria-label="Mes siguiente">›</button>
+      <section class="bloque" aria-labelledby="hSemana">
+        <div class="bloque-cab">
+          <h2 id="hSemana">Esta semana</h2>
         </div>
-      </div>
-      <div class="mes" id="mes"></div>
-      <div class="leyenda" id="leyenda"></div>
+        <div class="semana" id="semana"></div>
+      </section>
+
+      <section class="bloque" aria-labelledby="hMes">
+        <div class="bloque-cab">
+          <h2 id="hMes">—</h2>
+          <div class="mes-nav">
+            <button type="button" id="mesAnt" aria-label="Mes anterior">‹</button>
+            <button type="button" id="mesHoy">Hoy</button>
+            <button type="button" id="mesSig" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+        <div class="mes" id="mes"></div>
+        <div class="leyenda" id="leyenda"></div>
+      </section>
+
+      <section class="bloque" aria-labelledby="hObj">
+        <div class="bloque-cab"><h2 id="hObj">Carreras</h2></div>
+        <div class="objetivos" id="objetivos"></div>
+      </section>
+
+      <footer class="pie" id="pie"></footer>
     </section>
 
-    <section class="bloque" aria-labelledby="hObj">
-      <div class="bloque-cab"><h2 id="hObj">Carreras</h2></div>
-      <div class="objetivos" id="objetivos"></div>
-    </section>
+    <section id="vDatos" role="tabpanel" aria-labelledby="tDatos" hidden>
+      <section class="bloque primero" aria-labelledby="hSemNum">
+        <div class="bloque-cab"><h2 id="hSemNum">Esta semana</h2></div>
+        <div id="semNum"></div>
+      </section>
 
-    <footer class="pie" id="pie"></footer>
+      <section class="bloque" aria-labelledby="hHoras">
+        <div class="bloque-cab"><h2 id="hHoras">Horas por semana</h2></div>
+        <div class="leyenda-g" id="legHoras"></div>
+        <div id="gHoras"></div>
+        <details class="tabla"><summary>Ver tabla</summary><div id="tHoras"></div></details>
+      </section>
+
+      <section class="bloque" aria-labelledby="hCarga">
+        <div class="bloque-cab"><h2 id="hCarga">Carga de entrenamiento</h2></div>
+        <div class="leyenda-g"><span class="rep"><i style="background:var(--ink)"></i>Corta</span><span class="rep"><i class="guion" style="background:#8a8a90"></i>Larga</span></div>
+        <div id="gCarga"></div>
+        <p class="expl" id="cargaTxt"></p>
+      </section>
+
+      <section class="bloque" aria-labelledby="h10k">
+        <div class="bloque-cab"><h2 id="h10k">Camino al 10K</h2></div>
+        <div id="pred"></div>
+        <div id="gPred"></div>
+        <p class="expl" id="predNota"></p>
+        <h3 class="sub-t">Ritmo a 145-162 ppm</h3>
+        <div id="gRitmo"></div>
+        <p class="expl" id="ritmoTxt"></p>
+      </section>
+
+      <footer class="pie" id="pieDatos"></footer>
+    </section>
   </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Vistas">
+    <button type="button" role="tab" id="tPlan" aria-controls="vPlan" aria-selected="true">PLAN</button>
+    <button type="button" role="tab" id="tDatos" aria-controls="vDatos" aria-selected="false">DATOS</button>
+  </nav>
 </div>
 
 <dialog id="ficha" aria-labelledby="fichaTit">
@@ -76,6 +116,6 @@
   </div>
 </dialog>
 
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>

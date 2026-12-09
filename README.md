@@ -70,14 +70,49 @@ Antes de hacer push: `node -e "JSON.parse(require('fs').readFileSync('public/pla
 
 ---
 
+## Datos (`public/datos.json`)
+
+Lo entrenado de verdad, para la pestaña **Datos** y para marcar ✓ en el calendario.
+**No se edita a mano**: lo escribe `scripts/importar.mjs` a partir de lo que devuelven
+los conectores de COROS y Hevy.
+
+```bash
+node scripts/importar.mjs coros  salida.txt   # querySportRecords
+node scripts/importar.mjs carga  salida.txt   # queryTrainingLoadAssessment
+node scripts/importar.mjs forma  salida.txt   # queryFitnessAssessmentOverview
+node scripts/importar.mjs hevy   salida.json  # get_user_workouts
+```
+
+Fusiona sin duplicar (por id o fecha), así que repetir una importación no rompe nada.
+Una tarea programada de Claude lo hace sola **cada 3 días** y hace push.
+
+Qué guarda y qué no:
+
+| Sí | No |
+|---|---|
+| Actividades: fecha, tipo, duración, distancia, ritmo, FC media, series | Coordenadas |
+| Carga corta/larga y relación (COROS) | Sueño, HRV, pulso en reposo |
+| Predicciones 5K/10K/media y VO2max (una por importación) | Nombres automáticos con el pueblo ("Alacuás Ciclismo") |
+
+**Cómo se cruza con el plan:** una sesión planificada queda hecha si ese día hay
+una actividad del mismo tipo (`carrera`, `bici`, `boxeo`, `fuerza`; el día `flexible`
+vale con bici, fuerza o carrera). Lo que no encaja sale como "Además". "Sin registro"
+solo aparece en días que la última importación ya cubría. La fuerza de Hevy se funde
+con la sesión del reloj que coincide en hora.
+
+---
+
 ## Estructura
 
 ```
-server.js          Express: estáticos + cabeceras + /salud
-public/plan.json   ← EL PLAN
-public/app.js      Calendario (sin dependencias)
+server.js            Express: estáticos + cabeceras + /salud
+public/plan.json     ← EL PLAN (lo edita Claude desde el chat)
+public/datos.json    ← LO HECHO (lo escribe scripts/importar.mjs)
+public/app.js        Calendario + pestaña Datos (sin dependencias)
+public/graficos.js   Gráficos SVG a mano
 public/index.html
 public/styles.css
+scripts/importar.mjs Importador de COROS y Hevy
 Dockerfile
 ```
 
