@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T12:30:00+01:00",
+  "actualizado": "2026-12-09T12:40:00+01:00",
   "aviso": "Martes y domingo se corre. El resto de la semana, boxeo, fuerza y bici.",
   "inicio": "2026-12-09",
 
@@ -53,6 +53,10 @@
     "2026-12-05": { "sesiones": [ { "tipo": "boxeo", "titulo": "Boxeo", "estado": "hecho", "dato": "66 min · 140 ppm" } ] },
     "2026-12-07": { "sesiones": [ { "tipo": "boxeo", "titulo": "Boxeo", "estado": "hecho", "dato": "77 min · 136 ppm" } ] },
     "2026-12-08": { "sesiones": [ { "tipo": "bici", "titulo": "Bici", "estado": "hecho", "dato": "26,4 km · 1h11 · 169 ppm" } ] },
+    "2026-12-10": {
+      "sesiones": [ { "tipo": "bici", "titulo": "Estreno del rodillo", "detalle": "30-45 min suaves en MyWhoosh. Primer día: ajusta la bici y comprueba que todo va fino. Ritmo de poder hablar; si pasas de ~150 ppm, afloja." } ],
+      "nota": "Grábalo también con el COROS en modo Bici interior, para que cuente."
+    },
 
     "2026-12-13": { "sesiones": [
       { "tipo": "carrera", "titulo": "Tirada 6 km", "detalle": "Vuelves a correr: fácil de verdad.", "pulso": "145-162" }
