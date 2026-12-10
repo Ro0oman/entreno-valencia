@@ -1,6 +1,17 @@
 {
- "actualizado": "2026-12-10T06:20:21+01:00",
+ "actualizado": "2026-12-10T15:50:45+01:00",
  "actividades": [
+  {
+   "id": "482354735427387393",
+   "fecha": "2026-12-10",
+   "inicio": 1796908198,
+   "fin": 1796911397,
+   "deporte": 201,
+   "tipo": "bici",
+   "nombre": "Ciclo Indoor",
+   "duracion_s": 3199,
+   "fc_media": 130
+  },
   {
    "id": "482335378815090788",
    "fecha": "2026-12-09",
