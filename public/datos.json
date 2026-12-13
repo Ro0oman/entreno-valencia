@@ -1,6 +1,28 @@
 {
- "actualizado": "2026-12-13T06:21:00+01:00",
+ "actualizado": "2026-12-13T22:57:43+01:00",
  "actividades": [
+  {
+   "id": "482423350208004296",
+   "fecha": "2026-12-13",
+   "inicio": 1797163183,
+   "fin": 1797167014,
+   "deporte": 201,
+   "tipo": "bici",
+   "nombre": "Ciclo Indoor",
+   "duracion_s": 3831,
+   "fc_media": 148
+  },
+  {
+   "id": "482422255802941741",
+   "fecha": "2026-12-13",
+   "inicio": 1797162350,
+   "fin": 1797162904,
+   "deporte": 201,
+   "tipo": "bici",
+   "nombre": "Ciclo Indoor",
+   "duracion_s": 554,
+   "fc_media": 121
+  },
   {
    "id": "482396767051088273",
    "fecha": "2026-12-12",
@@ -909,9 +931,9 @@
   {
    "fecha": "2026-12-13",
    "estado": "Optimized",
-   "corta": 62,
-   "larga": 56,
-   "ratio": 1.1
+   "corta": 77,
+   "larga": 58,
+   "ratio": 1.32
   },
   {
    "fecha": "2026-12-12",
