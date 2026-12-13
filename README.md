@@ -81,9 +81,14 @@ node scripts/importar.mjs coros  salida.txt   # querySportRecords
 node scripts/importar.mjs carga  salida.txt   # queryTrainingLoadAssessment
 node scripts/importar.mjs forma  salida.txt   # queryFitnessAssessmentOverview
 node scripts/importar.mjs hevy   salida.json  # get_user_workouts
+node scripts/importar.mjs ignorar 482355565423526089   # quita una actividad y no la reimporta
 ```
 
 Fusiona sin duplicar (por id o fecha), así que repetir una importación no rompe nada.
+
+**Sesiones duplicadas en COROS** (p. ej. el rodillo grabado con el reloj *y* el `.fit` de
+MyWhoosh importado a la vez): se quitan con `ignorar <labelId>`. El id queda en
+`datos.json → ignorar` y las importaciones siguientes lo saltan aunque siga en COROS.
 Una tarea programada de Claude lo hace sola **cada 3 días** y hace push.
 
 Qué guarda y qué no:

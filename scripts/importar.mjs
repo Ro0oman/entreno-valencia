@@ -6,6 +6,8 @@
      node scripts/importar.mjs carga  <archivo>   salida de queryTrainingLoadAssessment
      node scripts/importar.mjs forma  <archivo>   salida de queryFitnessAssessmentOverview
      node scripts/importar.mjs hevy   <archivo>   salida de get_user_workouts (JSON)
+     node scripts/importar.mjs ignorar <labelId>  quita una actividad de COROS y no la vuelve a importar
+                                                  (p. ej. el duplicado de un .fit de MyWhoosh)
 
    Fusiona sin duplicar (por id o por fecha) y es idempotente: importar dos veces
    lo mismo deja el fichero igual. Las cuentas (duraciones, ritmos) las hace este
@@ -52,10 +54,12 @@ const ahoraISO = () => {
 
 const cargarDatos = () => {
   try { return JSON.parse(fs.readFileSync(DATOS, 'utf8')); }
-  catch { return { actualizado: null, actividades: [], hevy: [], carga: [], forma: [] }; }
+  catch { return { actualizado: null, actividades: [], hevy: [], carga: [], forma: [], ignorar: [] }; }
 };
 const guardar = (d) => {
   d.actualizado = ahoraISO();
+  const fuera = new Set(d.ignorar);
+  d.actividades = d.actividades.filter(a => !fuera.has(a.id));
   d.actividades.sort((a, b) => b.inicio - a.inicio);
   d.hevy.sort((a, b) => b.inicio - a.inicio);
   d.carga.sort((a, b) => b.fecha.localeCompare(a.fecha));
@@ -168,15 +172,28 @@ function fusionar(lista, nuevos, clave) {
 
 const [, , modo, archivo] = process.argv;
 if (!modo || !archivo) {
-  console.error('Uso: node scripts/importar.mjs <coros|carga|forma|hevy> <archivo>');
+  console.error('Uso: node scripts/importar.mjs <coros|carga|forma|hevy> <archivo>  |  ignorar <labelId>');
   process.exit(1);
 }
-const texto = leerTexto(archivo);
 const d = cargarDatos();
-for (const k of ['actividades', 'hevy', 'carga', 'forma']) d[k] ||= [];
+for (const k of ['actividades', 'hevy', 'carga', 'forma', 'ignorar']) d[k] ||= [];
 
+if (modo === 'ignorar') {
+  const id = String(archivo).trim();
+  if (!/^\d+$/.test(id)) { console.error(`"${id}" no parece un LabelId de COROS.`); process.exit(1); }
+  const estaba = d.actividades.some(a => a.id === id);
+  if (!d.ignorar.includes(id)) d.ignorar.push(id);
+  guardar(d);
+  console.log(`ignorar: ${id} ${estaba ? 'quitada de' : 'no estaba en'} actividades; no se volverá a importar.`);
+  process.exit(0);
+}
+
+const texto = leerTexto(archivo);
 let nuevos, r;
-if (modo === 'coros') { nuevos = importarCoros(texto); r = fusionar(d.actividades, nuevos, 'id'); }
+if (modo === 'coros') {
+  nuevos = importarCoros(texto);
+  r = fusionar(d.actividades, nuevos.filter(a => !d.ignorar.includes(a.id)), 'id');
+}
 else if (modo === 'carga') { nuevos = importarCarga(texto); r = fusionar(d.carga, nuevos, 'fecha'); }
 else if (modo === 'forma') { nuevos = importarForma(texto); r = fusionar(d.forma, nuevos, 'fecha'); }
 else if (modo === 'hevy') { nuevos = importarHevy(texto); r = fusionar(d.hevy, nuevos, 'id'); }

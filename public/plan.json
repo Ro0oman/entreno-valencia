@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-09T13:20:00+01:00",
-  "aviso": "Martes y domingo se corre. El resto de la semana, boxeo, fuerza y bici.",
+  "actualizado": "2026-12-13T23:45:00+01:00",
+  "aviso": "Martes y domingo se corre (esta semana, lunes y domingo). Las carreras van primero; el rodillo, para el jueves.",
   "inicio": "2026-12-09",
 
   "objetivos": [
@@ -26,7 +26,7 @@
 
   "semanaTipo": {
     "lunes": [
-      { "tipo": "fuerza", "titulo": "Fuerza B", "detalle": "Pierna + ejercicios del fisio. 30-45 min, sin ir al fallo." }
+      { "tipo": "fuerza", "titulo": "Pierna · bloque 10K", "detalle": "Rutina de Hevy: pierna + ejercicios del fisio. ~35 min, RPE 6-7, sin ir al fallo." }
     ],
     "martes": [
       { "tipo": "carrera", "titulo": "Rodaje fácil", "detalle": "30-40 min suaves. Si el pulso se sale del rango, frena.", "pulso": "145-162" }
@@ -54,11 +54,32 @@
       "nota": "Grábalo también con el COROS en modo Bici interior, para que cuente."
     },
 
-    "2026-12-13": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 6 km", "detalle": "Vuelves a correr: fácil de verdad.", "pulso": "145-162" }
-    ] },
+    "2026-12-13": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Tirada 6 km", "detalle": "Vuelves a correr: fácil de verdad.", "pulso": "145-162" }
+      ],
+      "registro": "Sin ganas de correr: rodillo en vez de la tirada."
+    },
+
+    "2026-12-14": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Vuelta a correr · 30 min", "detalle": "Suave, por llano y sin mirar el ritmo. Sal antes de las 10.", "pulso": "145-162" }
+      ],
+      "nota": "Primera carrera en 3 semanas. Si notas gemelos o Aquiles, durante o mañana al levantarte, avisa."
+    },
+    "2026-12-15": {
+      "sesiones": [
+        { "tipo": "fuerza", "titulo": "Pierna · bloque 10K", "detalle": "Rutina de Hevy. Cargas un poco más bajas tras 3 semanas sin fuerza; todo a RPE 6-7." }
+      ],
+      "nota": "Esta semana se cambia con el lunes: primero correr, luego fuerza."
+    },
+    "2026-12-17": {
+      "sesiones": [
+        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Vienes de 7 días seguidos. Este jueves, libre del todo." }
+      ]
+    },
     "2026-12-20": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 7 km", "detalle": "Suave de principio a fin.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Tirada 40 min", "detalle": "Suave de principio a fin. Segunda carrera tras el parón.", "pulso": "145-162" }
     ] },
     "2026-12-27": { "sesiones": [
       { "tipo": "carrera", "titulo": "8 km con ritmo 10K", "detalle": "2 km suaves + 3 × 1 km a ~5:15/km (2 min trotando entre medias) + suave hasta completar 8 km." }
