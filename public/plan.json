@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-13T23:45:00+01:00",
-  "aviso": "Martes y domingo se corre (esta semana, lunes y domingo). Las carreras van primero; el rodillo, para el jueves.",
+  "actualizado": "2026-12-14T14:40:00+01:00",
+  "aviso": "Martes y domingo se corre (esta semana, lunes y domingo). Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; el boxeo de esos días pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
   "objetivos": [
@@ -78,15 +78,65 @@
         { "tipo": "descanso", "titulo": "Descanso", "detalle": "Vienes de 7 días seguidos. Este jueves, libre del todo." }
       ]
     },
+    "2026-12-19": {
+      "sesiones": [
+        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. MyWhoosh a ritmo de poder hablar; si pasas de ~150 ppm, afloja. Mañana corres." }
+      ],
+      "nota": "Cerrado: no hay boxeo."
+    },
     "2026-12-20": { "sesiones": [
       { "tipo": "carrera", "titulo": "Tirada 40 min", "detalle": "Suave de principio a fin. Segunda carrera tras el parón.", "pulso": "145-162" }
     ] },
-    "2026-12-27": { "sesiones": [
-      { "tipo": "carrera", "titulo": "8 km con ritmo 10K", "detalle": "2 km suaves + 3 × 1 km a ~5:15/km (2 min trotando entre medias) + suave hasta completar 8 km." }
-    ] },
-    "2027-01-03": { "sesiones": [
-      { "tipo": "carrera", "titulo": "7 km con ritmo 10K", "detalle": "Último toque de ritmo: 3 km suaves + 2 km a ~5:15/km + 2 km suaves." }
-    ] },
+
+    "2026-12-24": {
+      "sesiones": [
+        { "tipo": "flexible", "titulo": "Día libre", "detalle": "Rodillo suave 30-45 min por la mañana, o descanso. Nochebuena: sin agobios." }
+      ],
+      "nota": "Cerrado: hoy no hay Fuerza A."
+    },
+    "2026-12-25": {
+      "sesiones": [
+        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre del todo." }
+      ],
+      "nota": "Cerrado: no hay boxeo."
+    },
+    "2026-12-26": {
+      "sesiones": [
+        { "tipo": "bici", "titulo": "Rodillo suave · 40-45 min", "detalle": "En vez de boxeo. Corto y suave, con tope de ~150 ppm: mañana toca ritmo 10K." }
+      ],
+      "nota": "Cerrado: no hay boxeo."
+    },
+    "2026-12-27": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "8 km con ritmo 10K", "detalle": "2 km suaves + 3 × 1 km a ~5:15/km (2 min trotando entre medias) + suave hasta completar 8 km." }
+      ],
+      "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
+    },
+
+    "2026-12-31": {
+      "sesiones": [
+        { "tipo": "flexible", "titulo": "Día libre", "detalle": "Rodillo suave 30-45 min por la mañana, o descanso. Nochevieja." }
+      ],
+      "nota": "Cerrado: hoy no hay Fuerza A."
+    },
+    "2027-01-01": {
+      "sesiones": [
+        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Año Nuevo. Libre del todo." }
+      ],
+      "nota": "Cerrado: no hay boxeo."
+    },
+    "2027-01-02": {
+      "sesiones": [
+        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. Suave, con tope de ~150 ppm: mañana es el último toque de ritmo." }
+      ],
+      "nota": "Cerrado: no hay boxeo."
+    },
+    "2027-01-03": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "7 km con ritmo 10K", "detalle": "Último toque de ritmo: 3 km suaves + 2 km a ~5:15/km + 2 km suaves." }
+      ],
+      "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
+    },
 
     "2027-01-04": {
       "sesiones": [ { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." } ],
@@ -95,6 +145,12 @@
     "2027-01-05": { "sesiones": [
       { "tipo": "carrera", "titulo": "Rodaje corto", "detalle": "25-30 min suaves + 4 rectas de 20 s, sueltas.", "pulso": "145-162" }
     ] },
+    "2027-01-06": {
+      "sesiones": [
+        { "tipo": "bici", "titulo": "Rodillo suave · 30 min", "detalle": "En vez de boxeo. Semana de carrera: solo soltar piernas, nada de apretar. Si no te apetece, descanso." }
+      ],
+      "nota": "Reyes, cerrado: no hay boxeo."
+    },
     "2027-01-07": { "sesiones": [
       { "tipo": "descanso", "titulo": "Descanso", "detalle": "Semana de carrera: nada de nada." }
     ] },
