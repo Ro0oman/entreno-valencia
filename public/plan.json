@@ -75,8 +75,9 @@
     },
     "2026-12-17": {
       "sesiones": [
-        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Vienes de 7 días seguidos. Este jueves, libre del todo." }
-      ]
+        { "tipo": "carrera", "titulo": "Rodaje suave · 30-35 min", "detalle": "Fácil, por llano y sin mirar el ritmo. A primera hora, antes de las 10. Sin progresiones esta vez.", "pulso": "145-162" }
+      ],
+      "nota": "Plan B: si llueve o notas gemelos/Aquiles, rodillo suave 40 min o descanso."
     },
     "2026-12-19": {
       "sesiones": [
