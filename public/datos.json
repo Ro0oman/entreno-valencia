@@ -1,6 +1,41 @@
 {
- "actualizado": "2026-12-13T23:37:48+01:00",
+ "actualizado": "2026-12-16T06:20:20+01:00",
  "actividades": [
+  {
+   "id": "482473719436968238",
+   "fecha": "2026-12-15",
+   "inicio": 1797351862,
+   "fin": 1797354498,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 2636,
+   "distancia_km": 20.6,
+   "velocidad_kmh": 28.1,
+   "fc_media": 140
+  },
+  {
+   "id": "482469570498560603",
+   "fecha": "2026-12-15",
+   "inicio": 1797337176,
+   "fin": 1797339199,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2023,
+   "fc_media": 102
+  },
+  {
+   "id": "482451398760366382",
+   "fecha": "2026-12-14",
+   "inicio": 1797268928,
+   "fin": 1797271495,
+   "deporte": 100,
+   "tipo": "carrera",
+   "duracion_s": 2565,
+   "distancia_km": 6.52,
+   "ritmo_s_km": 393,
+   "fc_media": 147
+  },
   {
    "id": "482423350208004296",
    "fecha": "2026-12-13",
@@ -815,6 +850,16 @@
  ],
  "hevy": [
   {
+   "id": "ba6b8a05-ac1a-4222-96c2-8cb5dbc9af65",
+   "fecha": "2026-12-15",
+   "inicio": 1797337032,
+   "fin": 1797339193,
+   "titulo": "Pierna · bloque 10K (35 min)",
+   "ejercicios": 6,
+   "series": 17,
+   "volumen_kg": 1488
+  },
+  {
    "id": "19682601-2818-40ca-afcd-58581cfbaef1",
    "fecha": "2026-11-22",
    "inicio": 1795347483,
@@ -916,6 +961,27 @@
   }
  ],
  "carga": [
+  {
+   "fecha": "2026-12-16",
+   "estado": "Optimized",
+   "corta": 65,
+   "larga": 57,
+   "ratio": 1.14
+  },
+  {
+   "fecha": "2026-12-15",
+   "estado": "Optimized",
+   "corta": 76,
+   "larga": 59,
+   "ratio": 1.28
+  },
+  {
+   "fecha": "2026-12-14",
+   "estado": "Optimized",
+   "corta": 75,
+   "larga": 58,
+   "ratio": 1.29
+  },
   {
    "fecha": "2026-12-13",
    "estado": "Optimized",
@@ -1163,6 +1229,14 @@
   }
  ],
  "forma": [
+  {
+   "fecha": "2026-12-16",
+   "vo2max": 52,
+   "umbral_s_km": 298,
+   "p5k_s": 1433,
+   "p10k_s": 2992,
+   "pmedia_s": 6692
+  },
   {
    "fecha": "2026-12-13",
    "vo2max": 52,
