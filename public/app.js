@@ -299,6 +299,7 @@ function pintarObjetivos() {
     const htmlEnlaces = enlaces.length
       ? `<div class="obj-links">${enlaces.map(l => `<a href="${esc(l.url)}"${l.priv ? ' class="priv"' : ''} target="_blank" rel="noopener noreferrer">${esc(l.texto || 'Enlace')} ↗</a>`).join('')}</div>`
       : '';
+    const htmlTiempo = Array.isArray(o.coords) && n >= 0 && n <= 7 ? `<div class="obj-tiempo" data-tiempo="${o.fecha}">Buscando la previsión…</div>` : '';
     return `<div class="obj-item${n < 0 ? ' pasado' : ''}"><button type="button" class="${cls}" data-iso="${o.fecha}">
       <span class="obj-n">${cifra}<small>${sub}</small></span>
       <span class="obj-t">
@@ -309,8 +310,9 @@ function pintarObjetivos() {
         ${o.nota ? `<span class="obj-nota">${esc(o.nota)}</span>` : ''}
         ${priv.nota ? `<span class="obj-priv">${esc(priv.nota)}</span>` : ''}
       </span>
-    </button>${htmlEnlaces}</div>`;
+    </button>${htmlTiempo}${htmlEnlaces}</div>`;
   }).join('') || '<p class="vacio">Sin carreras a la vista.</p>';
+  rellenarTiempo();
 }
 const cuando = iso => new Intl.DateTimeFormat('es-ES', { timeZone: TZ, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 function pintarPie() {
@@ -462,22 +464,297 @@ function pintar10K() {
   runs.sort((a, b) => a.fecha.localeCompare(b.fecha));
   if (!runs.length) { $('ritmoTxt').textContent = 'Aún no hay rodajes en ese rango de pulso.'; $('gRitmo').innerHTML = ''; return; }
   const ult = runs[runs.length - 1];
-  $('ritmoTxt').innerHTML = `Mismo pulso, más rápido = mejor forma. Último: <b>${mmss(ult.ritmo_s_km)}/km</b> a ${ult.fc_media} ppm (${corta(ult.fecha)}).`;
+  const media5 = runs.map((a, i) => {
+    const v = runs.slice(Math.max(0, i - 4), i + 1);
+    return { x: diaN(a.fecha), y: v.reduce((s, r) => s + r.ritmo_s_km, 0) / v.length };
+  });
+  let txtR = `Cada punto es un rodaje fácil (pulso medio entre ${PULSO_FACIL[0]} y ${PULSO_FACIL[1]}). Más arriba = más rápido con el mismo esfuerzo, o sea, mejor forma. La línea discontinua es la media de los últimos 5, para ver la tendencia sin el ruido de cada día (calor, cansancio, cuestas).`;
+  const iUlt = runs.length - 1, objetivo = diaN(ult.fecha) - 90;
+  let iAnt = -1;
+  for (let i = 4; i < iUlt; i++) if (diaN(runs[i].fecha) <= objetivo) iAnt = i;
+  if (runs.length >= 5) {
+    const ahora = media5[iUlt].y;
+    txtR += ` Ahora tu media es <b>${mmss(ahora)}/km</b>`;
+    if (iAnt >= 0) {
+      const dif = Math.round(media5[iAnt].y - ahora);
+      txtR += dif >= 5 ? `; hace unos 3 meses era ${mmss(media5[iAnt].y)}/km: vas <b>${dif} s/km más rápido</b> al mismo pulso.`
+        : dif <= -5 ? `; hace unos 3 meses era ${mmss(media5[iAnt].y)}/km: vas ${-dif} s/km más lento al mismo pulso (el calor y correr poco lo empeoran).`
+        : `, prácticamente igual que hace 3 meses.`;
+    } else txtR += '.';
+  }
+  $('ritmoTxt').innerHTML = txtR;
+  $('legRitmo').innerHTML = `<span class="rep"><i style="background:${DEPORTES[0].color}"></i>Cada rodaje</span><span class="rep"><i class="guion" style="background:var(--ink)"></i>Media de los últimos 5</span>`;
   lineas($('gRitmo'), {
-    series: [{ nombre: 'Ritmo', color: DEPORTES[0].color, puntos: runs.map(a => ({ x: diaN(a.fecha), y: a.ritmo_s_km, a })) }],
+    series: [
+      { nombre: 'Ritmo', color: DEPORTES[0].color, puntos: runs.map(a => ({ x: diaN(a.fecha), y: a.ritmo_s_km, a })) },
+      { nombre: 'Media de 5', color: 'var(--ink)', guiones: true, sinMarcas: true, puntos: media5 }
+    ],
     invertir: true, marcadores: true, tiempo: true,
     fmtY: t => mmss(t), fmtX: n => corta(deDiaN(n)),
     fmtTip: (n, filas) => {
-      const a = filas[0].p.a;
-      return `<b>${esc(cap(largo(a.fecha)))}</b><span>${mmss(a.ritmo_s_km)}/km · ${a.fc_media} ppm</span><span>${num(a.distancia_km, 2)} km</span>`;
+      const a = filas.find(f => f.p.a)?.p.a;
+      const m = filas.find(f => !f.p.a)?.p;
+      return a ? `<b>${esc(cap(largo(a.fecha)))}</b><span>${mmss(a.ritmo_s_km)}/km · ${a.fc_media} ppm</span><span>${num(a.distancia_km, 2)} km</span>${m ? `<span class="tot">Media de 5: ${mmss(m.y)}/km</span>` : ''}` : '';
     }
   });
+}
+
+/* ---------- Km corriendo por semana ----------
+   Aviso de subida fuerte: más de un 30 % y al menos 5 km sobre la semana anterior,
+   que es cuando más se cargan los tendones. Color de estado (aviso) + ▲ + texto. */
+const AVISO = '#fbb315';
+const SUBIDA = { pct: 0.3, km: 5, base: 5, saltoDesdeCero: 15 };
+const kmSemana = lunes => {
+  let km = 0;
+  for (let i = 0; i < 7; i++) for (const a of actsPorDia.get(sumar(lunes, i)) || []) if (a.tipo === 'carrera') km += a.distancia_km || 0;
+  return km;
+};
+function pintarKm() {
+  const l0 = lunesDe(hoy);
+  const semanas = Array.from({ length: 9 }, (_, i) => sumar(l0, -7 * (8 - i)));
+  const km = semanas.map(kmSemana);
+  const filas = semanas.slice(1).map((l, i) => {
+    const v = km[i + 1], prev = km[i];
+    // Con una semana anterior casi vacía, un % no dice nada (de 0 a 6 km es "+∞ %"):
+    // ahí solo avisa si saltas de golpe a 15 km o más.
+    const sube = prev >= SUBIDA.base ? v - prev >= SUBIDA.km && v > prev * (1 + SUBIDA.pct) : v >= SUBIDA.saltoDesdeCero;
+    return { etiqueta: corta(l), titulo: `Semana del ${corta(l)}${sube ? ' · ▲ subida fuerte' : ''}`, valores: sube ? { subida: v } : { km: v }, actual: l === l0, sube, v, prev };
+  });
+  const series = [{ clave: 'km', nombre: 'Km', color: DEPORTES[0].color }, { clave: 'subida', nombre: 'Km con subida fuerte', color: AVISO }];
+  $('legKm').innerHTML = filas.some(f => f.sube)
+    ? `<span class="rep"><i style="background:${DEPORTES[0].color}"></i>Km</span><span class="rep"><i style="background:${AVISO}"></i>▲ Subida fuerte</span>` : '';
+  barrasApiladas($('gKm'), { datos: filas, series, fmtValor: v => `${num(v, 1)} km`, fmtEje: t => `${t}` });
+  const act = filas[filas.length - 1], ant = filas[filas.length - 2];
+  let txt = `Cada barra son los km que corriste esa semana. Esta semana llevas <b>${num(act.v, 1)} km</b>; la pasada, ${num(ant.v, 1)} km.`;
+  if (act.sube) txt += ` <span class="st-warn">Esta semana es una subida fuerte</span>: vigila gemelos y Aquiles.`;
+  txt += ` Una barra amarilla con ▲ es una semana en la que subiste de golpe (más de un 30 % y 5 km sobre la anterior): es cuando más sufren los tendones. Subir poco a poco es lo que evita lesiones.`;
+  $('kmTxt').innerHTML = txt;
+  $('tKm').innerHTML = '<table><thead><tr><th>Semana</th><th>Km</th><th>Cambio</th></tr></thead><tbody>' +
+    filas.map(f => `<tr><td>${f.etiqueta}</td><td>${f.v ? num(f.v, 1) : '—'}</td><td>${f.prev ? `${f.v >= f.prev ? '+' : ''}${num(f.v - f.prev, 1)} km` : '—'}${f.sube ? ' ▲' : ''}</td></tr>`).join('') +
+    '</tbody></table>';
+}
+
+/* ---------- Series contra el objetivo ----------
+   Cada serie es un punto sobre una pista: a la derecha, más rápido. La franja verde
+   es el objetivo del plan (ritmo_obj). Valor y ✓/rápida/lenta siempre en texto. */
+function htmlSerie(s, obj, titulo) {
+  const ps = s.reps.map(r => r.ritmo_s_km);
+  const lo = Math.min(...ps, obj ? obj[0] : Infinity) - 8;   // más rápido
+  const hi = Math.max(...ps, obj ? obj[1] : -Infinity) + 8;  // más lento
+  const x = p => ((hi - p) / (hi - lo)) * 100;               // rápido → derecha
+  const banda = obj ? `<i class="ser-banda" style="left:${x(obj[1]).toFixed(1)}%;width:${(x(obj[0]) - x(obj[1])).toFixed(1)}%"></i>` : '';
+  const filas = s.reps.map((r, i) => {
+    const est = !obj ? '' : r.ritmo_s_km < obj[0] ? 'rápida' : r.ritmo_s_km > obj[1] ? 'lenta' : '✓';
+    const cls = !obj ? '' : est === '✓' ? 'ok' : 'fuera';
+    const extra = [r.dist_m >= 100 ? (r.dist_m >= 1000 ? `${num(r.dist_m / 1000, 2)} km` : `${r.dist_m} m`) : '', r.fc ? `${r.fc} ppm` : ''].filter(Boolean).join(' · ');
+    return `<li title="${esc(`Serie ${i + 1}: ${mmss(r.ritmo_s_km)}/km${extra ? ' · ' + extra : ''}`)}"><span class="ser-n">${i + 1}</span>
+      <span class="ser-pista">${banda}<i class="ser-punto ${cls}" style="left:${x(r.ritmo_s_km).toFixed(1)}%"></i></span>
+      <span class="ser-v">${mmss(r.ritmo_s_km)}${est ? `<small class="${cls}">${est}</small>` : ''}</span></li>`;
+  }).join('');
+  const dentro = obj ? s.reps.filter(r => r.ritmo_s_km >= obj[0] && r.ritmo_s_km <= obj[1]).length : null;
+  const media = Math.round(ps.reduce((a, b) => a + b, 0) / ps.length);
+  return `<div class="ser">
+    <div class="ser-cab"><b>${esc(titulo)}</b><span>${cap(largo(s.fecha))}</span></div>
+    <p class="expl">${obj ? `Tocaba ${mmss(obj[0])}–${mmss(obj[1])}/km (franja verde) · <b>${dentro} de ${s.reps.length}</b> dentro · ` : ''}media ${mmss(media)}/km${!obj ? refDe(s) : ''}</p>
+    <ol class="ser-l">${filas}</ol>
+    <div class="ser-eje"><span></span><span><span>más lento</span><span>más rápido</span></span><span></span></div>
+  </div>`;
+}
+function refDe(s) {
+  const m = (plan.marcas || []).find(x => x.prueba === '10K' && x.fecha > s.fecha && entre(s.fecha, x.fecha) <= 45);
+  return m ? `. Son de referencia: las hiciste ${entre(s.fecha, m.fecha) >= 28 ? 'un mes' : `${entre(s.fecha, m.fecha)} días`} antes de tu 10K en ${mmss(m.tiempo_s)} (${mmss(m.tiempo_s / 10)}/km).` : '. De referencia (sin ritmo objetivo).';
+}
+function pintarSeries() {
+  const hechas = (datos?.series || []).slice().sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 4);
+  const sesPlan = iso => (plan.dias?.[iso]?.sesiones || []).find(s => s.ritmo_obj);
+  const prox = Object.keys(plan.dias || {}).filter(iso => iso >= hoy && sesPlan(iso) && !hechas.some(h => h.fecha === iso)).sort();
+  let h = hechas.map(s => { const p = sesPlan(s.fecha); return htmlSerie(s, p?.ritmo_obj, p?.titulo || s.nombre || 'Series'); }).join('');
+  if (prox.length) {
+    h += `<ul class="ser-prox">${prox.map(iso => { const p = sesPlan(iso); return `<li><span>${esc(cap(largo(iso)))} · ${esc(p.titulo)}</span><span>${mmss(p.ritmo_obj[0])}–${mmss(p.ritmo_obj[1])}/km</span></li>`; }).join('')}</ul>
+      <p class="expl">Cuando las hagas, aquí saldrá cada serie contra su franja.</p>`;
+  }
+  $('series').innerHTML = h || '<p class="vacio">Aún no hay series.</p>';
+}
+
+/* ---------- Fuerza de pierna (Hevy) ---------- */
+const PIERNA = /sentadilla|peso muerto|caderas|gemelo|zancada|b[uú]lgara|prensa|talones/i;
+const FISIO = /spanish squat|isom[eé]tric|analgesia|talones de pie en escal|plano inclinado/i;
+let fzaSel = null;
+const nombreCorto = n => n.replace(/\s*\(Barra\)\s*$/, '');
+function pintarFuerza() {
+  const desde = sumar(hoy, -365);
+  const ses = (datos?.hevy || []).filter(h => h.fecha >= desde && h.fecha <= hoy && Array.isArray(h.detalle)).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const cuenta = new Map();
+  for (const h of ses) for (const e of h.detalle) if (e.kg && PIERNA.test(e.nombre)) cuenta.set(e.nombre, (cuenta.get(e.nombre) || 0) + 1);
+  const lista = [...cuenta].filter(([, n]) => n >= 4).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k);
+  if (!lista.length) {
+    $('fzaSel').innerHTML = ''; $('gFza').innerHTML = ''; $('tFza').innerHTML = '';
+    $('fzaTxt').textContent = 'Aún no hay ejercicios de pierna con peso suficientes para ver una progresión.';
+  } else {
+    if (!lista.includes(fzaSel)) fzaSel = lista.find(n => /^Sentadilla \(Barra\)/.test(n)) || lista[0];
+    $('fzaSel').innerHTML = lista.map(n => `<button type="button" class="chip-b${n === fzaSel ? ' on' : ''}" aria-pressed="${n === fzaSel}" data-ej="${esc(n)}">${esc(nombreCorto(n))}</button>`).join('');
+    const pts = [];
+    for (const h of ses) { const e = h.detalle.find(x => x.nombre === fzaSel && x.kg); if (e) pts.push({ x: diaN(h.fecha), y: e.kg, e, fecha: h.fecha }); }
+    lineas($('gFza'), {
+      series: [{ nombre: nombreCorto(fzaSel), color: DEPORTES[3].color, puntos: pts }],
+      marcadores: true, alto: 180,
+      fmtY: t => `${num(t, 1)} kg`, fmtX: n => corta(deDiaN(n)),
+      fmtTip: (n, filas) => { const p = filas[0].p; return `<b>${esc(cap(largo(p.fecha)))}</b><span>${num(p.e.kg, 1)} kg × ${p.e.reps_kg}</span><span>${p.e.series} series</span>`; }
+    });
+    const mejor = pts.reduce((m, p) => (p.y > m.y || (p.y === m.y && p.e.reps_kg > m.e.reps_kg) ? p : m), pts[0]);
+    const ult = pts[pts.length - 1];
+    $('fzaTxt').innerHTML = `Cada punto es el peso de tu serie más pesada ese día (toca otro ejercicio arriba para cambiar). Si la línea sube, estás más fuerte. La última vez: <b>${num(ult.y, 1)} kg × ${ult.e.reps_kg}</b> (${corta(ult.fecha)}); tu máximo del último año: ${num(mejor.y, 1)} kg × ${mejor.e.reps_kg} (${corta(mejor.fecha)}).`;
+    $('tFza').innerHTML = '<table><thead><tr><th>Día</th><th>Peso × reps</th><th>Series</th></tr></thead><tbody>' +
+      pts.slice().reverse().map(p => `<tr><td>${corta(p.fecha)}</td><td>${num(p.y, 1)} kg × ${p.e.reps_kg}</td><td>${p.e.series}</td></tr>`).join('') + '</tbody></table>';
+  }
+
+  // Semanas con ejercicios del fisio, desde la primera vez que aparecen en el último año
+  const conFisio = ses.filter(h => h.detalle.some(e => FISIO.test(e.nombre)));
+  if (!conFisio.length) { $('fisio').innerHTML = '<p class="vacio">Sin ejercicios del fisio en el último año.</p>'; return; }
+  // Desde el bloque actual: si hubo más de 8 semanas sin ellos, empieza de nuevo ahí
+  let ini = 0;
+  for (let i = 1; i < conFisio.length; i++) if (entre(conFisio[i - 1].fecha, conFisio[i].fecha) > 56) ini = i;
+  const l0 = lunesDe(hoy), lIni = lunesDe(conFisio[ini].fecha);
+  const hechas = new Set(conFisio.map(h => lunesDe(h.fecha)));
+  const semanas = [];
+  for (let l = lIni; l <= l0; l = sumar(l, 7)) semanas.push(l);
+  const n = semanas.filter(l => hechas.has(l)).length;
+  $('fisio').innerHTML = `<p class="expl">Cada cuadrado es una semana desde que empezaste este bloque (${corta(lIni)}); relleno si esa semana hiciste los ejercicios del fisio al menos una vez. Los has hecho <b>${n} de ${semanas.length} semanas</b>. Al tendón lo protege la constancia, no la cantidad: lo ideal es que no haya huecos.</p>
+    <div class="fisio">${semanas.map(l => `<i class="${[hechas.has(l) ? 'si' : '', l === l0 ? 'ahora' : ''].join(' ')}" title="${esc(`Semana del ${corta(l)}: ${hechas.has(l) ? 'sí' : 'no'}`)}"></i>`).join('')}</div>`;
+}
+$('fzaSel').addEventListener('click', e => {
+  const b = e.target.closest('[data-ej]');
+  if (!b) return;
+  fzaSel = b.dataset.ej;
+  pintarFuerza();
+});
+
+/* ---------- Mejores marcas ----------
+   Las de plan.marcas (tiempo oficial). Si en una carrera del plan ya corrida el
+   reloj da un tiempo mejor, pasa a ser la marca hasta que se apunte el oficial. */
+const DIST_PRUEBA = { '10K': 10, 'Media maratón': 21.0975 };
+function pintarMarcas() {
+  const marcas = (plan.marcas || []).map(m => ({ ...m }));
+  for (const o of plan.objetivos || []) {
+    if (o.fecha > hoy) continue;
+    const txt = `${o.corto || ''} ${o.nombre || ''}`;
+    const prueba = /10k/i.test(txt) ? '10K' : /media|21k/i.test(txt) ? 'Media maratón' : null;
+    if (!prueba) continue;
+    const minKm = prueba === '10K' ? 9.5 : 20.5;
+    const a = (actsPorDia.get(o.fecha) || []).filter(x => x.tipo === 'carrera' && (x.distancia_km || 0) >= minKm)
+      .sort((x, y) => y.distancia_km - x.distancia_km)[0];
+    if (!a) continue;
+    const m = marcas.find(x => x.prueba === prueba);
+    const nueva = { prueba, tiempo_s: a.duracion_s, fecha: o.fecha, nombre: o.nombre, reloj: true, nueva: true };
+    if (!m) marcas.push(nueva);
+    else if (a.duracion_s < m.tiempo_s) Object.assign(m, nueva, { anterior: m.tiempo_s });
+  }
+  if (!marcas.length) { $('marcas').innerHTML = '<p class="vacio">Sin marcas apuntadas.</p>'; return; }
+  $('marcas').innerHTML = `<p class="expl">Tu mejor tiempo en cada distancia. Si lo bates en una carrera del plan, se actualiza solo.</p><div class="marcas">${marcas.map(m => {
+    const dist = DIST_PRUEBA[m.prueba];
+    return `<div class="marca">
+      <p class="marca-p">${esc(m.prueba)}${m.nueva ? '<span class="marca-nueva">NUEVA</span>' : ''}</p>
+      <p class="marca-t">${mmss(m.tiempo_s)}</p>
+      <p class="marca-d">${dist ? `${mmss(m.tiempo_s / dist)}/km · ` : ''}${esc(corta(m.fecha))} ${m.fecha.slice(0, 4)}${m.nombre ? ` · ${esc(m.nombre)}` : ''}</p>
+      ${m.reloj ? `<p class="marca-d">Tiempo del reloj${m.anterior ? `; antes ${mmss(m.anterior)}` : ''}. Pásame el oficial y lo cambio.</p>` : ''}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- Tu año ---------- */
+function pintarAnio() {
+  const y = hoy.slice(0, 4);
+  $('hAnio').textContent = `Tu ${y}`;
+  const por = Object.fromEntries(DEPORTES.map(d => [d.clave, { n: 0, h: 0, km: 0 }]));
+  const dias = new Set();
+  let larga = null, semMax = null;
+  const horasSem = new Map();
+  for (const [iso, l] of actsPorDia) {
+    if (!iso.startsWith(y) || iso > hoy) continue;
+    for (const a of l) {
+      if (!ENTRENO.has(a.tipo)) continue;
+      const p = por[a.tipo];
+      p.n++; p.h += (a.duracion_s || 0) / 3600;
+      if (a.tipo !== 'fuerza') p.km += a.distancia_km || 0;
+      dias.add(iso);
+      const ls = lunesDe(iso); horasSem.set(ls, (horasSem.get(ls) || 0) + (a.duracion_s || 0) / 3600);
+      if (a.tipo === 'carrera' && (!larga || (a.distancia_km || 0) > larga.distancia_km)) larga = a;
+    }
+  }
+  for (const [l, hh] of horasSem) if (!semMax || hh > semMax[1]) semMax = [l, hh];
+  let racha = 0, cur = 0, prev = null;
+  for (const d of [...dias].sort()) { cur = prev && entre(prev, d) === 1 ? cur + 1 : 1; racha = Math.max(racha, cur); prev = d; }
+  const horas = Object.values(por).reduce((s, p) => s + p.h, 0);
+  const transcurridos = entre(`${y}-01-01`, hoy) + 1;
+  $('anio').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-n">${Math.round(horas)}<small>h</small></span><span class="kpi-l">entrenando en total</span></div>
+      <div class="kpi"><span class="kpi-n">${dias.size}<small>/${transcurridos}</small></span><span class="kpi-l">días entrenados de los que van de año</span></div>
+      <div class="kpi"><span class="kpi-n">${num(por.carrera.km, 0)}<small>km</small></span><span class="kpi-l">corriendo</span></div>
+      <div class="kpi"><span class="kpi-n">${racha}<small>días</small></span><span class="kpi-l">seguidos entrenando, tu mejor racha</span></div>
+    </div>
+    <table class="tabla-anio"><thead><tr><th>Deporte</th><th>Sesiones</th><th>Horas</th><th>Km</th></tr></thead><tbody>
+      ${DEPORTES.map(d => { const p = por[d.clave]; return `<tr><td><span class="rep"><i style="background:${d.color}"></i>${d.nombre}</span></td><td>${p.n || '—'}</td><td>${p.h ? hm(p.h) : '—'}</td><td>${p.km ? num(p.km, 0) : '—'}</td></tr>`; }).join('')}
+    </tbody></table>
+    <p class="expl">${larga ? `Salida más larga: <b>${num(larga.distancia_km, 1)} km</b> (${corta(larga.fecha)}).` : ''}${semMax ? ` Semana con más horas: la del ${corta(semMax[0])}, ${hm(semMax[1])}.` : ''}</p>`;
+
+  // Mapa de constancia: 12 meses, un cuadrado por día
+  $('legMapa').innerHTML = DEPORTES.map(d => `<span class="rep"><i style="background:${d.color}"></i>${d.nombre}</span>`).join('') +
+    '<span class="rep"><i style="background:#e1e1e4"></i>Sin entreno</span>';
+  let h = '';
+  for (let m = 0; m < 12; m++) {
+    const ini = `${y}-${String(m + 1).padStart(2, '0')}-01`;
+    const nd = new Date(Date.UTC(+y, m + 1, 0)).getUTCDate();
+    let celdas = '<span></span>'.repeat(diaSem(ini));
+    for (let d = 1; d <= nd; d++) {
+      const iso = `${ini.slice(0, 8)}${String(d).padStart(2, '0')}`;
+      const t = {};
+      for (const a of actsPorDia.get(iso) || []) if (ENTRENO.has(a.tipo)) t[a.tipo] = (t[a.tipo] || 0) + (a.duracion_s || 0);
+      const dom = Object.entries(t).sort((a, b) => b[1] - a[1])[0]?.[0];
+      const fut = iso > hoy;
+      const tit = `${corta(iso)}${Object.keys(t).length ? ' · ' + Object.entries(t).map(([k, v]) => `${TIPOS[k].lbl} ${dur(v)}`).join(', ') : fut ? '' : ' · sin entreno'}`;
+      celdas += `<span class="${['mp-d', dom ? `t-${dom}` : '', fut ? 'fut' : '', iso === hoy ? 'hoy' : ''].filter(Boolean).join(' ')}"${fut ? '' : ` data-iso="${iso}"`} title="${esc(tit)}"></span>`;
+    }
+    h += `<div class="mp-mes"><p class="mp-t">${MES3[m]}</p><div class="mp-g">${celdas}</div></div>`;
+  }
+  $('mapa').innerHTML = h;
+}
+
+/* ---------- Tiempo para la carrera (Open-Meteo) ----------
+   Solo desde 7 días antes, para carreras con coords. Se pide una vez por carrera y sesión. */
+const tiempoCache = new Map();
+const cielo = c => c === 0 ? 'Despejado' : c <= 2 ? 'Poco nuboso' : c === 3 ? 'Nublado' : c <= 48 ? 'Niebla' : c <= 57 ? 'Llovizna'
+  : c <= 67 ? 'Lluvia' : c <= 77 ? 'Nieve' : c <= 82 ? 'Chubascos' : c <= 86 ? 'Nieve' : 'Tormenta';
+function pedirTiempo(o) {
+  if (!tiempoCache.has(o.fecha)) {
+    const [lat, lon] = o.coords;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+      '&hourly=temperature_2m,apparent_temperature,precipitation_probability,relative_humidity_2m,wind_speed_10m,weather_code' +
+      `&timezone=Europe%2FMadrid&start_date=${o.fecha}&end_date=${o.fecha}`;
+    const p = fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+    p.catch(() => tiempoCache.delete(o.fecha));
+    tiempoCache.set(o.fecha, p);
+  }
+  return tiempoCache.get(o.fecha);
+}
+function rellenarTiempo() {
+  for (const el of document.querySelectorAll('[data-tiempo]')) {
+    const o = (plan.objetivos || []).find(x => x.fecha === el.dataset.tiempo);
+    if (!o) continue;
+    const hora = (o.hora || '09:00').slice(0, 2);
+    pedirTiempo(o).then(j => {
+      const i = (j.hourly?.time || []).indexOf(`${o.fecha}T${hora}:00`);
+      if (i < 0) throw new Error('sin hora');
+      const v = k => j.hourly[k]?.[i];
+      el.innerHTML = `Previsión a las ${Number(hora)}:00: <b>${Math.round(v('temperature_2m'))} °C</b> (sensación ${Math.round(v('apparent_temperature'))} °C) · ${cielo(v('weather_code'))} · lluvia ${v('precipitation_probability') ?? '—'} % · viento ${Math.round(v('wind_speed_10m'))} km/h · humedad ${v('relative_humidity_2m')} %<small>Previsión de Open-Meteo; se afina según se acerca el día.</small>`;
+    }).catch(() => { el.textContent = 'No he podido cargar la previsión del tiempo.'; });
+  }
 }
 
 function pintarDatos() {
   if ($('vDatos').hidden) return;          // los gráficos necesitan ancho real
   if (!datos) { $('semNum').innerHTML = '<p class="vacio">No he podido cargar los datos.</p>'; return; }
-  pintarSemanaNumeros(); pintarHoras(); pintarCarga(); pintar10K(); pintarPie();
+  pintarSemanaNumeros(); pintarHoras(); pintarKm(); pintarCarga(); pintar10K(); pintarSeries(); pintarFuerza(); pintarMarcas(); pintarAnio(); pintarPie();
 }
 
 /* ---------- Pestañas ---------- */

@@ -1,8 +1,12 @@
 {
-  "actualizado": "2026-12-16T13:20:00+01:00",
+  "actualizado": "2026-12-16T14:30:00+01:00",
   "aviso": "Se corre martes, jueves y domingo (todo está en el COROS). Bici: solo rodillo. Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; ese boxeo pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
+  "marcas": [
+    { "prueba": "10K", "tiempo_s": 3079, "fecha": "2026-04-12" },
+    { "prueba": "Media maratón", "tiempo_s": 7310, "fecha": "2026-02-15", "nombre": "Media de Torrent" }
+  ],
   "objetivos": [
     {
       "fecha": "2026-12-27",
@@ -10,6 +14,7 @@
       "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)",
       "corto": "SSV",
       "lugar": "Plaça de la Constitució, junto al Castell",
+      "coords": [39.4563, -0.4612],
       "meta": "Sin crono: 4,6 km suave-alegre",
       "estado": "no competitiva",
       "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.",
@@ -26,6 +31,7 @@
       "lugar": "Paseo de la Alameda",
       "meta": "52-53 min",
       "meta_s": [3120, 3180],
+      "coords": [39.4740, -0.3640],
       "estado": "confirmada",
       "enlaces": [
         { "texto": "Web oficial", "url": "https://10kvalencia.com/" },
@@ -129,7 +135,7 @@
 
     "2026-12-24": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana. Está en el COROS." }
+        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana. Está en el COROS." }
       ],
       "nota": "Nochebuena y gimnasio cerrado: se corre en la calle."
     },
@@ -157,7 +163,7 @@
 
     "2026-12-31": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10. Está en el COROS." }
+        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "ritmo_obj": [305, 310], "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10. Está en el COROS." }
       ],
       "nota": "Nochevieja y gimnasio cerrado: se corre en la calle."
     },
@@ -194,7 +200,7 @@
       "nota": "Reyes, cerrado: no hay boxeo."
     },
     "2027-01-07": { "sesiones": [
-      { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte. Está en el COROS." }
+      { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte. Está en el COROS." }
     ] },
     "2027-01-08": { "sesiones": [
       { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Solo técnica, sin sparring fuerte. No te vacíes." }

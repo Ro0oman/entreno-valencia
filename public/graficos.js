@@ -152,7 +152,7 @@ export function lineas(cont, { series, fmtY, fmtX, fmtTip, alto = 200, invertir 
         'stroke-dasharray': s.guiones ? '5 4' : null
       }, svg);
     }
-    if (marcadores || pts.length === 1) {
+    if ((marcadores && !s.sinMarcas) || pts.length === 1) {
       for (const p of pts) el('circle', { cx: x(p.x), cy: y(p.y), r: 4.5, fill: s.color, stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
     }
   }

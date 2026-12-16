@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Entreno">
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -80,7 +80,16 @@
         <div class="bloque-cab"><h2 id="hHoras">Horas por semana</h2></div>
         <div class="leyenda-g" id="legHoras"></div>
         <div id="gHoras"></div>
+        <p class="expl">Las horas que entrenaste cada semana, por deporte. Toca una barra para ver el desglose.</p>
         <details class="tabla"><summary>Ver tabla</summary><div id="tHoras"></div></details>
+      </section>
+
+      <section class="bloque" aria-labelledby="hKm">
+        <div class="bloque-cab"><h2 id="hKm">Km corriendo por semana</h2></div>
+        <div class="leyenda-g" id="legKm"></div>
+        <div id="gKm"></div>
+        <p class="expl" id="kmTxt"></p>
+        <details class="tabla"><summary>Ver tabla</summary><div id="tKm"></div></details>
       </section>
 
       <section class="bloque" aria-labelledby="hCarga">
@@ -96,8 +105,36 @@
         <div id="gPred"></div>
         <p class="expl" id="predNota"></p>
         <h3 class="sub-t">Ritmo a 145-162 ppm</h3>
+        <div class="leyenda-g" id="legRitmo"></div>
         <div id="gRitmo"></div>
         <p class="expl" id="ritmoTxt"></p>
+        <h3 class="sub-t">Series contra el objetivo</h3>
+        <p class="expl">Cada fila es una serie: el punto es el ritmo que hiciste y la franja verde el que tocaba; cuanto más a la derecha, más rápido. Lo ideal es que todos caigan dentro: ir más rápido de la cuenta también es fallar, porque cansa para las siguientes.</p>
+        <div id="series"></div>
+      </section>
+
+      <section class="bloque" aria-labelledby="hFza">
+        <div class="bloque-cab"><h2 id="hFza">Fuerza de pierna</h2></div>
+        <div class="chips" id="fzaSel" role="group" aria-label="Ejercicio"></div>
+        <div id="gFza"></div>
+        <p class="expl" id="fzaTxt"></p>
+        <details class="tabla"><summary>Ver tabla</summary><div id="tFza"></div></details>
+        <h3 class="sub-t">Ejercicios del fisio</h3>
+        <div id="fisio"></div>
+      </section>
+
+      <section class="bloque" aria-labelledby="hMarcas">
+        <div class="bloque-cab"><h2 id="hMarcas">Mejores marcas</h2></div>
+        <div id="marcas"></div>
+      </section>
+
+      <section class="bloque d-anio" aria-labelledby="hAnio">
+        <div class="bloque-cab"><h2 id="hAnio">Tu año</h2></div>
+        <div id="anio"></div>
+        <h3 class="sub-t">Constancia</h3>
+        <div class="leyenda-g" id="legMapa"></div>
+        <div class="mapa" id="mapa"></div>
+        <p class="expl">Un cuadrado por día, del color del deporte con más tiempo. Toca un día para ver el detalle.</p>
       </section>
 
       <footer class="pie" id="pieDatos"></footer>
@@ -133,6 +170,6 @@
   </form>
 </dialog>
 
-<script type="module" src="app.js?v=10"></script>
+<script type="module" src="app.js?v=12"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@ app.disable('x-powered-by');
 
 /* Cabeceras de seguridad. Todo del mismo origen salvo:
    - GA4 (googletagmanager / google-analytics)
+   - api.open-meteo.com: previsión del tiempo la semana de cada carrera
    - raw.githubusercontent.com: la web lee plan.json también desde GitHub, así
      un push se ve en unos minutos aunque Coolify no haya redesplegado. */
 app.use((_req, res, next) => {
@@ -20,7 +21,7 @@ app.use((_req, res, next) => {
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Content-Security-Policy',
     "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; " +
-    "connect-src 'self' https://raw.githubusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; " +
+    "connect-src 'self' https://raw.githubusercontent.com https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; " +
     "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; " +
     "font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
   res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');

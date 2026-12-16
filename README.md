@@ -35,6 +35,14 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
       "lugar": "…", "meta": "52-53 min", "estado": "confirmada" }
     // "sinCuenta": true → sale en la lista y el calendario, pero no en la cuenta atrás de arriba
     // "enlaces": [{ "texto": "Web oficial", "url": "https://…" }] → botones bajo la carrera (solo https)
+    // "coords": [39.474, -0.364] → previsión del tiempo (Open-Meteo) a la hora de salida, desde 7 días antes
+  ],
+
+  "marcas": [                      // mejores marcas, tiempo oficial en segundos
+    { "prueba": "10K", "tiempo_s": 3079, "fecha": "2026-04-12" },
+    { "prueba": "Media maratón", "tiempo_s": 7310, "fecha": "2026-02-15", "nombre": "Media de Torrent" }
+    // Si en una carrera del plan ya corrida (10K o media) el reloj da un tiempo mejor,
+    // la web la enseña como NUEVA con el tiempo del reloj hasta que se apunte el oficial aquí.
   ],
 
   "semanaTipo": {                  // lunes, martes, miercoles, jueves, viernes, sabado, domingo
@@ -68,6 +76,7 @@ que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se m
 | `estado` | `"hecho"` · `"saltado"` |
 | `dato` | Lo que salió (`"26,4 km · 1h11 · 169 ppm"`) |
 | `bloques` | Listas de ejercicios: `[{ "titulo": "Movilidad · 10 min", "items": [["Gato-vaca", "10"], "Postura del niño"] }]` |
+| `ritmo_obj` | Franja de ritmo de las series en s/km (`[305, 315]` = 5:05–5:15). La pestaña Datos compara cada serie con ella |
 
 Antes de hacer push: `node -e "JSON.parse(require('fs').readFileSync('public/plan.json'))"`.
 
@@ -104,7 +113,8 @@ los conectores de COROS y Hevy.
 node scripts/importar.mjs coros  salida.txt   # querySportRecords
 node scripts/importar.mjs carga  salida.txt   # queryTrainingLoadAssessment
 node scripts/importar.mjs forma  salida.txt   # queryFitnessAssessmentOverview
-node scripts/importar.mjs hevy   salida.json  # get_user_workouts
+node scripts/importar.mjs hevy   salida.json  # get_user_workouts (guarda también el mejor set de cada ejercicio)
+node scripts/importar.mjs series vueltas.json # queryActivityLapData de un día de series (importa antes "coros")
 node scripts/importar.mjs ignorar 482355565423526089   # quita una actividad y no la reimporta
 ```
 
@@ -122,6 +132,14 @@ Qué guarda y qué no:
 | Actividades: fecha, tipo, duración, distancia, ritmo, FC media, series | Coordenadas |
 | Carga corta/larga y relación (COROS) | Sueño, HRV, pulso en reposo |
 | Predicciones 5K/10K/media y VO2max (una por importación) | Nombres automáticos con el pueblo ("Alacuás Ciclismo") |
+| Hevy: por ejercicio, series y mejor set (kg × reps) | |
+| Series: ritmo, distancia y FC media de cada serie | |
+
+**Pestaña Datos**, de arriba abajo: esta semana · horas por semana · km corriendo por
+semana (aviso ▲ si subes más de un 30 % y 5 km de golpe) · carga · camino al 10K
+(predicción, ritmo a pulso fácil, series contra el objetivo) · fuerza de pierna y
+semanas con ejercicios del fisio · mejores marcas · tu año (totales y mapa de constancia).
+Cada bloque explica debajo qué es y cómo se lee.
 
 **Cómo se cruza con el plan:** una sesión planificada queda hecha si ese día hay
 una actividad del mismo tipo (`carrera`, `bici`, `boxeo`, `fuerza`; el día `flexible`

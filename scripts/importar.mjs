@@ -5,7 +5,10 @@
      node scripts/importar.mjs coros  <archivo>   salida de querySportRecords
      node scripts/importar.mjs carga  <archivo>   salida de queryTrainingLoadAssessment
      node scripts/importar.mjs forma  <archivo>   salida de queryFitnessAssessmentOverview
-     node scripts/importar.mjs hevy   <archivo>   salida de get_user_workouts (JSON)
+     node scripts/importar.mjs hevy   <archivo>   salida de get_user_workouts (JSON); guarda también
+                                                  el mejor set de cada ejercicio (detalle)
+     node scripts/importar.mjs series <archivo>   salida de queryActivityLapData de un día de series
+                                                  (importa antes la actividad con "coros")
      node scripts/importar.mjs ignorar <labelId>  quita una actividad de COROS y no la vuelve a importar
                                                   (p. ej. el duplicado de un .fit de MyWhoosh)
 
@@ -28,10 +31,13 @@ const TZ = 'Europe/Madrid';
 /* ---------- utilidades ---------- */
 const leerTexto = (f) => {
   let t = fs.readFileSync(f, 'utf8').trim();
-  // La salida del conector a veces llega como string JSON ("...\n...")
-  if (t.startsWith('"')) { try { t = JSON.parse(t); } catch { /* se queda como está */ } }
-  // o envuelta como [{type:'text', text:'...'}]
-  if (t.startsWith('[')) { try { const a = JSON.parse(t); if (a[0]?.text) t = a.map(x => x.text).join('\n'); } catch { /* idem */ } }
+  // La salida del conector puede llegar envuelta: [{type:'text', text:'...'}] y/o
+  // como string JSON ("...\n..."), a veces las dos cosas. Se desenvuelve hasta el texto.
+  for (let i = 0; i < 3; i++) {
+    if (t.startsWith('"')) { try { t = String(JSON.parse(t)).trim(); continue; } catch { /* se queda */ } }
+    if (t.startsWith('[')) { try { const a = JSON.parse(t); if (a[0]?.text) { t = a.map(x => x.text).join('\n').trim(); continue; } } catch { /* idem */ } }
+    break;
+  }
   return t;
 };
 const aSeg = (hms) => hms.split(':').map(Number).reduce((a, n) => a * 60 + n, 0); // "1:17:22" | "57:42"
@@ -54,7 +60,7 @@ const ahoraISO = () => {
 
 const cargarDatos = () => {
   try { return JSON.parse(fs.readFileSync(DATOS, 'utf8')); }
-  catch { return { actualizado: null, actividades: [], hevy: [], carga: [], forma: [], ignorar: [] }; }
+  catch { return { actualizado: null, actividades: [], hevy: [], carga: [], forma: [], series: [], ignorar: [] }; }
 };
 const guardar = (d) => {
   d.actualizado = ahoraISO();
@@ -64,6 +70,7 @@ const guardar = (d) => {
   d.hevy.sort((a, b) => b.inicio - a.inicio);
   d.carga.sort((a, b) => b.fecha.localeCompare(a.fecha));
   d.forma.sort((a, b) => b.fecha.localeCompare(a.fecha));
+  d.series.sort((a, b) => b.fecha.localeCompare(a.fecha));
   const tmp = DATOS + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(d, null, 1) + '\n');
   fs.renameSync(tmp, DATOS);
@@ -152,9 +159,46 @@ function importarHevy(texto) {
       titulo: w.title,
       ejercicios: (w.exercises || []).length,
       series,
-      volumen_kg: Math.round(volumen)
+      volumen_kg: Math.round(volumen),
+      detalle: (w.exercises || []).map(e => {
+        const sets = (e.sets || []).filter(s => s.type !== 'warmup');
+        const top = sets.filter(s => s.weight_kg > 0 && s.reps).sort((a, b) => b.weight_kg - a.weight_kg || b.reps - a.reps)[0];
+        const x = { nombre: String(e.title || '').replace(/\s+/g, ' ').trim(), plantilla: e.exercise_template_id, series: sets.length };
+        if (top) { x.kg = top.weight_kg; x.reps_kg = top.reps; }
+        const reps = sets.reduce((n, s) => n + (s.reps || 0), 0);
+        const seg = sets.reduce((n, s) => n + (s.duration_seconds || 0), 0);
+        if (reps) x.reps = reps;
+        if (seg) x.seg = seg;
+        return x;
+      }).filter(x => x.series)
     };
   });
+}
+
+/* Series: vueltas de COROS de un entreno de series. Usa los pasos del entreno
+   estructurado (grupo 2) y, si no hay, las vueltas manuales/automáticas (grupo 10).
+   Quita calentamiento y vuelta a la calma (primera y última) y se queda con las
+   vueltas más rápidas que la media de las del medio: las series. Distancias de
+   COROS en centímetros; ritmos en s/km. */
+function importarSeries(texto, d) {
+  const j = JSON.parse(texto);
+  const grupos = j.lapGroups || [];
+  const g = grupos.find(x => x.type === 2 && (x.laps || []).length >= 3) || grupos.find(x => x.type === 10 && (x.laps || []).length >= 3);
+  if (!g) return [];
+  const vueltas = g.laps.map(l => ({
+    dist_m: Math.round((l.distance || 0) / 100),
+    dur_s: Math.round(l.time || 0),
+    ritmo_s_km: Math.round(l.avgPace) || (l.distance ? Math.round(l.time / (l.distance / 100000)) : null),
+    fc: l.avgHr || null
+  }));
+  const medio = vueltas.slice(1, -1).filter(v => v.ritmo_s_km);
+  if (medio.length < 2) return [];
+  const media = medio.reduce((t, v) => t + v.ritmo_s_km, 0) / medio.length;
+  const reps = medio.filter(v => v.ritmo_s_km < media).map(v => { if (!v.fc) delete v.fc; return v; });
+  const id = String(j.labelId);
+  const act = d.actividades.find(a => a.id === id);
+  if (!act) { console.error(`La actividad ${id} no está en datos.json: impórtala antes con el modo "coros".`); process.exit(2); }
+  return [{ id, fecha: act.fecha, nombre: act.nombre || null, reps }];
 }
 
 /* ---------- fusión ---------- */
@@ -172,11 +216,11 @@ function fusionar(lista, nuevos, clave) {
 
 const [, , modo, archivo] = process.argv;
 if (!modo || !archivo) {
-  console.error('Uso: node scripts/importar.mjs <coros|carga|forma|hevy> <archivo>  |  ignorar <labelId>');
+  console.error('Uso: node scripts/importar.mjs <coros|carga|forma|hevy|series> <archivo>  |  ignorar <labelId>');
   process.exit(1);
 }
 const d = cargarDatos();
-for (const k of ['actividades', 'hevy', 'carga', 'forma', 'ignorar']) d[k] ||= [];
+for (const k of ['actividades', 'hevy', 'carga', 'forma', 'series', 'ignorar']) d[k] ||= [];
 
 if (modo === 'ignorar') {
   const id = String(archivo).trim();
@@ -197,6 +241,7 @@ if (modo === 'coros') {
 else if (modo === 'carga') { nuevos = importarCarga(texto); r = fusionar(d.carga, nuevos, 'fecha'); }
 else if (modo === 'forma') { nuevos = importarForma(texto); r = fusionar(d.forma, nuevos, 'fecha'); }
 else if (modo === 'hevy') { nuevos = importarHevy(texto); r = fusionar(d.hevy, nuevos, 'id'); }
+else if (modo === 'series') { nuevos = importarSeries(texto, d); r = fusionar(d.series, nuevos, 'id'); }
 else { console.error(`Modo desconocido: ${modo}`); process.exit(1); }
 
 if (!nuevos.length) { console.error(`No he encontrado nada que importar en ${archivo} (modo ${modo}).`); process.exit(2); }

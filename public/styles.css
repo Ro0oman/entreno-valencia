@@ -101,6 +101,63 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card.manana .kick .fecha{color:var(--muted)}
 .card.manana .ses h3{font-size:21px}
 
+/* ---------- Km por semana, series, fuerza, marcas, año, tiempo ---------- */
+.st-warn{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:#7a5400}
+.st-warn::before{content:"▲";color:#fbb315;font-size:11px}
+
+.ser{border:1px solid var(--divider);background:#f7f7f8;padding:10px 12px;margin-top:10px}
+.ser-cab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ser-cab b{font-family:var(--hd);font-size:17px;font-weight:600}
+.ser-cab span{font-size:13px;color:var(--muted)}
+.ser-l{list-style:none;margin:8px 0 0;padding:0}
+.ser-l li{display:grid;grid-template-columns:18px 1fr 92px;align-items:center;gap:10px;padding:4px 0}
+.ser-n{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.ser-pista{position:relative;height:16px;border-bottom:1px solid var(--divider)}
+.ser-banda{position:absolute;top:2px;bottom:2px;background:rgba(10,172,35,.16);border-left:1px solid rgba(10,172,35,.5);border-right:1px solid rgba(10,172,35,.5)}
+.ser-punto{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #f7f7f8}
+.ser-punto.ok{background:#0aac23}
+.ser-punto.fuera{background:#fbb315}
+.ser-v{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ser-v small{font-size:12px;color:var(--muted);margin-left:4px}
+.ser-v small.ok{color:#006c10}
+.ser-eje{display:grid;grid-template-columns:18px 1fr 92px;gap:10px;font-size:11px;color:var(--muted2)}
+.ser-eje span:nth-child(2){display:flex;justify-content:space-between}
+.ser-prox{list-style:none;margin:8px 0 0;padding:0}
+.ser-prox li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid var(--divider)}
+.ser-prox li span:last-child{color:var(--muted);white-space:nowrap}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip-b{height:32px;padding:0 10px;border:1px solid var(--divider);background:#fff;font-size:13px;color:var(--text)}
+.chip-b.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.fisio{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.fisio i{width:16px;height:16px;border:1px solid var(--divider);background:#fff}
+.fisio i.si{background:#f2a600;border-color:#f2a600}
+.fisio i.ahora{outline:2px solid var(--ink);outline-offset:1px}
+
+.marcas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.marca{border:1px solid var(--divider);background:#f7f7f8;padding:12px}
+.marca-p{font-family:var(--hd);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted3)}
+.marca-t{font-family:var(--hd);font-size:34px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.marca-d{font-size:13px;color:var(--muted)}
+.marca-nueva{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--ink);color:#fff;vertical-align:middle}
+
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 12px;margin-top:6px}
+.mp-t{font-family:var(--hd);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted3);margin-bottom:3px}
+.mp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mp-d{aspect-ratio:1;background:#e1e1e4;cursor:pointer}
+.mp-d[class*="t-"]{background:var(--tc)}
+.mp-d.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--divider);cursor:default}
+.mp-d.hoy{outline:2px solid var(--ink);outline-offset:1px}
+
+.tabla-anio{width:100%;max-width:640px;border-collapse:collapse;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.tabla-anio th{font-size:12px;font-weight:600;color:var(--muted);text-align:right;padding:6px 0;border-bottom:1px solid var(--divider)}
+.tabla-anio td{text-align:right;padding:7px 0;border-bottom:1px solid var(--divider)}
+.tabla-anio th:first-child,.tabla-anio td:first-child{text-align:left}
+.obj-tiempo{padding:0 12px 12px 86px;margin-top:-1px;border:1px solid var(--divider);border-top:0;background:#f7f7f8;font-size:13.5px;color:var(--muted)}
+.obj-tiempo b{color:var(--text);font-weight:600}
+.obj-tiempo small{display:block;font-size:11px;color:var(--muted2);margin-top:2px}
+
 /* ---------- Sesión ---------- */
 .ses{border-left:3px solid var(--tc);padding:2px 0 2px 12px;margin-top:14px}
 .ses.prov{border-left-style:dashed}
@@ -355,7 +412,8 @@ details.tabla th{font-family:var(--hd);font-weight:600;font-size:12px;color:var(
 
   /* Datos: resumen arriba, horas y carga lado a lado, 10K abajo */
   .vdatos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start}
-  .vdatos .d-sem,.vdatos .d-10k,.vdatos .pie{grid-column:1/-1}
+  .vdatos .d-sem,.vdatos .d-10k,.vdatos .d-anio,.vdatos .pie{grid-column:1/-1}
+  .mapa{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 18px}
   .kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
   .kpi-n{font-size:36px}
 
