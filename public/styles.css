@@ -181,6 +181,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .obj-nom{font-family:var(--hd);font-weight:600;font-size:19px;line-height:1.15;margin-top:2px}
 .obj-lin,.obj-nota{font-size:13px;color:var(--muted)}
 .obj-meta{font-size:13px;color:var(--accent800);font-weight:500}
+.obj-item{display:grid}
+.obj-links{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px 86px;margin-top:-1px;
+  border:1px solid var(--divider);border-top:0;background:#f7f7f8}
+.obj-links a{font-size:13px;font-weight:500;color:var(--accent700);text-decoration:none;
+  border:1px solid var(--divider);background:#fff;padding:3px 8px}
+.obj-links a:hover{background:var(--accent100)}
+.obj-item.pasado .obj-links{opacity:.55}
 
 .pie{margin-top:28px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted2)}
 

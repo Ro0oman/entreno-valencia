@@ -282,7 +282,11 @@ function pintarObjetivos() {
     const cifra = n < 0 ? '✓' : n === 0 ? 'HOY' : String(n);
     const sub = n > 0 ? (n === 1 ? 'día' : 'días') : '';
     const linea = [cap(largo(o.fecha)), o.hora, o.lugar].filter(Boolean).map(esc).join(' · ');
-    return `<button type="button" class="${cls}" data-iso="${o.fecha}">
+    const enlaces = (o.enlaces || []).filter(l => /^https:\/\//.test(l.url || ''));
+    const htmlEnlaces = enlaces.length
+      ? `<div class="obj-links">${enlaces.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.texto || 'Enlace')} ↗</a>`).join('')}</div>`
+      : '';
+    return `<div class="obj-item${n < 0 ? ' pasado' : ''}"><button type="button" class="${cls}" data-iso="${o.fecha}">
       <span class="obj-n">${cifra}<small>${sub}</small></span>
       <span class="obj-t">
         ${o.estado ? `<span class="obj-est">${esc(o.estado)}</span>` : ''}
@@ -291,7 +295,7 @@ function pintarObjetivos() {
         ${o.meta ? `<span class="obj-meta">Objetivo: ${esc(o.meta)}</span>` : ''}
         ${o.nota ? `<span class="obj-nota">${esc(o.nota)}</span>` : ''}
       </span>
-    </button>`;
+    </button>${htmlEnlaces}</div>`;
   }).join('') || '<p class="vacio">Sin carreras a la vista.</p>';
 }
 const cuando = iso => new Intl.DateTimeFormat('es-ES', { timeZone: TZ, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));

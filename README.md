@@ -34,6 +34,7 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
     { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia…", "corto": "10K",
       "lugar": "…", "meta": "52-53 min", "estado": "confirmada" }
     // "sinCuenta": true → sale en la lista y el calendario, pero no en la cuenta atrás de arriba
+    // "enlaces": [{ "texto": "Web oficial", "url": "https://…" }] → botones bajo la carrera (solo https)
   ],
 
   "semanaTipo": {                  // lunes, martes, miercoles, jueves, viernes, sabado, domingo
