@@ -1,9 +1,20 @@
 {
-  "actualizado": "2026-12-16T11:50:00+01:00",
+  "actualizado": "2026-12-16T12:05:00+01:00",
   "aviso": "Se corre martes, jueves y domingo (todo está en el COROS). Bici: solo rodillo. Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; ese boxeo pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
   "objetivos": [
+    {
+      "fecha": "2026-12-27",
+      "hora": "20:00",
+      "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)",
+      "corto": "SSV",
+      "lugar": "Plaça de la Constitució, junto al Castell",
+      "meta": "Sin crono: 4,6 km suave-alegre",
+      "estado": "no competitiva",
+      "nota": "Inscripción online hasta el 26. Dorsal en Atmosfera Sport (el 26, hasta las 13:00) o el 27 de 17 a 19 h en la salida. Sin dorsal no cuentas como inscrito.",
+      "sinCuenta": true
+    },
     {
       "fecha": "2027-01-10",
       "hora": "09:30",
@@ -112,9 +123,9 @@
     },
     "2026-12-27": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje 7 km suaves", "detalle": "Fácil de principio a fin. Está en el COROS.", "pulso": "145-162" }
+        { "tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "Recorrido largo (4,6 km). Antes, 2 km de trote para calentar; luego la carrera suave-alegre, sin apretar: vienes de las series del 24 y el 31 tienes el test. Unos 7 km en total. Está en el COROS.", "pulso": "150-170" }
       ],
-      "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
+      "nota": "Sustituye al rodaje de 7 km. No hay crono ni clasificación: es para disfrutarla."
     },
     "2026-12-29": { "sesiones": [
       { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" }

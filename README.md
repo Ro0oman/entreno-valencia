@@ -33,6 +33,7 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
   "objetivos": [                   // carreras: cuenta atrás y lista
     { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia…", "corto": "10K",
       "lugar": "…", "meta": "52-53 min", "estado": "confirmada" }
+    // "sinCuenta": true → sale en la lista y el calendario, pero no en la cuenta atrás de arriba
   ],
 
   "semanaTipo": {                  // lunes, martes, miercoles, jueves, viernes, sabado, domingo

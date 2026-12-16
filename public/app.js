@@ -203,7 +203,7 @@ function htmlCuerpo(info) {
    ============================================================ */
 function pintarCuenta() {
   const el = $('cuenta');
-  const o = (plan.objetivos || []).filter(x => x.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+  const o = (plan.objetivos || []).filter(x => x.fecha >= hoy && !x.sinCuenta).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
   if (!o) { el.hidden = true; return; }
   const n = entre(hoy, o.fecha);
   const c = esc((o.corto || '').toUpperCase()) + (o.estado === 'por decidir' ? '?' : '');
