@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Entreno">
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -31,13 +31,21 @@
   </header>
 
   <main class="scroll" id="main">
-    <section id="vPlan" role="tabpanel" aria-labelledby="tPlan">
+    <section id="vPlan" class="vplan" role="tabpanel" aria-labelledby="tPlan">
       <p class="aviso" id="aviso" hidden></p>
 
+      <div class="col col-a">
       <section class="dupla" id="dupla" aria-label="Hoy y mañana">
         <p class="cargando">Cargando el plan…</p>
       </section>
 
+      <section class="bloque b-obj" aria-labelledby="hObj">
+        <div class="bloque-cab"><h2 id="hObj">Carreras</h2></div>
+        <div class="objetivos" id="objetivos"></div>
+      </section>
+      </div>
+
+      <div class="col col-b">
       <section class="bloque" aria-labelledby="hSemana">
         <div class="bloque-cab">
           <h2 id="hSemana">Esta semana</h2>
@@ -57,17 +65,13 @@
         <div class="mes" id="mes"></div>
         <div class="leyenda" id="leyenda"></div>
       </section>
-
-      <section class="bloque" aria-labelledby="hObj">
-        <div class="bloque-cab"><h2 id="hObj">Carreras</h2></div>
-        <div class="objetivos" id="objetivos"></div>
-      </section>
+      </div>
 
       <footer class="pie" id="pie"></footer>
     </section>
 
-    <section id="vDatos" role="tabpanel" aria-labelledby="tDatos" hidden>
-      <section class="bloque primero" aria-labelledby="hSemNum">
+    <section id="vDatos" class="vdatos" role="tabpanel" aria-labelledby="tDatos" hidden>
+      <section class="bloque primero d-sem" aria-labelledby="hSemNum">
         <div class="bloque-cab"><h2 id="hSemNum">Esta semana</h2></div>
         <div id="semNum"></div>
       </section>
@@ -86,7 +90,7 @@
         <p class="expl" id="cargaTxt"></p>
       </section>
 
-      <section class="bloque" aria-labelledby="h10k">
+      <section class="bloque d-10k" aria-labelledby="h10k">
         <div class="bloque-cab"><h2 id="h10k">Camino al 10K</h2></div>
         <div id="pred"></div>
         <div id="gPred"></div>
@@ -116,6 +120,6 @@
   </div>
 </dialog>
 
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

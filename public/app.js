@@ -154,8 +154,8 @@ const resumen = info => {
   return t.length ? t.join(', ') : 'nada';
 };
 /* Fichas pequeñas para semana y mes: lo planificado + lo hecho fuera de plan */
-const fichas = info => info.sesiones.map(s => ({ t: tipo(s.tipo), abbr: abbrDe(s), prov: s.provisional, hecho: s.estado === 'hecho', falta: s.falta }))
-  .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => ({ t: a.tipo, abbr: TIPOS[a.tipo].abbr, hecho: true })));
+const fichas = info => info.sesiones.map(s => ({ t: tipo(s.tipo), abbr: abbrDe(s), full: s.titulo || lblDe(s), prov: s.provisional, hecho: s.estado === 'hecho', falta: s.falta }))
+  .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => ({ t: a.tipo, abbr: TIPOS[a.tipo].abbr, full: tituloDe(a), hecho: true })));
 
 /* ---------- Piezas ---------- */
 function htmlSesion(s) {
@@ -243,6 +243,7 @@ function pintarSemana() {
       <span class="sd-num">${numDia(iso)}</span>
       <span class="sd-bar">${barras}</span>
       <span class="sd-abbr">${esc(abbr)}${ok}</span>
+      ${f.length ? `<span class="sd-t">${esc(f[0].full)}</span>` : ''}
     </button>`;
   }).join('');
 }
@@ -257,10 +258,10 @@ function pintarMes() {
     const f = fichas(info);
     const cls = ['md', iso.slice(0, 7) !== mesVista ? 'fuera' : '', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : ''].filter(Boolean).join(' ');
     const chips = f.slice(0, 2).map(x =>
-      `<span class="mc t-${x.t}${x.prov ? ' prov' : ''}${x.hecho ? ' hecho' : ''}${x.falta ? ' falta' : ''}">${esc(x.abbr)}</span>`).join('');
+      `<span class="mc t-${x.t}${x.prov ? ' prov' : ''}${x.hecho ? ' hecho' : ''}${x.falta ? ' falta' : ''}"><span class="mc-a">${esc(x.abbr)}</span><span class="mc-f">${esc(x.full)}</span></span>`).join('');
     const mas = f.length > 2 ? `<span class="mas">+${f.length - 2}</span>` : '';
     const punto = info.nota || info.registro ? '<span class="pto" aria-hidden="true"></span>' : '';
-    html += `<button type="button" class="${cls}" data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}: ${esc(resumen(info))}">
+    html += `<button type="button" class="${cls}" data-iso="${iso}" title="${esc(resumen(info))}" aria-label="${esc(cap(largo(iso)))}: ${esc(resumen(info))}">
       <span class="md-num">${numDia(iso)}</span>${chips}${mas}${punto}
     </button>`;
   }
