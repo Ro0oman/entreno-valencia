@@ -114,6 +114,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .est.no{color:#a2463e}
 .ses h3{font-size:22px;margin-top:6px}
 .det{font-size:14.5px;color:var(--muted);margin-top:4px}
+.blq{margin-top:14px}
+.blq-t{font-family:var(--hd);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted3)}
+.blq-l{list-style:none;margin:4px 0 0;padding:0}
+.blq-l li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;
+  padding:7px 0;border-bottom:1px solid var(--divider)}
+.blq-l li:last-child{border-bottom:0}
+.blq-n{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.card.hoy .blq-t{color:var(--accent400)}
+.card.hoy .blq-l li{border-bottom-color:rgba(242,242,243,.14)}
+.card.hoy .blq-n{color:rgba(242,242,243,.65)}
 .dato{font-size:13.5px;color:var(--muted);margin-top:2px}
 .pulso{font-size:13px;color:var(--muted);margin-top:4px}
 .pulso b{font-family:var(--hd);font-weight:600;font-size:18px;color:var(--ink)}

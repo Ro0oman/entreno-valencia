@@ -173,8 +173,19 @@ function htmlSesion(s) {
     </div>
     <h3>${esc(s.titulo || lblDe(s))}</h3>
     ${s.detalle ? `<p class="det">${esc(s.detalle)}</p>` : ''}
+    ${(s.bloques || []).map(htmlBloque).join('')}
     ${s.pulso ? `<p class="pulso"><b>${esc(s.pulso)}</b> ppm</p>` : ''}
     ${s.dato ? `<p class="dato">${esc(s.dato)}</p>` : ''}
+  </div>`;
+}
+/* Lista de ejercicios: { titulo, items: ["texto" | ["texto", "cantidad"]] } */
+function htmlBloque(b) {
+  const fila = i => Array.isArray(i)
+    ? `<li><span>${esc(i[0])}</span>${i[1] ? `<span class="blq-n">${esc(i[1])}</span>` : ''}</li>`
+    : `<li><span>${esc(i)}</span></li>`;
+  return `<div class="blq">
+    ${b.titulo ? `<p class="blq-t">${esc(b.titulo)}</p>` : ''}
+    <ul class="blq-l">${(b.items || []).map(fila).join('')}</ul>
   </div>`;
 }
 function htmlActividad(a) {

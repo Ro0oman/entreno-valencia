@@ -67,6 +67,7 @@ que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se m
 | `provisional` | `true` → se pinta con borde discontinuo |
 | `estado` | `"hecho"` · `"saltado"` |
 | `dato` | Lo que salió (`"26,4 km · 1h11 · 169 ppm"`) |
+| `bloques` | Listas de ejercicios: `[{ "titulo": "Movilidad · 10 min", "items": [["Gato-vaca", "10"], "Postura del niño"] }]` |
 
 Antes de hacer push: `node -e "JSON.parse(require('fs').readFileSync('public/plan.json'))"`.
 
