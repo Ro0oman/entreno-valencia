@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-14T14:40:00+01:00",
-  "aviso": "Martes y domingo se corre (esta semana, lunes y domingo). Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; el boxeo de esos días pasa a rodillo suave o descanso.",
+  "actualizado": "2026-12-16T11:50:00+01:00",
+  "aviso": "Se corre martes, jueves y domingo (todo está en el COROS). Bici: solo rodillo. Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; ese boxeo pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
   "objetivos": [
@@ -75,25 +75,28 @@
     },
     "2026-12-17": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje suave · 30-35 min", "detalle": "Fácil, por llano y sin mirar el ritmo. A primera hora, antes de las 10. Sin progresiones esta vez.", "pulso": "145-162" }
+        { "tipo": "descanso", "titulo": "Descanso total", "detalle": "Llevas entrenando todos los días desde el 7. Hoy nada, ni rodillo." }
       ],
-      "nota": "Plan B: si llueve o notas gemelos/Aquiles, rodillo suave 40 min o descanso."
+      "nota": "Cambiado: el rodaje de hoy pasa al domingo."
     },
     "2026-12-19": {
       "sesiones": [
         { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. MyWhoosh a ritmo de poder hablar; si pasas de ~150 ppm, afloja. Mañana corres." }
       ],
-      "nota": "Cerrado: no hay boxeo."
+      "nota": "Cerrado: no hay boxeo. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj, no los dos."
     },
     "2026-12-20": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 40 min", "detalle": "Suave de principio a fin. Segunda carrera tras el parón.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Rodaje 6 km + 4 rectas", "detalle": "Fácil de principio a fin. Al final, 4 rectas de 20 s rápidas pero sueltas, con 1 min andando entre medias. Está en el COROS.", "pulso": "145-162" }
+    ] },
+    "2026-12-22": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" }
     ] },
 
     "2026-12-24": {
       "sesiones": [
-        { "tipo": "flexible", "titulo": "Día libre", "detalle": "Rodillo suave 30-45 min por la mañana, o descanso. Nochebuena: sin agobios." }
+        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana. Está en el COROS." }
       ],
-      "nota": "Cerrado: hoy no hay Fuerza A."
+      "nota": "Nochebuena y gimnasio cerrado: se corre en la calle."
     },
     "2026-12-25": {
       "sesiones": [
@@ -103,22 +106,25 @@
     },
     "2026-12-26": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 40-45 min", "detalle": "En vez de boxeo. Corto y suave, con tope de ~150 ppm: mañana toca ritmo 10K." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 40-45 min", "detalle": "En vez de boxeo. Corto y suave, con tope de ~150 ppm. Mañana corres." }
       ],
       "nota": "Cerrado: no hay boxeo."
     },
     "2026-12-27": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "8 km con ritmo 10K", "detalle": "2 km suaves + 3 × 1 km a ~5:15/km (2 min trotando entre medias) + suave hasta completar 8 km." }
+        { "tipo": "carrera", "titulo": "Rodaje 7 km suaves", "detalle": "Fácil de principio a fin. Está en el COROS.", "pulso": "145-162" }
       ],
       "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
     },
+    "2026-12-29": { "sesiones": [
+      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" }
+    ] },
 
     "2026-12-31": {
       "sesiones": [
-        { "tipo": "flexible", "titulo": "Día libre", "detalle": "Rodillo suave 30-45 min por la mañana, o descanso. Nochevieja." }
+        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10. Está en el COROS." }
       ],
-      "nota": "Cerrado: hoy no hay Fuerza A."
+      "nota": "Nochevieja y gimnasio cerrado: se corre en la calle."
     },
     "2027-01-01": {
       "sesiones": [
@@ -128,13 +134,13 @@
     },
     "2027-01-02": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. Suave, con tope de ~150 ppm: mañana es el último toque de ritmo." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. Suave, con tope de ~150 ppm. Mañana, 8 km suaves." }
       ],
       "nota": "Cerrado: no hay boxeo."
     },
     "2027-01-03": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "7 km con ritmo 10K", "detalle": "Último toque de ritmo: 3 km suaves + 2 km a ~5:15/km + 2 km suaves." }
+        { "tipo": "carrera", "titulo": "Rodaje 8 km suaves", "detalle": "La salida más larga antes de la carrera: tranquilo. Está en el COROS.", "pulso": "145-162" }
       ],
       "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
     },
@@ -144,7 +150,7 @@
       "nota": "Semana de carrera: se baja la carga."
     },
     "2027-01-05": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje corto", "detalle": "25-30 min suaves + 4 rectas de 20 s, sueltas.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Rodaje fácil 5 km", "detalle": "Solo para mantener las piernas sueltas. Está en el COROS.", "pulso": "145-162" }
     ] },
     "2027-01-06": {
       "sesiones": [
@@ -153,16 +159,19 @@
       "nota": "Reyes, cerrado: no hay boxeo."
     },
     "2027-01-07": { "sesiones": [
-      { "tipo": "descanso", "titulo": "Descanso", "detalle": "Semana de carrera: nada de nada." }
+      { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte. Está en el COROS." }
     ] },
     "2027-01-08": { "sesiones": [
-      { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Técnica y poco más. No te vacíes." }
+      { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Solo técnica, sin sparring fuerte. No te vacíes." }
     ] },
-    "2027-01-09": { "sesiones": [
-      { "tipo": "descanso", "titulo": "Sin boxeo", "detalle": "Mañana corres. Como mucho, 15 min de trote + 3 rectas." }
-    ] },
+    "2027-01-09": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Trote 15 min + 4 rectas", "detalle": "15 min muy suaves y 4 rectas de 20 s sueltas, solo para soltar piernas. Está en el COROS.", "pulso": "145-162" }
+      ],
+      "nota": "Sin boxeo: mañana corres."
+    },
     "2027-01-10": { "sesiones": [
-      { "tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. Objetivo 52-53 min: sal a ~5:15/km y no te emociones el primer km." }
+      { "tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. El ritmo de salida lo decide el test del 31: si los 2 km salieron a 5:05 con margen, a por la marca (51:19, ~5:07/km); si costaron, sal a 5:20-5:25 y aprieta los últimos 3 km. No te emociones el primer km." }
     ] },
     "2027-01-11": { "sesiones": [
       { "tipo": "descanso", "titulo": "Recuperar", "detalle": "Sin fuerza. Como mucho, los ejercicios del fisio." }
