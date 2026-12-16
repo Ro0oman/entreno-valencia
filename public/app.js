@@ -168,7 +168,7 @@ function htmlSesion(s) {
     <div class="ses-top">
       <span class="chip">${esc(lblDe(s))}</span>
       ${s.hora ? `<span class="hora">${esc(s.hora)}</span>` : ''}
-      ${s.provisional ? '<span class="prov-lbl">Provisional</span>' : ''}
+      ${s.provisional ? `<span class="prov-lbl">${s.opcional ? 'Opcional' : 'Provisional'}</span>` : ''}
       ${estado}
     </div>
     <h3>${esc(s.titulo || lblDe(s))}</h3>

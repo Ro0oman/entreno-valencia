@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T14:30:00+01:00",
+  "actualizado": "2026-12-16T19:45:00+01:00",
   "aviso": "Se corre martes, jueves y domingo (todo está en el COROS). Bici: solo rodillo. Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; ese boxeo pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
@@ -116,38 +116,49 @@
               ["Glúteo: tobillo sobre la rodilla", "por lado"],
               "Postura del niño"
             ] }
-          ] }
+          ] },
+          { "tipo": "otro", "titulo": "Sombra suave", "provisional": true, "opcional": true, "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse." }
       ],
       "nota": "Cambiado: el rodaje del jueves pasa al domingo."
     },
     "2026-12-19": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. MyWhoosh a ritmo de poder hablar; si pasas de ~150 ppm, afloja. Mañana corres." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. MyWhoosh a ritmo de poder hablar; si pasas de ~150 ppm, afloja. Mañana corres." },
+        { "tipo": "otro", "titulo": "Sombra con mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 2 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." }
       ],
       "nota": "Cerrado: no hay boxeo. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj, no los dos."
     },
     "2026-12-20": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje 6 km + 4 rectas", "detalle": "Fácil de principio a fin. Al final, 4 rectas de 20 s rápidas pero sueltas, con 1 min andando entre medias. Está en el COROS.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Rodaje 6 km + 4 rectas", "detalle": "Fácil de principio a fin. Al final, 4 rectas de 20 s rápidas pero sueltas, con 1 min andando entre medias. Está en el COROS.", "pulso": "145-162" },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
+    ] },
+    "2026-12-21": { "sesiones": [
+      { "tipo": "fuerza", "titulo": "Pierna · bloque 10K", "detalle": "Rutina de Hevy: pierna + ejercicios del fisio. ~35 min, RPE 6-7, sin ir al fallo." },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
     ] },
     "2026-12-22": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
     ] },
 
     "2026-12-24": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana. Está en el COROS." }
+        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana. Está en el COROS." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
       ],
       "nota": "Nochebuena y gimnasio cerrado: se corre en la calle."
     },
     "2026-12-25": {
       "sesiones": [
-        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre del todo." }
+        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre del todo." },
+        { "tipo": "otro", "titulo": "Sombra suave", "provisional": true, "opcional": true, "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse." }
       ],
       "nota": "Cerrado: no hay boxeo."
     },
     "2026-12-26": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 40-45 min", "detalle": "En vez de boxeo. Corto y suave, con tope de ~150 ppm. Mañana corres." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 40-45 min", "detalle": "En vez de boxeo. Corto y suave, con tope de ~150 ppm. Mañana corres." },
+        { "tipo": "otro", "titulo": "Sombra con mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 2 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." }
       ],
       "nota": "Cerrado: no hay boxeo."
     },
@@ -157,50 +168,63 @@
       ],
       "nota": "Sustituye al rodaje de 7 km. No hay crono ni clasificación: es para disfrutarla."
     },
+    "2026-12-28": { "sesiones": [
+      { "tipo": "fuerza", "titulo": "Pierna · bloque 10K", "detalle": "Rutina de Hevy: pierna + ejercicios del fisio. ~35 min, RPE 6-7, sin ir al fallo." },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
+    ] },
     "2026-12-29": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
     ] },
 
     "2026-12-31": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "ritmo_obj": [305, 310], "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10. Está en el COROS." }
+        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "ritmo_obj": [305, 310], "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10. Está en el COROS." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
       ],
       "nota": "Nochevieja y gimnasio cerrado: se corre en la calle."
     },
     "2027-01-01": {
       "sesiones": [
-        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Año Nuevo. Libre del todo." }
+        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Año Nuevo. Libre del todo." },
+        { "tipo": "otro", "titulo": "Sombra suave", "provisional": true, "opcional": true, "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse." }
       ],
       "nota": "Cerrado: no hay boxeo."
     },
     "2027-01-02": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. Suave, con tope de ~150 ppm. Mañana, 8 km suaves." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. Suave, con tope de ~150 ppm. Mañana, 8 km suaves." },
+        { "tipo": "otro", "titulo": "Sombra con mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 2 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." }
       ],
       "nota": "Cerrado: no hay boxeo."
     },
     "2027-01-03": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje 8 km suaves", "detalle": "La salida más larga antes de la carrera: tranquilo. Está en el COROS.", "pulso": "145-162" }
+        { "tipo": "carrera", "titulo": "Rodaje 8 km suaves", "detalle": "La salida más larga antes de la carrera: tranquilo. Está en el COROS.", "pulso": "145-162" },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
       ],
       "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
     },
 
     "2027-01-04": {
-      "sesiones": [ { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." } ],
+      "sesiones": [ { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado."} ],
       "nota": "Semana de carrera: se baja la carga."
     },
     "2027-01-05": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje fácil 5 km", "detalle": "Solo para mantener las piernas sueltas. Está en el COROS.", "pulso": "145-162" }
+      { "tipo": "carrera", "titulo": "Rodaje fácil 5 km", "detalle": "Solo para mantener las piernas sueltas. Está en el COROS.", "pulso": "145-162" },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
     ] },
     "2027-01-06": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 30 min", "detalle": "En vez de boxeo. Semana de carrera: solo soltar piernas, nada de apretar. Si no te apetece, descanso." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 30 min", "detalle": "En vez de boxeo. Semana de carrera: solo soltar piernas, nada de apretar. Si no te apetece, descanso." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
       ],
       "nota": "Reyes, cerrado: no hay boxeo."
     },
     "2027-01-07": { "sesiones": [
-      { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte. Está en el COROS." }
+      { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte. Está en el COROS." },
+      { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
     ] },
     "2027-01-08": { "sesiones": [
       { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Solo técnica, sin sparring fuerte. No te vacíes." }

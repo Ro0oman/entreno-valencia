@@ -72,7 +72,8 @@ que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se m
 | `hora` | `"18:00"` |
 | `pulso` | `"145-162"` (se pinta en ppm) |
 | `corto` | Abreviatura en el calendario para `objetivo` (`"10K"`) |
-| `provisional` | `true` → se pinta con borde discontinuo |
+| `provisional` | `true` → se pinta con borde discontinuo y no sale "Sin registro" si no hay actividad |
+| `opcional` | Con `provisional`, la etiqueta dice "Opcional" en vez de "Provisional" (p. ej. la sombra) |
 | `estado` | `"hecho"` · `"saltado"` |
 | `dato` | Lo que salió (`"26,4 km · 1h11 · 169 ppm"`) |
 | `bloques` | Listas de ejercicios: `[{ "titulo": "Movilidad · 10 min", "items": [["Gato-vaca", "10"], "Postura del niño"] }]` |
