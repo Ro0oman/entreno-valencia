@@ -72,6 +72,27 @@ Antes de hacer push: `node -e "JSON.parse(require('fs').readFileSync('public/pla
 
 ---
 
+## Datos personales (con PIN)
+
+El botón **Ver datos personales** (en Carreras) pide un PIN y muestra lo privado:
+justificantes, códigos de inscripción… Nada de eso está en el repo, que es público.
+Vive en dos variables de entorno de Coolify:
+
+| Variable | Qué es |
+|---|---|
+| `APP_PIN` | El PIN |
+| `DATOS_PRIVADOS` | JSON en una línea, por fecha de carrera |
+
+```json
+{"carreras":{"2026-12-27":{"enlaces":[{"texto":"Mi justificante","url":"https://…"}]},"2027-01-10":{"nota":"Código de inscripción: …"}}}
+```
+
+Los `enlaces` se añaden a los de la carrera y la `nota` sale debajo. Tras cambiar
+una variable hay que redesplegar. Límite: 5 fallos por IP cada 15 min y 30 en
+total por hora. Si falta alguna variable, el botón avisa de que no está configurado.
+
+---
+
 ## Datos (`public/datos.json`)
 
 Lo entrenado de verdad, para la pestaña **Datos** y para marcar ✓ en el calendario.
@@ -128,8 +149,8 @@ Dockerfile
 ## Coolify
 
 Mismo despliegue que antes: **Build Pack** `Dockerfile`, **puerto** `3000`, dominio
-`https://entreno.romandev.app`. Ya no hacen falta `APP_PIN`, `SESSION_SECRET` ni el
-volumen `/app/data` (se pueden dejar; no molestan).
+`https://entreno.romandev.app`. Variables: `APP_PIN` y `DATOS_PRIVADOS` (ver arriba).
+`SESSION_SECRET` y el volumen `/app/data` ya no se usan (se pueden dejar; no molestan).
 
 Para que cada push redespliegue solo: en la app de Coolify, **Advanced → Auto Deploy**
 activado, con el webhook de GitHub o la GitHub App de Coolify conectada al repo.

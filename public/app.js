@@ -282,9 +282,11 @@ function pintarObjetivos() {
     const cifra = n < 0 ? '✓' : n === 0 ? 'HOY' : String(n);
     const sub = n > 0 ? (n === 1 ? 'día' : 'días') : '';
     const linea = [cap(largo(o.fecha)), o.hora, o.lugar].filter(Boolean).map(esc).join(' · ');
-    const enlaces = (o.enlaces || []).filter(l => /^https:\/\//.test(l.url || ''));
+    const priv = privado?.carreras?.[o.fecha] || {};
+    const enlaces = [...(o.enlaces || []), ...(priv.enlaces || []).map(l => ({ ...l, priv: true }))]
+      .filter(l => /^https:\/\//.test(l.url || ''));
     const htmlEnlaces = enlaces.length
-      ? `<div class="obj-links">${enlaces.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.texto || 'Enlace')} ↗</a>`).join('')}</div>`
+      ? `<div class="obj-links">${enlaces.map(l => `<a href="${esc(l.url)}"${l.priv ? ' class="priv"' : ''} target="_blank" rel="noopener noreferrer">${esc(l.texto || 'Enlace')} ↗</a>`).join('')}</div>`
       : '';
     return `<div class="obj-item${n < 0 ? ' pasado' : ''}"><button type="button" class="${cls}" data-iso="${o.fecha}">
       <span class="obj-n">${cifra}<small>${sub}</small></span>
@@ -294,6 +296,7 @@ function pintarObjetivos() {
         <span class="obj-lin">${linea}</span>
         ${o.meta ? `<span class="obj-meta">Objetivo: ${esc(o.meta)}</span>` : ''}
         ${o.nota ? `<span class="obj-nota">${esc(o.nota)}</span>` : ''}
+        ${priv.nota ? `<span class="obj-priv">${esc(priv.nota)}</span>` : ''}
       </span>
     </button>${htmlEnlaces}</div>`;
   }).join('') || '<p class="vacio">Sin carreras a la vista.</p>';
@@ -306,6 +309,36 @@ function pintarPie() {
   $('pie').innerHTML = txt;
   $('pieDatos').innerHTML = txt;
 }
+/* ---------- Datos personales (PIN) ----------
+   Se piden al servidor con el PIN y solo viven en memoria: al recargar, se vuelven a ocultar. */
+let privado = null;
+const dPin = $('dPin');
+function pintarBtnPriv() { $('btnPriv').textContent = privado ? 'Ocultar datos personales' : 'Ver datos personales'; }
+$('btnPriv').addEventListener('click', () => {
+  if (privado) { privado = null; pintarBtnPriv(); pintarObjetivos(); return; }
+  $('pinIn').value = ''; $('pinMsg').textContent = '';
+  dPin.showModal();
+});
+$('pinCerrar').addEventListener('click', () => dPin.close());
+dPin.addEventListener('click', e => { if (e.target === dPin) dPin.close(); });
+$('fPin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('pinMsg');
+  msg.textContent = 'Comprobando…';
+  try {
+    const r = await fetch('/api/privado', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: $('pinIn').value }), cache: 'no-store'
+    });
+    if (r.ok) { privado = await r.json(); dPin.close(); pintarBtnPriv(); pintarObjetivos(); return; }
+    msg.textContent = r.status === 401 ? 'PIN incorrecto.'
+      : r.status === 429 ? 'Demasiados intentos. Prueba dentro de un rato.'
+      : r.status === 503 ? 'Falta configurar el PIN o los datos en el servidor.'
+      : 'No se ha podido comprobar.';
+  } catch { msg.textContent = 'No se ha podido comprobar.'; }
+  $('pinIn').select();
+});
+
 function pintarPlan() {
   pintarCuenta(); pintarAviso(); pintarDupla(); pintarSemana(); pintarMes(); pintarLeyenda(); pintarObjetivos(); pintarPie();
 }

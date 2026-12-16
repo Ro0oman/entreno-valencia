@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T12:45:00+01:00",
+  "actualizado": "2026-12-16T13:05:00+01:00",
   "aviso": "Se corre martes, jueves y domingo (todo está en el COROS). Bici: solo rodillo. Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; ese boxeo pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
@@ -15,8 +15,7 @@
       "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.",
       "sinCuenta": true,
       "enlaces": [
-        { "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" },
-        { "texto": "Mi justificante", "url": "https://www.alaquas.org/citas_espacios/entrada.asp?id_en=208620&t=0&clavev_en=34gja0difnjh4ymk7meb" }
+        { "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" }
       ]
     },
     {
@@ -28,7 +27,6 @@
       "meta": "52-53 min",
       "meta_s": [3120, 3180],
       "estado": "confirmada",
-      "nota": "Código de inscripción: 372F1B08F4",
       "enlaces": [
         { "texto": "Web oficial", "url": "https://10kvalencia.com/" },
         { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }

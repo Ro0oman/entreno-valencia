@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Entreno">
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
       </section>
 
       <section class="bloque b-obj" aria-labelledby="hObj">
-        <div class="bloque-cab"><h2 id="hObj">Carreras</h2></div>
+        <div class="bloque-cab"><h2 id="hObj">Carreras</h2><button type="button" class="btn-priv" id="btnPriv">Ver datos personales</button></div>
         <div class="objetivos" id="objetivos"></div>
       </section>
       </div>
@@ -120,6 +120,19 @@
   </div>
 </dialog>
 
-<script type="module" src="app.js?v=8"></script>
+<dialog id="dPin" aria-labelledby="pinTit">
+  <form class="ficha-in pin-in" id="fPin" method="dialog">
+    <div class="ficha-cab">
+      <h2 id="pinTit">Datos personales</h2>
+      <button type="button" class="cerrar" id="pinCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <label class="pin-lbl" for="pinIn">PIN</label>
+    <input id="pinIn" class="pin-in-campo" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>
+    <p class="pin-msg" id="pinMsg" role="alert"></p>
+    <button type="submit" class="btn-priv pin-ok">Ver</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>

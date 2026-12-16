@@ -188,6 +188,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   border:1px solid var(--divider);background:#fff;padding:3px 8px}
 .obj-links a:hover{background:var(--accent100)}
 .obj-item.pasado .obj-links{opacity:.55}
+.obj-priv{font-size:13px;color:var(--accent800);font-weight:600}
+.obj-links a.priv{border-color:var(--accent400);background:var(--accent100)}
+.btn-priv{height:36px;padding:0 12px;border:1px solid var(--divider);font-size:13px;font-weight:500;color:var(--accent700);background:#fff}
+.btn-priv:active{background:var(--surface)}
+#dPin{border:0;padding:0;width:100%;max-width:360px;margin:auto;border-top:3px solid var(--accent)}
+#dPin::backdrop{background:rgba(15,26,37,.45)}
+.pin-in{display:flex;flex-direction:column;gap:8px}
+.pin-lbl{font-size:13px;color:var(--muted);margin-top:6px}
+.pin-in-campo{height:44px;font-size:22px;letter-spacing:.3em;padding:0 12px;border:1px solid var(--divider)}
+.pin-msg{min-height:18px;font-size:13px;color:#a33}
+.pin-ok{align-self:flex-start}
 
 .pie{margin-top:28px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted2)}
 
