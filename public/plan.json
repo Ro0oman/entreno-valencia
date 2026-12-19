@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T19:45:00+01:00",
+  "actualizado": "2026-12-19T12:40:00+01:00",
   "aviso": "Se corre martes, jueves y domingo (todo está en el COROS). Bici: solo rodillo. Fiestas: cerrado el 19, 24-27 y 31 dic y el 1-3 y 6 ene; ese boxeo pasa a rodillo suave o descanso.",
   "inicio": "2026-12-09",
 
@@ -157,14 +157,14 @@
     },
     "2026-12-26": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 40-45 min", "detalle": "En vez de boxeo. Corto y suave, con tope de ~150 ppm. Mañana corres." },
-        { "tipo": "otro", "titulo": "Sombra con mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 2 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." }
+        { "tipo": "bici", "titulo": "Test FTP · rampa", "detalle": "En MyWhoosh, el entreno «Ramp Test» con el modo ERG activado (~37 min). 5 min suaves y la rampa sube cada minuto: aguanta hasta que no puedas mantener la cadencia y pasa al enfriamiento. Si la app no te da el FTP, es más o menos el 75 % de tu mejor minuto. Después ponlo en el COROS y en MyWhoosh. Está en el COROS." },
+        { "tipo": "otro", "titulo": "Sombra suave", "provisional": true, "opcional": true, "detalle": "Si te quedan ganas después del test: 10 min muy suaves de técnica, sin peso. Que no canse." }
       ],
-      "nota": "Cerrado: no hay boxeo."
+      "nota": "Cerrado: no hay boxeo, así que va el test de FTP. Llega descansado y sin haber comido justo antes. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj, no los dos."
     },
     "2026-12-27": {
       "sesiones": [
-        { "tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "Recorrido largo (4,6 km). Antes, 2 km de trote para calentar; luego la carrera suave-alegre, sin apretar: vienes de las series del 24 y el 31 tienes el test. Unos 7 km en total. Está en el COROS.", "pulso": "150-170" }
+        { "tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "Recorrido largo (4,6 km). Antes, 2 km de trote para calentar; luego la carrera suave-alegre, sin apretar: ayer hiciste el test de FTP y el 31 tienes el test de 10K. Unos 7 km en total. Está en el COROS.", "pulso": "150-170" }
       ],
       "nota": "Sustituye al rodaje de 7 km. No hay crono ni clasificación: es para disfrutarla."
     },
@@ -186,14 +186,13 @@
     },
     "2027-01-01": {
       "sesiones": [
-        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Año Nuevo. Libre del todo." },
-        { "tipo": "otro", "titulo": "Sombra suave", "provisional": true, "opcional": true, "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse." }
+        { "tipo": "bici", "titulo": "Rodillo de recuperación · 40 min", "provisional": true, "opcional": true, "detalle": "En vez de boxeo. Muy suave, cadencia ágil y sin apretar nunca, para soltar piernas después del test del 31. Tope ~150 ppm. Si no te apetece, descanso total: no pasa nada. Está en el COROS." }
       ],
-      "nota": "Cerrado: no hay boxeo."
+      "nota": "Año Nuevo y cerrado: no hay boxeo."
     },
     "2027-01-02": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. Suave, con tope de ~150 ppm. Mañana, 8 km suaves." },
+        { "tipo": "bici", "titulo": "Rodillo suave · 50 min", "detalle": "En vez de boxeo. 10 min muy suaves + 35 en zona 2 + 5 para soltar, con tope de ~150 ppm. Mañana, 8 km suaves. Está en el COROS." },
         { "tipo": "otro", "titulo": "Sombra con mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 2 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." }
       ],
       "nota": "Cerrado: no hay boxeo."
@@ -217,7 +216,7 @@
     ] },
     "2027-01-06": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 30 min", "detalle": "En vez de boxeo. Semana de carrera: solo soltar piernas, nada de apretar. Si no te apetece, descanso." },
+        { "tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "En vez de boxeo. Semana de carrera: 10 min muy suaves + 25 en zona 2 + 5 para soltar. Solo mover piernas, nada de apretar. Si no te apetece, descanso. Está en el COROS." },
         { "tipo": "otro", "titulo": "Sombra · técnica", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." }
       ],
       "nota": "Reyes, cerrado: no hay boxeo."
