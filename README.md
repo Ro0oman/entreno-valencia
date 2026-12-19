@@ -83,6 +83,43 @@ Antes de hacer push: `node -e "JSON.parse(require('fs').readFileSync('public/pla
 
 ---
 
+## Sombra (`public/sombra.json` → `sombra.html`)
+
+Temporizador de sombra a pantalla completa: cuenta atrás en grande, la combinación que
+toca (número + nombre de cada golpe + qué hacer después), campana al empezar y acabar
+cada asalto, aviso a 10 s del final, pitidos 3-2-1, la combinación dicha en voz alta y
+la pantalla fija (Wake Lock) mientras corre. Se abre con `sombra.html?s=<id>` o con el
+botón **▶ Empezar sombra** de cualquier sesión de `plan.json` que tenga `"sombra": "<id>"`.
+
+Igual que el plan, lo edita Claude desde el chat y la web coge la copia más reciente
+(servidor o GitHub) según `actualizado`.
+
+```jsonc
+{
+  "actualizado": "2026-12-19T21:30:00+01:00",
+  "porDefecto": "tecnica-3",
+  "golpes": { "1": "Recto izq.", "2": "Recto der.", "3": "Crochet izq." },
+  "sesiones": {
+    "tecnica-3": {
+      "titulo": "Sombra · 3 asaltos",
+      "detalle": "Texto antes de empezar",
+      "foco": "La corrección de la semana (sale siempre abajo)",
+      "preparacion": 10,                       // s antes del 1er asalto
+      "asaltos": [
+        { "dur": 180, "descanso": 60,           // s; el último asalto no lleva descanso
+          "ritmo": "1ª mitad al 50 %", "peso": "1 kg",   // opcionales
+          "cambio": 30,                         // con varias combos: cambia cada 30 s
+          "combos": [ { "c": "1-1-2", "tras": "Paso atrás", "nota": "…" } ] }
+      ]
+    }
+  }
+}
+```
+
+En `c`, los números son golpes (`golpes`) y se pueden mezclar palabras: `esquiva`, `pies`.
+
+---
+
 ## Datos personales (con PIN)
 
 El botón **Ver datos personales** (en Carreras) pide un PIN y muestra lo privado:
@@ -155,6 +192,7 @@ con la sesión del reloj que coincide en hora.
 ```
 server.js            Express: estáticos + cabeceras + /salud
 public/plan.json     ← EL PLAN (lo edita Claude desde el chat)
+public/sombra.json   ← sesiones de sombra (temporizador sombra.html + sombra.js)
 public/datos.json    ← LO HECHO (lo escribe scripts/importar.mjs)
 public/app.js        Calendario + pestaña Datos (sin dependencias)
 public/graficos.js   Gráficos SVG a mano

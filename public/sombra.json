@@ -1,0 +1,70 @@
+{
+  "actualizado": "2026-12-19T21:30:00+01:00",
+  "porDefecto": "tecnica-3",
+  "golpes": {
+    "1": "Recto izq.",
+    "2": "Recto der.",
+    "3": "Crochet izq.",
+    "4": "Crochet der.",
+    "5": "Uppercut izq.",
+    "6": "Uppercut der."
+  },
+  "sesiones": {
+    "tecnica-3": {
+      "titulo": "Sombra · 3 asaltos",
+      "detalle": "3 × 3 min con 1 min de descanso. Sin pesas. Lento y bien hecho: la velocidad sale sola.",
+      "foco": "De perfil a 45° y rodillas flexionadas",
+      "preparacion": 10,
+      "asaltos": [
+        { "dur": 180, "descanso": 60, "ritmo": "1ª mitad al 50 %, 2ª al 70 %",
+          "combos": [ { "c": "1-1-2", "tras": "Paso atrás" } ] },
+        { "dur": 180, "descanso": 60, "ritmo": "1ª mitad al 50 %, 2ª al 70 %",
+          "combos": [ { "c": "1-2-3", "tras": "Paso lateral a tu izquierda", "nota": "Crochet corto: codo en ángulo recto, gira cadera y pie" } ] },
+        { "dur": 180, "ritmo": "Al 70 %. Si la técnica aguanta, ráfagas de 10 s", "cambio": 30,
+          "combos": [
+            { "c": "1-1-2", "tras": "Paso atrás" },
+            { "c": "1-2-3", "tras": "Paso lateral" },
+            { "c": "1-2-esquiva-2", "nota": "Agacha un poco la cabeza a un lado y responde" }
+          ] }
+      ]
+    },
+    "tecnica-4x2": {
+      "titulo": "Sombra · técnica",
+      "detalle": "4 × 2 min con 30 s de pausa. Técnica: si acabas cansado, te has pasado.",
+      "foco": "La mano vuelve a la cara después de cada golpe",
+      "preparacion": 10,
+      "asaltos": [
+        { "dur": 120, "descanso": 30, "ritmo": "Lento", "combos": [ { "c": "1", "tras": "Muévete 2-3 s", "nota": "Brazo recto a la barbilla, codo abajo" } ] },
+        { "dur": 120, "descanso": 30, "ritmo": "Lento → medio", "combos": [ { "c": "1-2", "tras": "Paso atrás" } ] },
+        { "dur": 120, "descanso": 30, "ritmo": "Medio", "combos": [ { "c": "1-2-3", "tras": "Paso lateral", "nota": "Crochet corto, sin barrer" } ] },
+        { "dur": 120, "ritmo": "Suelto", "cambio": 20,
+          "combos": [ { "c": "1-1-2" }, { "c": "1-2-3" }, { "c": "1-2-esquiva-2" } ] }
+      ]
+    },
+    "suave-10": {
+      "titulo": "Sombra suave",
+      "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse.",
+      "foco": "Pies: no te quedes plantado",
+      "preparacion": 10,
+      "asaltos": [
+        { "dur": 120, "descanso": 30, "ritmo": "Muy suave", "combos": [ { "c": "pies", "nota": "Solo moverte en guardia: adelante, atrás y a los lados" } ] },
+        { "dur": 120, "descanso": 30, "ritmo": "Muy suave", "combos": [ { "c": "1", "tras": "Paso atrás" } ] },
+        { "dur": 120, "descanso": 30, "ritmo": "Suave", "combos": [ { "c": "1-2", "tras": "Paso lateral" } ] },
+        { "dur": 120, "ritmo": "Suave", "cambio": 30, "combos": [ { "c": "1-1-2" }, { "c": "1-2-3" } ] }
+      ]
+    },
+    "mancuernas": {
+      "titulo": "Sombra con mancuernas",
+      "detalle": "Mancuernas de 1 kg. Golpes a velocidad controlada, sin bloquear el codo. Si molesta el hombro, fuera el peso.",
+      "foco": "Codo sin bloquear al final del golpe",
+      "preparacion": 10,
+      "asaltos": [
+        { "dur": 120, "descanso": 60, "ritmo": "Sin peso, técnica", "combos": [ { "c": "1-2", "tras": "Paso atrás" } ] },
+        { "dur": 120, "descanso": 60, "peso": "1 kg", "ritmo": "Controlado", "combos": [ { "c": "1-2", "nota": "Guardia alta todo el asalto" } ] },
+        { "dur": 120, "descanso": 60, "peso": "1 kg", "ritmo": "Controlado", "cambio": 30, "combos": [ { "c": "1-1-2" }, { "c": "1-2-3" } ] },
+        { "dur": 120, "ritmo": "Sin peso, rápido y suelto", "cambio": 30,
+          "combos": [ { "c": "1-1-2" }, { "c": "1-2-3" }, { "c": "1-2-esquiva-2" } ] }
+      ]
+    }
+  }
+}

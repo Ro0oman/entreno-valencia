@@ -1,0 +1,64 @@
+/* Temporizador de sombra: pantalla oscura, todo grande para leerlo a 3 m.
+   El color de la fase (--fc) cambia con body.f-*: preparación, asalto, descanso. */
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlowcondensed-600.woff2) format('woff2')}
+
+:root{--bg:#11161c;--txt:#eef2f6;--mut:#9aa5b1;--div:rgba(255,255,255,.12);
+  --hd:"Barlow Condensed",system-ui,sans-serif;--bd:"Barlow",system-ui,sans-serif}
+body{--fc:#8a96a3}
+body.f-prep{--fc:#f2a600}
+body.f-asalto{--fc:#f47230}
+body.f-descanso{--fc:#00b894}
+body.f-fin{--fc:#94bce3}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--bd);-webkit-font-smoothing:antialiased;
+  transition:background-color .3s}
+body.f-asalto{background:#1a1310}
+body.f-descanso{background:#0e1916}
+button,select{font:inherit;color:inherit}
+#sb{max-width:640px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(10px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom))}
+
+.sb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sb-volver{color:var(--mut);text-decoration:none;font-family:var(--hd);font-weight:600;letter-spacing:.08em;font-size:15px}
+.sb-bar select{background:transparent;border:1px solid var(--div);padding:6px 8px;max-width:62%;font-size:14px}
+.sb-bar select option{background:var(--bg)}
+
+.sb-main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8px}
+.sb-fase{font-family:var(--hd);font-weight:600;letter-spacing:.2em;font-size:clamp(20px,6vw,30px);color:var(--fc);margin-top:6px}
+.sb-reloj{font-family:var(--hd);font-weight:600;font-variant-numeric:tabular-nums;line-height:.95;
+  font-size:clamp(96px,34vw,210px);letter-spacing:-.02em}
+body.ultimos .sb-reloj{color:var(--fc)}
+.sb-barra{width:100%;height:6px;background:var(--div);margin:6px 0 14px}
+.sb-barra i{display:block;height:100%;width:0;background:var(--fc)}
+
+.sb-combo{width:100%;min-height:150px;border:1px solid var(--div);border-left:4px solid var(--fc);
+  padding:12px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sb-etq{font-family:var(--hd);font-weight:600;letter-spacing:.18em;font-size:13px;color:var(--mut)}
+.sb-num{font-family:var(--hd);font-weight:600;line-height:1;font-size:clamp(54px,17vw,104px);word-spacing:.05em}
+.sb-num.largo{font-size:clamp(38px,11vw,72px)}
+.sb-nombres{color:var(--mut);font-size:15px;margin-top:4px}
+.sb-tras{font-weight:700;font-size:18px;margin-top:8px;color:var(--fc)}
+.sb-nota{font-size:15px;margin-top:6px}
+.sb-ritmo{margin-top:12px;font-weight:700;font-size:16px}
+.sb-foco{margin-top:4px;color:var(--mut);font-size:14px}
+.sb-foco b{color:var(--txt)}
+.sb-tras:empty,.sb-nota:empty,.sb-nombres:empty,.sb-ritmo:empty,.sb-foco:empty,.sb-etq:empty{display:none}
+
+.sb-lista{list-style:none;width:100%;margin-top:14px;border-top:1px solid var(--div);text-align:left}
+.sb-lista li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--div);font-size:14px}
+.sb-lista li span:last-child{color:var(--mut);white-space:nowrap}
+.sb-lista li.act{color:var(--fc);font-weight:700}
+.sb-lista li.hecho{opacity:.45}
+body:not(.f-listo):not(.f-fin) .sb-lista{display:none}
+
+.sb-ctrl{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;margin-top:14px}
+.sb-b{height:64px;border:1px solid var(--div);background:rgba(255,255,255,.04);font-size:26px;cursor:pointer}
+.sb-play{background:var(--fc);border-color:var(--fc);color:#11161c;font-family:var(--hd);font-weight:600;font-size:24px;letter-spacing:.08em}
+.sb-b:active{transform:scale(.98)}
+.sb-opc{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:10px;color:var(--mut);font-size:14px}
+.sb-opc input{accent-color:var(--fc);margin-right:4px}
+.sb-lock{font-size:12px}

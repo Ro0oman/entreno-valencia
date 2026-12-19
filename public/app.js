@@ -175,6 +175,7 @@ function htmlSesion(s) {
     ${s.detalle ? `<p class="det">${esc(s.detalle)}</p>` : ''}
     ${(s.bloques || []).map(htmlBloque).join('')}
     ${s.pulso ? `<p class="pulso"><b>${esc(s.pulso)}</b> ppm</p>` : ''}
+    ${s.sombra ? `<a class="btn-sombra" href="sombra.html?s=${encodeURIComponent(s.sombra)}">▶ Empezar sombra</a>` : ''}
     ${s.dato ? `<p class="dato">${esc(s.dato)}</p>` : ''}
   </div>`;
 }
