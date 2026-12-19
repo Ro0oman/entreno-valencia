@@ -1,6 +1,30 @@
 {
- "actualizado": "2026-12-19T06:20:55+01:00",
+ "actualizado": "2026-12-19T13:23:14+01:00",
  "actividades": [
+  {
+   "id": "482561200673030644",
+   "fecha": "2026-12-19",
+   "inicio": 1797676580,
+   "fin": 1797680195,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 3615,
+   "distancia_km": 27.68,
+   "velocidad_kmh": 27.6,
+   "fc_media": 140
+  },
+  {
+   "id": "482561204705853639",
+   "fecha": "2026-12-19",
+   "inicio": 1797674876,
+   "fin": 1797676516,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 1640,
+   "distancia_km": 11.13,
+   "velocidad_kmh": 24.4,
+   "fc_media": 135
+  },
   {
    "id": "482544207634923820",
    "fecha": "2026-12-18",
@@ -10820,10 +10844,10 @@
  "carga": [
   {
    "fecha": "2026-12-19",
-   "estado": "Maintaining",
-   "corta": 49,
-   "larga": 55,
-   "ratio": 0.89
+   "estado": "Optimized",
+   "corta": 63,
+   "larga": 58,
+   "ratio": 1.08
   },
   {
    "fecha": "2026-12-18",
