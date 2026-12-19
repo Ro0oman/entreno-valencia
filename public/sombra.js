@@ -216,6 +216,7 @@ function pintar(quedan) {
   const f = fases[idx];
   const estado = idx === -1 ? 'listo' : idx >= fases.length ? 'fin' : f.t;
   document.body.className = `f-${estado}` + (estado !== 'listo' && estado !== 'fin' && quedan <= 10 ? ' ultimos' : '');
+  $('sub').textContent = estado === 'listo' ? `DURACIÓN TOTAL · ${n} ASALTOS` : '';
   $('foco').innerHTML = ses.foco ? `Foco de hoy: <b>${esc(ses.foco)}</b>` : '';
 
   if (estado === 'listo') {

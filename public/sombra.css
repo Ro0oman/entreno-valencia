@@ -32,6 +32,8 @@ button,select{font:inherit;color:inherit}
 .sb-reloj{font-family:var(--hd);font-weight:600;font-variant-numeric:tabular-nums;line-height:.95;
   font-size:clamp(96px,34vw,210px);letter-spacing:-.02em}
 body.ultimos .sb-reloj{color:var(--fc)}
+.sb-sub{font-family:var(--hd);font-weight:600;letter-spacing:.16em;font-size:14px;color:var(--mut);margin-top:-2px}
+.sb-sub:empty{display:none}
 .sb-barra{width:100%;height:6px;background:var(--div);margin:6px 0 14px}
 .sb-barra i{display:block;height:100%;width:0;background:var(--fc)}
 
