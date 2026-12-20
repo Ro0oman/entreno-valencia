@@ -1,58 +1,104 @@
 {
-  "actualizado": "2026-12-20T14:05:00+01:00",
-  "aviso": "Fiestas: el gimnasio de boxeo cierra el 24-27 y 31 dic y el 1-3 y 6 ene (días rayados): esos días no hay boxeo. Hasta Reyes, boxeo lunes y miércoles. Se corre martes, jueves y domingo, todo en el COROS; si el talón derecho duele, no se corre. Cada día, isométricos de gemelo por el talón. Bici: solo rodillo.",
+  "actualizado": "2026-12-20T15:00:00+01:00",
+
+  "aviso": "Talón derecho: si duele al andar, ese día no se corre. Las carreras y el rodillo están en el COROS.",
+
   "inicio": "2026-12-09",
 
-  "cerrado": {
-    "titulo": "Gimnasio cerrado",
-    "texto": "Hoy no hay boxeo.",
-    "dias": ["2026-12-19", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-06"]
-  },
+  "cerrado": { "titulo": "Gimnasio cerrado", "texto": "Hoy no hay boxeo.", "dias": ["2026-12-19", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-06"] },
 
   "marcas": [
     { "prueba": "10K", "tiempo_s": 3079, "fecha": "2026-04-12" },
     { "prueba": "Media maratón", "tiempo_s": 7310, "fecha": "2026-02-15", "nombre": "Media de Torrent" }
   ],
+
   "objetivos": [
-    {
-      "fecha": "2026-12-27",
-      "hora": "20:00",
-      "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)",
-      "corto": "SSV",
-      "lugar": "Plaça de la Constitució, junto al Castell",
-      "coords": [39.4563, -0.4612],
-      "meta": "Sin crono: 4,6 km suave-alegre",
-      "estado": "no competitiva",
-      "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.",
-      "sinCuenta": true,
-      "enlaces": [
-        { "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" }
-      ]
-    },
-    {
-      "fecha": "2027-01-10",
-      "hora": "09:30",
-      "nombre": "10K Valencia Ibercaja by Kiprun",
-      "corto": "10K",
-      "lugar": "Paseo de la Alameda",
-      "meta": "52-53 min",
-      "meta_s": [3120, 3180],
-      "coords": [39.4740, -0.3640],
-      "estado": "confirmada",
-      "enlaces": [
-        { "texto": "Web oficial", "url": "https://10kvalencia.com/" },
-        { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }
-      ]
-    },
-    {
-      "fecha": "2027-02-14",
-      "nombre": "Media Maratón Ciutat de Torrent",
-      "corto": "Media",
-      "lugar": "Ciutat de l'Esport, Parc Central",
-      "estado": "por decidir",
-      "nota": "Fecha sin confirmar (en 2026 fue el 15 feb). Se decide después del 10K."
-    }
+    { "fecha": "2026-12-27", "hora": "20:00", "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)", "corto": "SSV", "lugar": "Plaça de la Constitució, junto al Castell", "coords": [39.4563, -0.4612], "meta": "Sin crono: 4,6 km suave-alegre", "estado": "no competitiva", "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.", "sinCuenta": true, "enlaces": [{ "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" }] },
+    { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "lugar": "Paseo de la Alameda", "meta": "52-53 min", "meta_s": [3120, 3180], "coords": [39.474, -0.364], "estado": "confirmada", "enlaces": [{ "texto": "Web oficial", "url": "https://10kvalencia.com/" }, { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }] },
+    { "fecha": "2027-02-14", "nombre": "Media Maratón Ciutat de Torrent", "corto": "Media", "lugar": "Ciutat de l'Esport, Parc Central", "estado": "por decidir", "nota": "Fecha sin confirmar (en 2026 fue el 15 feb). Se decide después del 10K." }
   ],
+
+  "rutinas": {
+    "isometricos": {
+      "calendario": false,
+      "tipo": "fisio",
+      "titulo": "Isométricos · talón",
+      "resumen": "4 × 30-45 s por pierna, 90 s de descanso. Unos 10 min, antes de entrenar.",
+      "detalle": "El isométrico de gemelo del protocolo de tu fisio (Hevy, Fuerza B). Esfuerzo alto pero aguantable: dolor máximo 3/10, y al día siguiente el talón no puede estar peor. Si duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.",
+      "bloques": [
+        {
+          "titulo": "Cómo se hace",
+          "items": [
+            "De pie en el suelo, una mano en la pared solo para no perder el equilibrio",
+            "Sube de puntillas hasta media altura y quédate quieto ahí",
+            "Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera",
+            "Empuja el suelo con fuerza todo el tiempo, sin bajar el talón",
+            "Respira normal; al acabar, baja despacio"
+          ]
+        },
+        {
+          "titulo": "Si molesta o te sobra",
+          "items": [
+            "Una pierna y luego la otra: las dos, no solo la derecha",
+            "Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste",
+            "Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"
+          ]
+        }
+      ]
+    },
+    "aquiles": {
+      "tipo": "fisio",
+      "titulo": "Aquiles · elevaciones lentas",
+      "resumen": "De pie 3 × 10 (3 s arriba, 1 s, 4 s abajo) y sentado 4 × 12 (3 s arriba, 3 s abajo). Unos 15 min, después de los isométricos.",
+      "detalle": "Del protocolo de tu fisio (Hevy, Fuerza B), con 2 min de descanso entre series. Dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si duele justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie.",
+      "bloques": [
+        {
+          "titulo": "De pie",
+          "items": [
+            "En el escalón, con una mano en la pared para el equilibrio",
+            "Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"
+          ]
+        },
+        {
+          "titulo": "Sentado",
+          "items": [
+            "En el banco, pies planos y rodillas a 90°",
+            "Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"
+          ]
+        }
+      ]
+    },
+    "sombra-tecnica": {
+      "calendario": false,
+      "tipo": "otro",
+      "titulo": "Sombra · técnica",
+      "sombra": "tecnica-4x2",
+      "provisional": true,
+      "opcional": true,
+      "resumen": "10 min: 4 asaltos de 2 min, lento y bien hecho.",
+      "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado."
+    },
+    "sombra-suave": {
+      "calendario": false,
+      "tipo": "otro",
+      "titulo": "Sombra suave",
+      "sombra": "suave-10",
+      "provisional": true,
+      "opcional": true,
+      "resumen": "10 min muy suaves, sin peso.",
+      "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse."
+    },
+    "sombra-mancuernas": {
+      "calendario": false,
+      "tipo": "otro",
+      "titulo": "Sombra con mancuernas",
+      "sombra": "mancuernas",
+      "provisional": true,
+      "opcional": true,
+      "resumen": "2-3 asaltos de 2 min con 1 kg y 1 sin peso, después del rodillo.",
+      "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 1 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas."
+    }
+  },
 
   "semanaTipo": {
     "lunes": [
@@ -80,7 +126,9 @@
 
   "dias": {
     "2026-12-10": {
-      "sesiones": [ { "tipo": "bici", "titulo": "Estreno del rodillo", "detalle": "30-45 min suaves en MyWhoosh. Primer día: ajusta la bici y comprueba que todo va fino. Ritmo de poder hablar; si pasas de ~150 ppm, afloja." } ],
+      "sesiones": [
+        { "tipo": "bici", "titulo": "Estreno del rodillo", "detalle": "30-45 min suaves en MyWhoosh. Primer día: ajusta la bici y comprueba que todo va fino. Ritmo de poder hablar; si pasas de ~150 ppm, afloja." }
+      ],
       "nota": "Grábalo también con el COROS en modo Bici interior, para que cuente."
     },
 
@@ -97,224 +145,254 @@
       ],
       "nota": "Primera carrera en 3 semanas. Si notas gemelos o Aquiles, durante o mañana al levantarte, avisa."
     },
+
     "2026-12-15": {
       "sesiones": [
         { "tipo": "fuerza", "titulo": "Pierna · bloque 10K", "detalle": "Rutina de Hevy. Cargas un poco más bajas tras 3 semanas sin fuerza; todo a RPE 6-7." }
       ],
       "nota": "Esta semana se cambia con el lunes: primero correr, luego fuerza."
     },
+
     "2026-12-17": {
       "sesiones": [
-        { "tipo": "descanso", "titulo": "Movilidad y estiramientos", "detalle": "Nada de entreno: 20-25 min suaves. Sin rebotes ni dolor; con gemelo y Aquiles, más suave todavía.",
-          "bloques": [
-            { "titulo": "Movilidad · 10 min", "items": [
-              ["Gato-vaca", "10"],
-              ["Zancada con rotación", "5 por lado"],
-              ["Balanceos de pierna", "10 por lado"],
-              ["Rodilla a la pared (tobillo)", "10 por lado"],
-              ["Rotación de espalda, tumbado de lado", "8 por lado"]
-            ] },
-            { "titulo": "Estiramientos · 30-45 s", "items": [
-              ["Gemelo y sóleo en la pared", "por lado"],
-              ["Isquios con toalla", "por lado"],
-              ["Flexor de cadera, rodilla apoyada", "por lado"],
-              ["Cuádriceps", "por lado"],
-              ["Glúteo: tobillo sobre la rodilla", "por lado"],
-              "Postura del niño"
-            ] }
-          ] },
-          { "tipo": "otro", "titulo": "Sombra suave", "sombra": "suave-10", "provisional": true, "opcional": true, "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse." }
+        { "tipo": "descanso", "titulo": "Movilidad y estiramientos", "detalle": "Nada de entreno: 20-25 min suaves. Sin rebotes ni dolor; con gemelo y Aquiles, más suave todavía.", "bloques": [{ "titulo": "Movilidad · 10 min", "items": [["Gato-vaca", "10"], ["Zancada con rotación", "5 por lado"], ["Balanceos de pierna", "10 por lado"], ["Rodilla a la pared (tobillo)", "10 por lado"], ["Rotación de espalda, tumbado de lado", "8 por lado"]] }, { "titulo": "Estiramientos · 30-45 s", "items": [["Gemelo y sóleo en la pared", "por lado"], ["Isquios con toalla", "por lado"], ["Flexor de cadera, rodilla apoyada", "por lado"], ["Cuádriceps", "por lado"], ["Glúteo: tobillo sobre la rodilla", "por lado"], "Postura del niño"] }] },
+        { "tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave" }
       ],
       "nota": "Cambiado: el rodaje del jueves pasa al domingo."
     },
+
     "2026-12-19": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "En vez de boxeo. MyWhoosh a ritmo de poder hablar; si pasas de ~150 ppm, afloja. Mañana corres." },
-        { "tipo": "otro", "titulo": "Sombra con mancuernas", "sombra": "mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 1 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." }
+        { "tipo": "bici", "titulo": "Rodillo suave · 45-60 min", "detalle": "MyWhoosh a ritmo de poder hablar; si pasas de ~150 ppm, afloja. Mañana corres." },
+        { "tipo": "otro", "titulo": "Sombra con mancuernas", "rutina": "sombra-mancuernas" }
       ],
-      "nota": "Cerrado: no hay boxeo. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj, no los dos."
+      "nota": "Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj."
     },
-    "2026-12-20": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje 6 km + 4 rectas", "detalle": "Fácil de principio a fin. Al final, 4 rectas de 20 s rápidas pero sueltas, con 1 min andando entre medias. Está en el COROS.", "pulso": "145-162" },
-      { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-    ],
+
+    "2026-12-20": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Rodaje 6 km + 4 rectas", "detalle": "Fácil de principio a fin. Al final, 4 rectas de 20 s rápidas pero sueltas, con 1 min andando entre medias.", "pulso": "145-162" },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ],
       "registro": "Paré a los 2 km por dolor en el talón derecho y volví andando."
     },
+
     "2026-12-21": {
       "sesiones": [
-        { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Por el talón: si te duele al andar, hoy no vas. Si vas, sin comba ni saltos, y si molesta al moverte, para." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]},
-        {"tipo":"fisio","titulo":"Aquiles · elevaciones lentas","detalle":"Unos 15 min, después de los isométricos. Del protocolo de tu fisio (en Hevy, Fuerza B). Lento y controlado: dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si el dolor está justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie.","bloques":[{"titulo":"Elevación de talones de pie · 2 min de descanso","items":[["3 s subiendo, 1 s arriba, 4 s bajando","3 × 10"],"En el escalón, con una mano en la pared para el equilibrio","Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"]},{"titulo":"Elevación de gemelo sentado · 2 min de descanso","items":[["3 s subiendo, 3 s bajando","4 × 12"],"Sentado en el banco, pies planos y rodillas a 90°","Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"]}]}
-      ],
-      "nota": "Viernes y sábado está cerrado, así que esta semana y la que viene el boxeo es lunes y miércoles. La pierna pasa al martes si el talón no deja correr."
+        { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Si el talón duele al andar, no vayas. Si vas, sin comba ni saltos." },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
+        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+      ]
     },
+
     "2026-12-22": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "provisional": true, "detalle": "Solo si al levantarte y al andar el talón no duele nada. Si vuelve a doler mientras corres, paras y vuelves andando. Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" },
-        { "tipo": "fuerza", "titulo": "Plan B · Pierna", "provisional": true, "detalle": "Si el talón no deja correr: rutina de Hevy de pierna, ~35 min, RPE 6-7. Sin las elevaciones de talón (ayer ya hiciste las del Aquiles) y sin saltos." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
+        { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "provisional": true, "detalle": "Solo si el talón no duele al levantarte ni al andar. Si duele corriendo, para y vuelve andando.", "pulso": "145-162" },
+        { "tipo": "fuerza", "titulo": "Plan B · Pierna", "provisional": true, "detalle": "Si el talón no deja correr. Rutina de Hevy, ~35 min a RPE 6-7, sin elevaciones de talón (ayer ya hiciste las del Aquiles) ni saltos." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
       ],
       "nota": "Una de las dos: correr si el talón está bien, pierna si no."
     },
+
     "2026-12-23": {
       "sesiones": [
         { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Si el talón sigue molestando, sin comba ni saltos." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Último boxeo de la semana: del 24 al 27 está cerrado."
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
 
     "2026-12-24": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana. Está en el COROS." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Nochebuena y gimnasio cerrado: se corre en la calle."
+        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
+
     "2026-12-25": {
       "sesiones": [
         { "tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre, salvo los ejercicios del talón." },
-        { "tipo": "otro", "titulo": "Sombra suave", "sombra": "suave-10", "provisional": true, "opcional": true, "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]},
-        {"tipo":"fisio","titulo":"Aquiles · elevaciones lentas","detalle":"Unos 15 min, después de los isométricos. Del protocolo de tu fisio (en Hevy, Fuerza B). Lento y controlado: dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si el dolor está justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie.","bloques":[{"titulo":"Elevación de talones de pie · 2 min de descanso","items":[["3 s subiendo, 1 s arriba, 4 s bajando","3 × 10"],"En el escalón, con una mano en la pared para el equilibrio","Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"]},{"titulo":"Elevación de gemelo sentado · 2 min de descanso","items":[["3 s subiendo, 3 s bajando","4 × 12"],"Sentado en el banco, pies planos y rodillas a 90°","Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"]}]}
-      ],
-      "nota": "Cerrado: no hay boxeo."
+        { "tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
+        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+      ]
     },
+
     "2026-12-26": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Test FTP · rampa", "detalle": "En MyWhoosh, el entreno «Ramp Test» con el modo ERG activado (~37 min). 5 min suaves y la rampa sube cada minuto: aguanta hasta que no puedas mantener la cadencia y pasa al enfriamiento. Si la app no te da el FTP, es más o menos el 75 % de tu mejor minuto. Después ponlo en el COROS y en MyWhoosh. Está en el COROS." },
-        { "tipo": "otro", "titulo": "Sombra suave", "sombra": "suave-10", "provisional": true, "opcional": true, "detalle": "Si te quedan ganas después del test: 10 min muy suaves de técnica, sin peso. Que no canse." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
+        { "tipo": "bici", "titulo": "Test FTP · rampa", "detalle": "En MyWhoosh, el entreno «Ramp Test» con el modo ERG activado (~37 min). 5 min suaves y la rampa sube cada minuto: aguanta hasta que no puedas mantener la cadencia y pasa al enfriamiento. Si la app no te da el FTP, es más o menos el 75 % de tu mejor minuto. Después ponlo en el COROS y en MyWhoosh." },
+        { "tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave", "resumen": "Solo si te quedan ganas después del test: 10 min muy suaves." },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
       ],
-      "nota": "Cerrado: no hay boxeo, así que va el test de FTP. Llega descansado y sin haber comido justo antes. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj, no los dos."
+      "nota": "Llega descansado y sin haber comido justo antes. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj."
     },
+
     "2026-12-27": {
       "sesiones": [
-        { "tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "Recorrido largo (4,6 km). Antes, 2 km de trote para calentar; luego la carrera suave-alegre, sin apretar: ayer hiciste el test de FTP y el 31 tienes el test de 10K. Unos 7 km en total. Está en el COROS.", "pulso": "150-170" },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
+        { "tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "Recorrido largo (4,6 km). Antes, 2 km de trote para calentar; luego la carrera suave-alegre, sin apretar: ayer hiciste el test de FTP y el 31 tienes el test de 10K. Unos 7 km en total.", "pulso": "150-170" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
       ],
-      "nota": "Sustituye al rodaje de 7 km. No hay crono ni clasificación: es para disfrutarla."
+      "nota": "Sin crono ni clasificación: es para disfrutarla."
     },
+
     "2026-12-28": {
       "sesiones": [
         { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00" },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]},
-        {"tipo":"fisio","titulo":"Aquiles · elevaciones lentas","detalle":"Unos 15 min, después de los isométricos. Del protocolo de tu fisio (en Hevy, Fuerza B). Lento y controlado: dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si el dolor está justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie.","bloques":[{"titulo":"Elevación de talones de pie · 2 min de descanso","items":[["3 s subiendo, 1 s arriba, 4 s bajando","3 × 10"],"En el escalón, con una mano en la pared para el equilibrio","Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"]},{"titulo":"Elevación de gemelo sentado · 2 min de descanso","items":[["3 s subiendo, 3 s bajando","4 × 12"],"Sentado en el banco, pies planos y rodillas a 90°","Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"]}]}
-      ],
-      "nota": "Viernes y sábado está cerrado: esta semana el boxeo es lunes y miércoles. La pierna pasa al viernes 1."
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
+        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+      ]
     },
-    "2026-12-29": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km. Está en el COROS.", "pulso": "145-162" },
-      { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-    ] },
+
+    "2026-12-29": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km.", "pulso": "145-162" },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
+    },
 
     "2026-12-30": {
       "sesiones": [
         { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Sin vaciarte: mañana por la mañana tienes el test de 10K." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Último boxeo hasta el lunes 4: del 31 al 3 está cerrado."
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
+
     "2026-12-31": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "ritmo_obj": [305, 310], "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10. Está en el COROS." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Nochevieja y gimnasio cerrado: se corre en la calle."
+        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "ritmo_obj": [305, 310], "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
+
     "2027-01-01": {
       "sesiones": [
-        { "tipo": "fuerza", "titulo": "Pierna corta", "detalle": "La del lunes 28, que pasó a boxeo. Rutina de Hevy sin las elevaciones de talón (hoy van en la sesión de Aquiles): pierna + resto de ejercicios del fisio, ~30 min y más suave de lo normal (RPE 6): vienes del test de ayer. Si estás muy cargado, solo los ejercicios del fisio." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]},
-        {"tipo":"fisio","titulo":"Aquiles · elevaciones lentas","detalle":"Unos 15 min, después de los isométricos. Del protocolo de tu fisio (en Hevy, Fuerza B). Lento y controlado: dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si el dolor está justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie.","bloques":[{"titulo":"Elevación de talones de pie · 2 min de descanso","items":[["3 s subiendo, 1 s arriba, 4 s bajando","3 × 10"],"En el escalón, con una mano en la pared para el equilibrio","Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"]},{"titulo":"Elevación de gemelo sentado · 2 min de descanso","items":[["3 s subiendo, 3 s bajando","4 × 12"],"Sentado en el banco, pies planos y rodillas a 90°","Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"]}]}
-      ],
-      "nota": "Año Nuevo y cerrado: no hay boxeo. En casa, la fuerza sí."
+        { "tipo": "fuerza", "titulo": "Pierna corta", "detalle": "Rutina de Hevy sin las elevaciones de talón, que hoy van aparte. ~30 min a RPE 6: vienes del test de ayer. Si estás muy cargado, solo lo del fisio." },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
+        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+      ]
     },
+
     "2027-01-02": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 50 min", "detalle": "En vez de boxeo. 10 min muy suaves + 35 en zona 2 + 5 para soltar, con tope de ~150 ppm. Mañana, 8 km suaves. Está en el COROS." },
-        { "tipo": "otro", "titulo": "Sombra con mancuernas", "sombra": "mancuernas", "provisional": true, "opcional": true, "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 1 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Cerrado: no hay boxeo."
+        { "tipo": "bici", "titulo": "Rodillo suave · 50 min", "detalle": "10 min muy suaves + 35 en zona 2 + 5 para soltar, con tope de ~150 ppm. Mañana, 8 km suaves." },
+        { "tipo": "otro", "titulo": "Sombra con mancuernas", "rutina": "sombra-mancuernas" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
+
     "2027-01-03": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje 8 km suaves", "detalle": "La salida más larga antes de la carrera: tranquilo. Está en el COROS.", "pulso": "145-162" },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Aunque está cerrado, se corre en la calle: no cambia nada."
+        { "tipo": "carrera", "titulo": "Rodaje 8 km suaves", "detalle": "La salida más larga antes de la carrera: tranquilo.", "pulso": "145-162" },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
 
     "2027-01-04": {
-      "sesiones": [ { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." },
-      { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado."},
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]},
-        {"tipo":"fisio","titulo":"Aquiles · elevaciones lentas","detalle":"Unos 15 min, después de los isométricos. Del protocolo de tu fisio (en Hevy, Fuerza B). Lento y controlado: dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si el dolor está justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie. Semana de carrera: menos series y nada de subir peso.","bloques":[{"titulo":"Elevación de talones de pie · 2 min de descanso","items":[["3 s subiendo, 1 s arriba, 4 s bajando","2 × 10"],"En el escalón, con una mano en la pared para el equilibrio","Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"]},{"titulo":"Elevación de gemelo sentado · 2 min de descanso","items":[["3 s subiendo, 3 s bajando","2 × 12"],"Sentado en el banco, pies planos y rodillas a 90°","Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"]}]} ],
+      "sesiones": [
+        { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
+        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles", "resumen": "Semana de carrera, más suave: de pie 2 × 10 y sentado 2 × 12, sin subir peso." }
+      ],
       "nota": "Semana de carrera: se baja la carga."
     },
-    "2027-01-05": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje fácil 5 km", "detalle": "Solo para mantener las piernas sueltas. Está en el COROS.", "pulso": "145-162" },
-      { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-    ] },
+
+    "2027-01-05": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Rodaje fácil 5 km", "detalle": "Solo para mantener las piernas sueltas.", "pulso": "145-162" },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
+    },
+
     "2027-01-06": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "En vez de boxeo. Semana de carrera: 10 min muy suaves + 25 en zona 2 + 5 para soltar. Solo mover piernas, nada de apretar. Si no te apetece, descanso. Está en el COROS." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-      ],
-      "nota": "Reyes, cerrado: no hay boxeo."
+        { "tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "Semana de carrera: 10 min muy suaves + 25 en zona 2 + 5 para soltar. Solo mover piernas, nada de apretar. Si no te apetece, descanso." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
     },
-    "2027-01-07": { "sesiones": [
-      { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte. Está en el COROS." },
-      { "tipo": "otro", "titulo": "Sombra · técnica", "sombra": "tecnica-4x2", "provisional": true, "opcional": true, "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-    ] },
-    "2027-01-08": { "sesiones": [
-      { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Solo técnica, sin sparring fuerte. No te vacíes." },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
-    ] },
+
+    "2027-01-07": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte." },
+        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
+    },
+
+    "2027-01-08": {
+      "sesiones": [
+        { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Solo técnica, sin sparring fuerte. No te vacíes." },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+      ]
+    },
+
     "2027-01-09": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Trote 15 min + 4 rectas", "detalle": "15 min muy suaves y 4 rectas de 20 s sueltas, solo para soltar piernas. Está en el COROS.", "pulso": "145-162" },
-        {"tipo":"fisio","titulo":"Isométricos · talón","detalle":"Unos 10 min, mejor antes de entrenar. Es el isométrico de gemelo del protocolo de tu fisio (en Hevy, rutina Fuerza B), con su dosis. Esfuerzo alto pero aguantable; dolor máximo 3/10 mientras aguantas, y al día siguiente el talón no puede estar peor. Si te duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.","bloques":[{"titulo":"Cómo se hace","items":["De pie en el suelo, una mano en la pared solo para no perder el equilibrio","Sube de puntillas hasta media altura y quédate quieto ahí","Peso sobre el dedo gordo y el segundo, sin dejar que el tobillo se vaya hacia fuera","Empuja el suelo con fuerza todo el tiempo, sin bajar el talón","Respira normal; al acabar, baja despacio"]},{"titulo":"Series · 90 s de descanso","items":[["A una pierna, rodilla estirada","4 × 30-45 s"],["Alterna piernas: las dos, no solo la derecha",""]]},{"titulo":"Si molesta o te sobra","items":["Si a una pierna pasa de 3/10: hazlo con las dos piernas a la vez y vuelve a una cuando no moleste","Si a una pierna te sobra: más peso (mochila o mancuerna), no más tiempo"]}]}
+        { "tipo": "carrera", "titulo": "Trote 15 min + 4 rectas", "detalle": "15 min muy suaves y 4 rectas de 20 s sueltas, solo para soltar piernas.", "pulso": "145-162" },
+        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
       ],
       "nota": "Sin boxeo: mañana corres."
     },
-    "2027-01-10": { "sesiones": [
-      { "tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. El ritmo de salida lo decide el test del 31: si los 2 km salieron a 5:05 con margen, a por la marca (51:19, ~5:07/km); si costaron, sal a 5:20-5:25 y aprieta los últimos 3 km. No te emociones el primer km." }
-    ] },
-    "2027-01-11": { "sesiones": [
-      { "tipo": "descanso", "titulo": "Recuperar", "detalle": "Sin fuerza. Como mucho, los ejercicios del fisio." }
-    ] },
-    "2027-01-12": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Rodaje muy suave", "detalle": "20-30 min para soltar piernas.", "pulso": "145-162" }
-    ] },
 
-    "2027-01-17": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 10 km", "detalle": "Solo si vas a la media. Suave.", "pulso": "145-162", "provisional": true }
-    ] },
-    "2027-01-24": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 12 km", "detalle": "Solo si vas a la media. Suave.", "pulso": "145-162", "provisional": true }
-    ] },
-    "2027-01-31": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 15 km", "detalle": "Solo si vas a la media. La más larga del bloque.", "pulso": "145-162", "provisional": true }
-    ] },
-    "2027-02-07": { "sesiones": [
-      { "tipo": "carrera", "titulo": "Tirada 10 km", "detalle": "Solo si vas a la media. Empiezas a bajar.", "pulso": "145-162", "provisional": true }
-    ] },
-    "2027-02-13": { "sesiones": [
-      { "tipo": "descanso", "titulo": "Sin boxeo", "detalle": "Si vas a la media, mañana corres.", "provisional": true }
-    ] },
-    "2027-02-14": { "sesiones": [
-      { "tipo": "objetivo", "titulo": "Media Maratón Ciutat de Torrent", "corto": "21K", "detalle": "Por decidir, y fecha sin confirmar.", "provisional": true }
-    ] }
+    "2027-01-10": {
+      "sesiones": [
+        { "tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. El ritmo de salida lo decide el test del 31: si los 2 km salieron a 5:05 con margen, a por la marca (51:19, ~5:07/km); si costaron, sal a 5:20-5:25 y aprieta los últimos 3 km. No te emociones el primer km." }
+      ]
+    },
+
+    "2027-01-11": {
+      "sesiones": [
+        { "tipo": "descanso", "titulo": "Recuperar", "detalle": "Sin fuerza. Como mucho, los ejercicios del fisio." }
+      ]
+    },
+
+    "2027-01-12": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Rodaje muy suave", "detalle": "20-30 min para soltar piernas.", "pulso": "145-162" }
+      ]
+    },
+
+    "2027-01-17": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Tirada 10 km", "detalle": "Solo si vas a la media. Suave.", "pulso": "145-162", "provisional": true }
+      ]
+    },
+
+    "2027-01-24": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Tirada 12 km", "detalle": "Solo si vas a la media. Suave.", "pulso": "145-162", "provisional": true }
+      ]
+    },
+
+    "2027-01-31": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Tirada 15 km", "detalle": "Solo si vas a la media. La más larga del bloque.", "pulso": "145-162", "provisional": true }
+      ]
+    },
+
+    "2027-02-07": {
+      "sesiones": [
+        { "tipo": "carrera", "titulo": "Tirada 10 km", "detalle": "Solo si vas a la media. Empiezas a bajar.", "pulso": "145-162", "provisional": true }
+      ]
+    },
+
+    "2027-02-13": {
+      "sesiones": [
+        { "tipo": "descanso", "titulo": "Sin boxeo", "detalle": "Si vas a la media, mañana corres.", "provisional": true }
+      ]
+    },
+
+    "2027-02-14": {
+      "sesiones": [
+        { "tipo": "objetivo", "titulo": "Media Maratón Ciutat de Torrent", "corto": "21K", "detalle": "Por decidir, y fecha sin confirmar.", "provisional": true }
+      ]
+    }
   }
 }

@@ -450,3 +450,12 @@ details.tabla th{font-family:var(--hd);font-weight:600;font-size:12px;color:var(
 .ley-cerr{display:inline-block;width:22px;height:14px;border:1px solid var(--divider);
   background:repeating-linear-gradient(135deg,rgba(244,114,48,.3) 0 4px,transparent 4px 9px)}
 @media (min-width:700px){ .cerr-lbl{font-size:10px} }
+
+/* "Cómo se hace" plegado (sesiones con "resumen") */
+.como{margin-top:6px}
+.como summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;
+  font-family:var(--hd);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent700)}
+.como summary::-webkit-details-marker{display:none}
+.como summary::before{content:"+";font-size:16px;line-height:1;width:12px}
+.como[open] summary::before{content:"−"}
+.card.hoy .como summary{color:var(--accent400)}

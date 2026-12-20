@@ -50,6 +50,10 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
     "dias": ["2026-12-24", "2026-12-25"]
   },                               // → rayado + "CERRADO" en semana y mes, y aviso arriba en la ficha del día
 
+  "rutinas": {                     // sesiones que se repiten, escritas una sola vez
+    "isometricos": { "tipo": "fisio", "titulo": "Isométricos · talón", "resumen": "…", "detalle": "…", "bloques": [] }
+  },                               // un día las usa con { "rutina": "isometricos" } (+ campos que cambien ese día)
+
   "semanaTipo": {                  // lunes, martes, miercoles, jueves, viernes, sabado, domingo
     "miercoles": [ { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "…" } ]
   },
@@ -74,6 +78,9 @@ que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se m
 | `tipo` | `carrera` · `boxeo` · `fuerza` · `bici` · `fisio` · `flexible` · `descanso` · `objetivo` · `otro` (`fisio` y `otro` nunca salen como "Sin registro") |
 | `titulo` | Lo que se lee en grande |
 | `detalle` | Instrucciones |
+| `resumen` | Una línea visible; `detalle` y `bloques` quedan plegados en "Cómo se hace" |
+| `rutina` | Id de `plan.rutinas`: la sesión parte de esa y se le aplican los demás campos |
+| `calendario` | `false` → solo en la ficha del día, no en las casillas de semana y mes (lo diario) |
 | `hora` | `"18:00"` |
 | `pulso` | `"145-162"` (se pinta en ppm) |
 | `corto` | Abreviatura en el calendario para `objetivo` (`"10K"`) |

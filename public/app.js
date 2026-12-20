@@ -125,11 +125,14 @@ function datoDe(a) {
       mismo tipo, queda hecha. Lo que no encaja con nada sale como "además".
    3) "Sin registro" solo se dice de días que la última importación ya cubre. */
 const enPlan = iso => !!plan.inicio && iso >= plan.inicio && (!plan.fin || iso <= plan.fin);
+/* Sesiones que se repiten (isométricos, sombra…) se escriben una vez en
+   plan.rutinas y cada día solo dice { "rutina": "id" } (+ lo que cambie). */
+const conRutina = s => (s.rutina && plan.rutinas?.[s.rutina] ? { ...plan.rutinas[s.rutina], ...s } : s);
 function dia(iso) {
   const d = plan.dias?.[iso] || {};
   let base, origen;
-  if (Array.isArray(d.sesiones)) { base = d.sesiones; origen = 'dia'; }
-  else if (enPlan(iso)) { base = plan.semanaTipo?.[CLAVES[diaSem(iso)]] || []; origen = 'semana'; }
+  if (Array.isArray(d.sesiones)) { base = d.sesiones.map(conRutina); origen = 'dia'; }
+  else if (enPlan(iso)) { base = (plan.semanaTipo?.[CLAVES[diaSem(iso)]] || []).map(conRutina); origen = 'semana'; }
   else { base = []; origen = 'nada'; }
 
   const acts = actsPorDia.get(iso) || [];
@@ -160,7 +163,8 @@ const resumen = info => {
   return t.length ? t.join(', ') : 'nada';
 };
 /* Fichas pequeñas para semana y mes: lo planificado + lo hecho fuera de plan */
-const fichas = info => info.sesiones.map(s => ({ t: tipo(s.tipo), abbr: abbrDe(s), full: s.titulo || lblDe(s), prov: s.provisional, hecho: s.estado === 'hecho', falta: s.falta }))
+/* Lo diario (isométricos, sombra) lleva "calendario": false: sale en la ficha del día, no en cada casilla */
+const fichas = info => info.sesiones.filter(s => s.calendario !== false).map(s => ({ t: tipo(s.tipo), abbr: abbrDe(s), full: s.titulo || lblDe(s), prov: s.provisional, hecho: s.estado === 'hecho', falta: s.falta }))
   .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => ({ t: a.tipo, abbr: TIPOS[a.tipo].abbr, full: tituloDe(a), hecho: true })));
 
 /* ---------- Piezas ---------- */
@@ -178,12 +182,20 @@ function htmlSesion(s) {
       ${estado}
     </div>
     <h3>${esc(s.titulo || lblDe(s))}</h3>
-    ${s.detalle ? `<p class="det">${esc(s.detalle)}</p>` : ''}
-    ${(s.bloques || []).map(htmlBloque).join('')}
+    ${htmlDetalle(s)}
     ${s.pulso ? `<p class="pulso"><b>${esc(s.pulso)}</b> ppm</p>` : ''}
     ${s.sombra ? `<a class="btn-sombra" href="sombra.html?s=${encodeURIComponent(s.sombra)}">▶ Empezar sombra</a>` : ''}
     ${s.dato ? `<p class="dato">${esc(s.dato)}</p>` : ''}
   </div>`;
+}
+/* Con "resumen", se ve solo esa línea y el detalle y los bloques quedan
+   plegados en "Cómo se hace": así lo que se repite cada día no ocupa media pantalla. */
+function htmlDetalle(s) {
+  const det = s.detalle ? `<p class="det">${esc(s.detalle)}</p>` : '';
+  const blq = (s.bloques || []).map(htmlBloque).join('');
+  if (!s.resumen) return det + blq;
+  return `<p class="det">${esc(s.resumen)}</p>` +
+    (det || blq ? `<details class="como"><summary>Cómo se hace</summary>${det}${blq}</details>` : '');
 }
 /* Lista de ejercicios: { titulo, items: ["texto" | ["texto", "cantidad"]] } */
 function htmlBloque(b) {
