@@ -42,6 +42,7 @@
 .t-paseo   {--tc:#a9a9ae;--tb:#ececee;--tt:#55555a;--tl:#cfcfd4}
 .t-objetivo{--tc:#1d2d3d;--tb:#1d2d3d;--tt:#eef6ff;--tl:#1d2d3d}
 .t-otro    {--tc:#6b6b6f;--tb:#e4e4e7;--tt:#45454a;--tl:#cfcfd4}
+.t-fisio   {--tc:#7b6aa8;--tb:#ebe7f4;--tt:#47396e;--tl:#bfb2e3}
 
 *{box-sizing:border-box;margin:0;padding:0}
 body{

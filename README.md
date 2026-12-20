@@ -71,7 +71,7 @@ que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se m
 
 | Campo | Para qué |
 |---|---|
-| `tipo` | `carrera` · `boxeo` · `fuerza` · `bici` · `flexible` · `descanso` · `objetivo` · `otro` |
+| `tipo` | `carrera` · `boxeo` · `fuerza` · `bici` · `fisio` · `flexible` · `descanso` · `objetivo` · `otro` (`fisio` y `otro` nunca salen como "Sin registro") |
 | `titulo` | Lo que se lee en grande |
 | `detalle` | Instrucciones |
 | `hora` | `"18:00"` |

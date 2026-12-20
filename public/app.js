@@ -23,6 +23,7 @@ const TIPOS = {
   descanso: { lbl: 'Descanso', abbr: 'DESC' },
   objetivo: { lbl: 'Carrera',  abbr: 'META' },
   paseo:    { lbl: 'Paseo',    abbr: 'PASEO' },
+  fisio:    { lbl: 'Fisio',    abbr: 'FISIO' },
   otro:     { lbl: 'Otro',     abbr: '+' }
 };
 /* Deportes que cuentan en las gráficas. Orden fijo = orden de apilado y de
@@ -143,7 +144,8 @@ function dia(iso) {
       : a.tipo === t);
     const a = acts.find(x => !usadas.has(x) && encaja(x));
     if (a) { usadas.add(a); s.estado = 'hecho'; s.dato = datoDe(a); }
-    else if (cubierto && iso < hoy && t !== 'flexible' && !s.provisional) s.falta = true;
+    // Fisio y "otro" no salen en el reloj: nunca se marcan como "Sin registro"
+    else if (cubierto && iso < hoy && !['flexible', 'fisio', 'otro'].includes(t) && !s.provisional) s.falta = true;
     return s;
   });
   const extras = acts.filter(a => !usadas.has(a));
@@ -288,7 +290,7 @@ function pintarMes() {
   $('mes').innerHTML = html;
 }
 function pintarLeyenda() {
-  const orden = ['carrera', 'boxeo', 'bici', 'fuerza', 'flexible', 'descanso', 'objetivo'];
+  const orden = ['carrera', 'boxeo', 'bici', 'fuerza', 'fisio', 'flexible', 'descanso', 'objetivo'];
   $('leyenda').innerHTML = orden.map(t =>
     `<span class="mc t-${t}">${TIPOS[t].abbr}</span><span class="ley-lbl">${TIPOS[t].lbl}</span>`).join('') +
     '<span class="mc t-carrera hecho">RUN</span><span class="ley-lbl">Hecho</span>' +
