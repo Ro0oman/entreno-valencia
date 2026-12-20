@@ -147,8 +147,12 @@ function dia(iso) {
     return s;
   });
   const extras = acts.filter(a => !usadas.has(a));
-  return { iso, sesiones, extras, nota: d.nota, registro: d.registro, origen };
+  return { iso, sesiones, extras, nota: d.nota, registro: d.registro, origen, cerrado: estaCerrado(iso) };
 }
+/* Días con el gimnasio de boxeo cerrado: plan.cerrado.dias */
+const estaCerrado = iso => (plan.cerrado?.dias || []).includes(iso);
+const htmlCerrado = () =>
+  `<p class="cerrado"><b>${esc(plan.cerrado?.titulo || 'Gimnasio cerrado')}</b>${esc(plan.cerrado?.texto || 'Hoy no hay boxeo.')}</p>`;
 const resumen = info => {
   const t = info.sesiones.map(s => s.titulo || lblDe(s)).concat(info.extras.map(tituloDe));
   return t.length ? t.join(', ') : 'nada';
@@ -198,13 +202,13 @@ function htmlActividad(a) {
   </div>`;
 }
 function htmlCuerpo(info) {
-  let h = '';
+  let h = info.cerrado ? htmlCerrado() : '';
   if (info.sesiones.length) h += info.sesiones.map(htmlSesion).join('');
   if (info.extras.length) {
     if (info.sesiones.length) h += '<p class="sub-h">Además</p>';
     h += info.extras.map(htmlActividad).join('');
   }
-  if (!h) h = `<p class="vacio">${info.origen === 'nada' ? 'Nada registrado.' : 'Nada programado.'}</p>`;
+  if (!info.sesiones.length && !info.extras.length) h += `<p class="vacio">${info.origen === 'nada' ? 'Nada registrado.' : 'Nada programado.'}</p>`;
   if (info.nota) h += `<p class="nota">${esc(info.nota)}</p>`;
   if (info.registro) h += `<p class="registro"><span>TÚ</span>${esc(info.registro)}</p>`;
   return h;
@@ -246,16 +250,18 @@ function pintarSemana() {
     const iso = sumar(l, i);
     const info = dia(iso);
     const f = fichas(info);
-    const cls = ['sd', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : ''].filter(Boolean).join(' ');
+    const cls = ['sd', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : '', info.cerrado ? 'cerr' : ''].filter(Boolean).join(' ');
     const barras = f.map(x => `<i class="t-${x.t}${x.prov ? ' prov' : ''}"></i>`).join('');
     const abbr = f.length ? f[0].abbr + (f.length > 1 ? ` +${f.length - 1}` : '') : '—';
     const ok = f.length && f.some(x => x.hecho) ? ' ✓' : '';
-    return `<button type="button" class="${cls}" data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}: ${esc(resumen(info))}">
+    const cerr = info.cerrado ? ', gimnasio cerrado' : '';
+    return `<button type="button" class="${cls}" data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}${cerr}: ${esc(resumen(info))}">
       <span class="sd-ini">${INI[i]}</span>
       <span class="sd-num">${numDia(iso)}</span>
       <span class="sd-bar">${barras}</span>
       <span class="sd-abbr">${esc(abbr)}${ok}</span>
       ${f.length ? `<span class="sd-t">${esc(f[0].full)}</span>` : ''}
+      ${info.cerrado ? '<span class="cerr-lbl">Cerrado</span>' : ''}
     </button>`;
   }).join('');
 }
@@ -268,13 +274,15 @@ function pintarMes() {
   for (let iso = desde; iso <= hasta; iso = sumar(iso, 1)) {
     const info = dia(iso);
     const f = fichas(info);
-    const cls = ['md', iso.slice(0, 7) !== mesVista ? 'fuera' : '', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : ''].filter(Boolean).join(' ');
+    const cls = ['md', iso.slice(0, 7) !== mesVista ? 'fuera' : '', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : '', info.cerrado ? 'cerr' : ''].filter(Boolean).join(' ');
     const chips = f.slice(0, 2).map(x =>
       `<span class="mc t-${x.t}${x.prov ? ' prov' : ''}${x.hecho ? ' hecho' : ''}${x.falta ? ' falta' : ''}"><span class="mc-a">${esc(x.abbr)}</span><span class="mc-f">${esc(x.full)}</span></span>`).join('');
     const mas = f.length > 2 ? `<span class="mas">+${f.length - 2}</span>` : '';
     const punto = info.nota || info.registro ? '<span class="pto" aria-hidden="true"></span>' : '';
-    html += `<button type="button" class="${cls}" data-iso="${iso}" title="${esc(resumen(info))}" aria-label="${esc(cap(largo(iso)))}: ${esc(resumen(info))}">
-      <span class="md-num">${numDia(iso)}</span>${chips}${mas}${punto}
+    const cerr = info.cerrado ? '<span class="cerr-lbl">Cerrado</span>' : '';
+    const txt = (info.cerrado ? 'Gimnasio cerrado. ' : '') + resumen(info);
+    html += `<button type="button" class="${cls}" data-iso="${iso}" title="${esc(txt)}" aria-label="${esc(cap(largo(iso)))}: ${esc(txt)}">
+      <span class="md-num">${numDia(iso)}</span>${chips}${mas}${cerr}${punto}
     </button>`;
   }
   $('mes').innerHTML = html;
@@ -284,7 +292,8 @@ function pintarLeyenda() {
   $('leyenda').innerHTML = orden.map(t =>
     `<span class="mc t-${t}">${TIPOS[t].abbr}</span><span class="ley-lbl">${TIPOS[t].lbl}</span>`).join('') +
     '<span class="mc t-carrera hecho">RUN</span><span class="ley-lbl">Hecho</span>' +
-    '<span class="mc prov t-carrera">RUN</span><span class="ley-lbl">Provisional</span>';
+    '<span class="mc prov t-carrera">RUN</span><span class="ley-lbl">Provisional</span>' +
+    ((plan.cerrado?.dias || []).length ? '<span class="ley-cerr" aria-hidden="true"></span><span class="ley-lbl">Gimnasio cerrado (sin boxeo)</span>' : '');
 }
 function pintarObjetivos() {
   const lista = (plan.objetivos || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha));

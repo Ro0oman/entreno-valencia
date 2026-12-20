@@ -45,6 +45,11 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
     // la web la enseña como NUEVA con el tiempo del reloj hasta que se apunte el oficial aquí.
   ],
 
+  "cerrado": {                     // días con el gimnasio de boxeo cerrado (opcional)
+    "titulo": "Gimnasio cerrado", "texto": "Hoy no hay boxeo.",
+    "dias": ["2026-12-24", "2026-12-25"]
+  },                               // → rayado + "CERRADO" en semana y mes, y aviso arriba en la ficha del día
+
   "semanaTipo": {                  // lunes, martes, miercoles, jueves, viernes, sabado, domingo
     "miercoles": [ { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "…" } ]
   },
