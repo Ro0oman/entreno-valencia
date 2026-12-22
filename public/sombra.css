@@ -82,3 +82,17 @@ body:not(.f-listo):not(.f-fin) .sb-lista{display:none}
 .corr-pie b{color:var(--txt)}
 .corr form{padding:12px 18px 18px}
 .corr-ok{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--txt);color:var(--tinta);cursor:pointer;font-weight:700}
+
+/* Movimiento (con "reducir movimiento" no se aplica) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition{background:var(--bg)}
+  .sb-reloj{transform-origin:left center}
+  .sb-barra i{transition:width .2s linear,background-color .35s}
+  .sb-combo{transition:background-color .35s}
+  button,.sb-volver{transition:transform .15s cubic-bezier(.2,.8,.2,1),background-color .2s}
+  button:active{transform:scale(.96)}
+  .corr{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,overlay .3s allow-discrete,display .3s allow-discrete;opacity:0;transform:translateY(24px)}
+  .corr[open]{opacity:1;transform:none}
+  @starting-style{ .corr[open]{opacity:0;transform:translateY(24px)} }
+}

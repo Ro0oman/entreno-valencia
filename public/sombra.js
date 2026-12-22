@@ -162,6 +162,7 @@ function terminar() {
   setTimeout(() => decir('Terminado. Buen trabajo.'), 1300);
   soltar();
   pintar();
+  golpe($('combo'), 0.8, 500);
 }
 
 function tick() {
@@ -230,7 +231,16 @@ function reiniciar() {
 const mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/* Movimiento del temporizador: el combo da un golpe al cambiar y el reloj late en los
+   últimos 10 s. Nada si el sistema pide reducir movimiento. */
+const QUIETO = window.matchMedia('(prefers-reduced-motion:reduce)');
+const golpe = (el, desde, ms) => { if (!QUIETO.matches) el.animate([{ transform: `scale(${desde})` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+let ultReloj = '';
+
 function ponerCombo(etq, c, a) {
+  const nuevo = (c ? grande(c) : '') + etq;
+  if (corriendo && $('num').dataset.k !== nuevo) golpe($('combo'), 0.94, 320);
+  $('num').dataset.k = nuevo;
   $('etq').textContent = etq;
   $('num').textContent = c ? grande(c) : '';
   $('num').classList.toggle('largo', c?.c ? trozos(c.c).length > 4 : false);
@@ -283,6 +293,9 @@ function pintar(quedan) {
   }
 
   $('reloj').classList.toggle('cinco', $('reloj').textContent.length > 4);
+  const reloj = $('reloj').textContent;
+  if (corriendo && reloj !== ultReloj && document.body.classList.contains('ultimos')) golpe($('reloj'), 1.05, 400);
+  ultReloj = reloj;
   pintarHecho(estado);
   $('bCorr').hidden = !cfg.correcciones || corriendo;   // con el tiempo en marcha no estorba
   $('bPlay').textContent = corriendo ? 'Pausar' : estado === 'listo' ? 'Empezar' : estado === 'fin' ? 'Otra vez' : 'Seguir';

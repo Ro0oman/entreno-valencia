@@ -81,6 +81,7 @@ export function barrasApiladas(cont, { datos, series, fmtValor, fmtEje, alto = 2
   datos.forEach((d, i) => {
     const cx = m.l + banda * i + banda / 2;
     let base = y(0);
+    const col = el('g', { class: 'columna', style: `--i:${i}` }, svg);   // crece entera al entrar
     const tot = total(d);
     const segs = series.filter(s => (d.valores[s.clave] || 0) > 0);
     segs.forEach((s, j) => {
@@ -92,9 +93,9 @@ export function barrasApiladas(cont, { datos, series, fmtValor, fmtEje, alto = 2
       if (ultimo && hh > 4) {
         // solo el extremo de datos va redondeado (4px); la base, recta
         const r = 4, x0 = cx - bw / 2, x1 = cx + bw / 2, yb = base - gap, yt = top;
-        el('path', { d: `M${x0},${yb} V${yt + r} Q${x0},${yt} ${x0 + r},${yt} H${x1 - r} Q${x1},${yt} ${x1},${yt + r} V${yb} Z`, fill: s.color }, svg);
+        el('path', { d: `M${x0},${yb} V${yt + r} Q${x0},${yt} ${x0 + r},${yt} H${x1 - r} Q${x1},${yt} ${x1},${yt + r} V${yb} Z`, fill: s.color }, col);
       } else {
-        el('rect', { x: cx - bw / 2, y: top, width: bw, height: hh, fill: s.color }, svg);
+        el('rect', { x: cx - bw / 2, y: top, width: bw, height: hh, fill: s.color }, col);
       }
       base = top;
     });
@@ -150,11 +151,12 @@ export function lineas(cont, { series, fmtY, fmtX, fmtTip, alto = 200, invertir 
       el('path', {
         d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.x).toFixed(1)},${y(p.y).toFixed(1)}`).join(' '),
         fill: 'none', stroke: s.color, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
-        'stroke-dasharray': s.guiones ? '5 4' : null
+        'stroke-dasharray': s.guiones ? '5 4' : null,
+        class: s.guiones ? 'traza guiones' : 'traza', pathLength: s.guiones ? null : 1
       }, svg);
     }
     if ((marcadores && !s.sinMarcas) || pts.length === 1) {
-      for (const p of pts) el('circle', { cx: x(p.x), cy: y(p.y), r: s.sinLinea ? 3 : 4, fill: s.color, 'fill-opacity': s.sinLinea ? 0.6 : 1 }, svg);
+      for (const p of pts) el('circle', { cx: x(p.x), cy: y(p.y), r: s.sinLinea ? 3 : 4, fill: s.color, 'fill-opacity': s.sinLinea ? 0.6 : 1, class: 'marcador' }, svg);
     }
   }
 

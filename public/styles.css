@@ -122,7 +122,7 @@ details[open] .f-t span{display:block}
 .objetivos{display:grid;gap:12px}
 .obj-item{border-radius:12px;background:var(--s1);padding:14px 16px}
 .obj-item.pasado{opacity:.6}
-.obj-item{outline:3px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.obj-item{outline:3px solid transparent;outline-offset:2px}
 .obj-item.aqui{outline-color:var(--txt)}
 .obj{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;width:100%;text-align:left}
 .obj-n{display:flex;flex-direction:column;font-size:34px}
@@ -299,4 +299,114 @@ details[open] .f-t span{display:block}
   main.plan #vCal,main.plan #vCal[hidden]{grid-template-columns:minmax(0,1fr) 440px}
   .paneles{columns:4}
 }
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+
+/* ============================================================
+   MOVIMIENTO. Todo aquí dentro: con "reducir movimiento" activado
+   en el sistema, nada de esto se aplica y la web queda igual.
+   ============================================================ */
+@media (prefers-reduced-motion:no-preference){
+  :root{interpolate-size:allow-keywords;--sal:cubic-bezier(.2,.8,.2,1)}
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+
+  /* Respuesta al dedo */
+  button,.btn-emp,.cuenta,.obj-links a{transition:transform .15s var(--sal),background-color .2s,color .2s}
+  :is(button,.btn-emp,.cuenta,.obj-links a):active{transform:scale(.96)}
+  .cuenta:active{transform:scale(.985)}
+  .c-f{transition:transform .25s var(--sal)}
+  .chk svg{transition:color .2s}
+
+  /* Desplegables */
+  details::details-content{height:0;overflow:clip;opacity:0;transition:height .28s var(--sal),opacity .2s,content-visibility .28s allow-discrete}
+  details[open]::details-content{height:auto;opacity:1}
+  .fila summary .f-t::after{transition:transform .25s var(--sal),top .25s var(--sal)}
+
+  /* Fichas: suben desde abajo en el móvil, aparecen en el PC */
+  #ficha,#dPin{transition:transform .32s var(--sal),opacity .2s,overlay .32s allow-discrete,display .32s allow-discrete;opacity:0;transform:translateY(24px)}
+  #ficha{transform:translateY(100%)}
+  #ficha[open],#dPin[open]{opacity:1;transform:none}
+  #ficha::backdrop,#dPin::backdrop{opacity:0;transition:opacity .25s,overlay .32s allow-discrete,display .32s allow-discrete}
+  #ficha[open]::backdrop,#dPin[open]::backdrop{opacity:1}
+  @starting-style{
+    #ficha[open]{opacity:0;transform:translateY(100%)}
+    #dPin[open]{opacity:0;transform:translateY(24px)}
+    #ficha[open]::backdrop,#dPin[open]::backdrop{opacity:0}
+  }
+
+  /* ---------- Transiciones entre estados (ver transicion() en app.js) ---------- */
+  ::view-transition{background:var(--bg);pointer-events:none}
+  ::view-transition-group(*){animation-duration:.32s;animation-timing-function:var(--sal)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+  .tabbar{view-transition-name:barra}
+  :root[data-vt^=tab] .tabbar [aria-selected=true]{view-transition-name:pestana}
+  :root[data-vt$=-sig]{--dx:28px} :root[data-vt$=-ant]{--dx:-28px}
+  :root[data-vt^=tab]::view-transition-old(root),
+  :root[data-vt^=dia]::view-transition-old(dia),
+  :root[data-vt^=sub]::view-transition-old(paneles),
+  :root[data-vt^=mes]::view-transition-old(mes){animation:sale .16s ease-in both}
+  :root[data-vt^=tab]::view-transition-new(root),
+  :root[data-vt^=dia]::view-transition-new(dia),
+  :root[data-vt^=sub]::view-transition-new(paneles),
+  :root[data-vt^=mes]::view-transition-new(mes){animation:entra .32s .06s var(--sal) both}
+  /* El día elegido se desliza por la tira y su contenido entra desde ese lado */
+  :root[data-vt^=dia] #dia{view-transition-name:dia}
+  :root[data-vt^=dia] .td[aria-pressed=true]{view-transition-name:dia-elegido}
+  :root[data-vt^=sub] .paneles{view-transition-name:paneles}
+  :root[data-vt^=sub] .subtabs [aria-pressed=true]{view-transition-name:sub-elegida}
+  :root[data-vt^=mes] #mes{view-transition-name:mes}
+  ::view-transition-old(dia),::view-transition-new(dia),::view-transition-old(paneles),::view-transition-new(paneles),
+  ::view-transition-old(mes),::view-transition-new(mes){height:auto}
+  /* Al marcar: el bloque grande se encoge hasta su fila y la siguiente crece */
+  :root[data-vt=hecho] #dia>.grande,:root[data-vt=hecho] #dia>.filas>.fila{view-transition-name:var(--vt)}
+  :root[data-vt=hecho]::view-transition-group(*){animation-duration:.5s;overflow:clip}
+  :root[data-vt=hecho]::view-transition-old(*){animation-duration:.18s}
+  :root[data-vt=hecho]::view-transition-new(*){animation-duration:.35s}
+  :root[data-vt=hecho]::view-transition-old(root),:root[data-vt=hecho]::view-transition-new(root){animation-duration:.25s}
+  .recien .chk{animation:pum .5s .3s var(--sal) backwards}
+  .recien .chk path{stroke-dasharray:1;animation:dibuja .35s .5s ease-out backwards}
+  :root[data-vt=hecho] #dia>.t-listo{animation:asoma .45s .2s var(--sal) backwards}
+
+  /* Al abrir la web, una sola vez */
+  .arranca .td{animation:sube .4s var(--sal) backwards}
+  .arranca .td:nth-child(2){animation-delay:.03s} .arranca .td:nth-child(3){animation-delay:.06s}
+  .arranca .td:nth-child(4){animation-delay:.09s} .arranca .td:nth-child(5){animation-delay:.12s}
+  .arranca .td:nth-child(6){animation-delay:.15s} .arranca .td:nth-child(7){animation-delay:.18s}
+  .arranca #dia>.grande{animation:sube .5s .15s var(--sal) backwards}
+
+  /* La carrera a la que lleva la cuenta atrás */
+  .obj-item.aqui{animation:aqui 1.8s ease-out}
+
+  /* ---------- Gráficas ---------- */
+  .espera :is(.barras button,.columna,.traza,.marcador,.ser-punto,.mp-mes,.fisio i,.hbar i){opacity:0}
+  .entra .barras button{animation:destapa .6s var(--sal) backwards}
+  .entra .barras button:nth-child(n+3){animation-delay:.06s} .entra .barras button:nth-child(n+5){animation-delay:.12s}
+  .entra .barras button:nth-child(n+7){animation-delay:.18s}
+  .entra .columna{transform-box:fill-box;transform-origin:bottom;animation:crece .6s calc(var(--i)*.04s) var(--sal) backwards}
+  .entra .traza{stroke-dasharray:1;animation:dibuja 1.1s ease-out backwards}
+  .entra .traza.guiones{stroke-dasharray:5 4;animation:aparece .8s .3s backwards}
+  .entra .marcador,.entra .ser-punto{animation:aparece .5s .6s backwards}
+  .entra .hbar i{transform-origin:left;animation:alarga .7s var(--sal) backwards}
+  .entra .mp-mes,.entra .fisio i{animation:sube .4s var(--sal) backwards}
+  .entra .mp-mes:nth-child(n+4){animation-delay:.08s} .entra .mp-mes:nth-child(n+7){animation-delay:.16s} .entra .mp-mes:nth-child(n+10){animation-delay:.24s}
+  .entra .fisio i:nth-child(4n+2){animation-delay:.05s} .entra .fisio i:nth-child(4n+3){animation-delay:.1s} .entra .fisio i:nth-child(4n){animation-delay:.15s}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .cuenta:hover .c-f{transform:translateX(4px)}
+  .md{transition:transform .2s var(--sal)}
+  .md:hover{transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:960px){
+  #ficha{transform:translateY(24px)}
+  @starting-style{ #ficha[open]{opacity:0;transform:translateY(24px)} }
+}
+@keyframes entra{from{opacity:0;transform:translateX(var(--dx,0))}}
+@keyframes sale{to{opacity:0;transform:translateX(calc(var(--dx,0px)*-1))}}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}}
+@keyframes pum{0%{transform:scale(.7)}60%{transform:scale(1.06)}}
+@keyframes asoma{from{opacity:0;transform:scale(.95)}}
+@keyframes dibuja{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes crece{from{transform:scaleY(0)}}
+@keyframes alarga{from{transform:scaleX(0)}}
+@keyframes destapa{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes aparece{from{opacity:0}}
+@keyframes aqui{0%,100%{outline-color:transparent}15%,75%{outline-color:var(--txt)}}

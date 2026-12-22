@@ -32,6 +32,10 @@ Oscuro, un color por deporte (`--carrera`, `--boxeo`… en `styles.css`) y tres 
 
 Desde 960 px, Hoy (con mañana entero), Calendario y Carreras se ven a la vez, y Datos enseña todas las tarjetas en columnas. No repetir el mismo dato en dos sitios.
 
+**Movimiento:** solo responde a lo que haces, nunca al refresco automático. Los cambios de pestaña, día, mes y
+los checks pasan por `transicion(tipo, fn)` (`app.js`), que usa View Transitions; el CSS va todo junto en el bloque
+MOVIMIENTO de `styles.css`, dentro de `prefers-reduced-motion:no-preference`.
+
 ---
 
 ## `plan.json`

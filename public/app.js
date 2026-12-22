@@ -3,7 +3,7 @@
    se queda con la copia más reciente de cada uno ("actualizado"): así un push
    se ve en minutos aunque Coolify tarde en redesplegar. Sin dependencias. */
 
-import { barrasApiladas, lineas } from './graficos.js?v=2';
+import { barrasApiladas, lineas } from './graficos.js?v=3';
 import { leerHechos, marcarHecho } from './hechos.js';
 
 const RAW = 'https://raw.githubusercontent.com/Ro0oman/entreno-valencia/main/public/';
@@ -66,6 +66,23 @@ const hm = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}h $
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
+
+/* ---------- Movimiento ----------
+   Solo se anima lo que provoca Roman (cambiar de pestaña, de día, marcar…), nunca el
+   refresco automático. transicion(tipo, fn) hace el cambio dentro de una View Transition;
+   el tipo va en <html data-vt> y el CSS decide cómo se mueve. Sin soporte, o con
+   "reducir movimiento", el cambio es inmediato. Lo que dependa del DOM nuevo va dentro de fn. */
+const QUIETO = window.matchMedia('(prefers-reduced-motion:reduce)');
+let vtViva = null;
+function transicion(tipo, fn) {
+  if (QUIETO.matches || !document.startViewTransition) { fn(); return; }
+  document.documentElement.dataset.vt = tipo;
+  const t = document.startViewTransition(fn);
+  vtViva = t;
+  t.ready.catch(() => {});                       // se salta si llega otra encima: no pasa nada
+  t.finished.catch(() => {}).finally(() => { if (vtViva === t) delete document.documentElement.dataset.vt; });
+}
+let recien = null;          // { dia, id } del check que se acaba de marcar: dibuja su ✓
 
 let plan = null;
 let datos = null;
@@ -140,8 +157,8 @@ function dia(iso) {
   const acts = actsPorDia.get(iso) || [];
   const usadas = new Set();
   const cubierto = !!fechaDatos && iso < fechaDatos;
-  const sesiones = base.map(s0 => {
-    const s = { ...s0 };
+  const sesiones = base.map((s0, i) => {
+    const s = { ...s0, i };
     const t = tipo(s.tipo);
     if (!s.estado && s.rutina && hechos[iso]?.[s.rutina]) { s.estado = 'hecho'; s.check = true; }
     if (s.estado || t === 'descanso') return s;
@@ -180,19 +197,21 @@ const principal = info => info.sesiones.find(s => !SECUND.includes(tipo(s.tipo))
 
 /* ---------- Piezas ---------- */
 const params = p => new URLSearchParams(p).toString();
-const SVG_OK = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+const SVG_OK = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.5"><path pathLength="1" d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
 const marcable = (s, iso) => !!s.rutina && iso <= hoy;
 function urlTimer(s, iso) {
   const pg = s.timer ? { p: 'fisio', s: s.timer } : s.sombra ? { s: s.sombra } : null;
   // r y d: qué rutina y qué día marcar al terminar. Solo si ese día se puede marcar.
   return pg && `sombra.html?${esc(params({ ...pg, ...(marcable(s, iso) && s.estado !== 'hecho' ? { r: s.rutina, d: iso } : {}) }))}`;
 }
+/* Mismo nombre en el bloque grande y en la fila: al marcarla, una se convierte en la otra */
+const vtDe = s => (s.i === undefined ? '' : ` style="--vt:ses-${s.i}"`);
 /* El bloque grande: lo siguiente que toca (o lo principal, en otro día) */
 function htmlGrande(s, iso) {
   const url = urlTimer(s, iso), check = marcable(s, iso) && !s.estado;
   const lado = s.estado === 'hecho' ? 'Hecho' : s.falta ? 'Sin registro' : s.parado ? 'Parado' : s.hora || (s.pulso ? `${s.pulso} ppm` : '');
   const etq = s.opcional ? 'Opcional' : s.provisional ? 'Provisional' : '';
-  return `<section class="grande t-${claseDe(s)}">
+  return `<section class="grande t-${claseDe(s)}"${vtDe(s)}>
     <div class="g-cab"><h2>${esc(s.titulo || lblDe(s))}</h2>${lado ? `<strong>${esc(lado)}</strong>` : ''}</div>
     ${etq ? `<p>${etq}</p>` : ''}
     ${s.dato ? `<p>${esc(s.dato)}</p>` : ''}
@@ -212,7 +231,8 @@ function htmlFila(s, iso, registro) {
   const puede = marcable(s, iso) && (!s.estado || s.check);
   const chk = puede ? `<button type="button" class="chk${hecho ? ' on' : ''}" aria-pressed="${hecho}" aria-label="${esc((hecho ? 'Quitar check: ' : 'Marcar como hecho: ') + tit)}" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="${hecho ? 0 : 1}">${SVG_OK}</button>`
     : hecho ? `<span class="chk on fijo">${SVG_OK}</span>` : '';
-  return `<div class="fila t-${claseDe(s)}"><i class="punto" aria-hidden="true"></i>
+  const nueva = recien && recien.dia === iso && recien.id === s.rutina ? ' recien' : '';
+  return `<div class="fila t-${claseDe(s)}${nueva}"${vtDe(s)}><i class="punto" aria-hidden="true"></i>
     ${det ? `<details><summary>${cab}</summary><div class="f-det">${det}</div></details>` : cab}${chk}</div>`;
 }
 const deActividad = a => ({ tipo: a.tipo, titulo: tituloDe(a), estado: 'hecho', dato: datoDe(a) });
@@ -300,14 +320,17 @@ function pintarHoy() {
   }
   $('dia').innerHTML = h;
 }
-$('volverHoy').addEventListener('click', () => { sel = hoy; pintarHoy(); });
+const irDia = (iso, fn) => transicion(iso > sel ? 'dia-sig' : 'dia-ant', () => { sel = iso; pintarHoy(); fn?.(); });
+$('volverHoy').addEventListener('click', () => irDia(hoy));
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-sel]');
   if (!b) return;
-  sel = b.dataset.sel;
-  pintarHoy();
-  if (b.classList.contains('manana')) window.scrollTo(0, 0);
-  else document.querySelector(`.td[data-sel="${sel}"]`)?.focus();
+  if (b.dataset.sel === sel) return;
+  const arriba = b.classList.contains('manana');
+  irDia(b.dataset.sel, () => {
+    if (arriba) window.scrollTo({ top: 0, behavior: 'instant' });
+    else document.querySelector(`.td[data-sel="${sel}"]`)?.focus();
+  });
 });
 
 /* "24, 25, 26, 27, 31" → "del 24 al 27 y el 31" */
@@ -454,8 +477,10 @@ function pintarSemana() {
 $('semCard').addEventListener('click', e => {
   const b = e.target.closest('[data-sem]');
   if (!b) return;
-  semSel = b.dataset.sem; pintarSemana();
-  document.querySelector(`[data-sem="${semSel}"]`)?.focus();
+  transicion('suave', () => {
+    semSel = b.dataset.sem; pintarSemana();
+    document.querySelector(`[data-sem="${semSel}"]`)?.focus();
+  });
 });
 
 const ESTADO_CARGA = { Optimized: 'En su punto', Maintaining: 'De mantenimiento', Performance: 'De rendimiento', Decreasing: 'Bajando', Excessive: 'Excesiva', Overreaching: 'Excesiva' };
@@ -657,8 +682,7 @@ function pintarFuerza() {
 $('fzaSel').addEventListener('click', e => {
   const b = e.target.closest('[data-ej]');
   if (!b) return;
-  fzaSel = b.dataset.ej;
-  pintarFuerza();
+  transicion('suave', () => { fzaSel = b.dataset.ej; pintarFuerza(); });
 });
 
 /* ---------- Mejores marcas ----------
@@ -795,17 +819,42 @@ function pintarDatos() {
 $('subtabs').addEventListener('click', e => {
   const b = e.target.closest('[data-sub]');
   if (!b) return;
-  sub = b.dataset.sub;
-  for (const x of $('subtabs').children) x.setAttribute('aria-pressed', String(x === b));
-  for (const k of Object.keys(PINTAR)) $(`s-${k}`).hidden = k !== sub;
-  pintarDatos();
+  const orden = Object.keys(PINTAR), antes = orden.indexOf(sub);
+  if (b.dataset.sub === sub) return;
+  transicion(orden.indexOf(b.dataset.sub) > antes ? 'sub-sig' : 'sub-ant', () => {
+    sub = b.dataset.sub;
+    for (const x of $('subtabs').children) x.setAttribute('aria-pressed', String(x === b));
+    for (const k of orden) $(`s-${k}`).hidden = k !== sub;
+    pintarDatos();
+    entrarGraficas();
+  });
 });
+
+/* Las gráficas se dibujan la primera vez que cada tarjeta asoma tras abrir Datos.
+   "espera" esconde barras y líneas hasta entonces; "entra" las anima. */
+const vistas = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    vistas.unobserve(e.target);
+    e.target.classList.replace('espera', 'entra');
+    setTimeout(() => e.target.classList.remove('entra'), 1600);
+  }
+}, { threshold: 0.15 });
+function entrarGraficas() {
+  if (QUIETO.matches) return;
+  for (const t of document.querySelectorAll('#vDatos .tarjeta')) {
+    if (!t.offsetParent) continue;
+    t.classList.remove('entra'); t.classList.add('espera');
+    vistas.unobserve(t); vistas.observe(t);
+  }
+}
 
 /* ---------- Pestañas ----------
    Cada una tiene su dirección (#calendario, #carreras, #datos): se puede volver atrás.
    #carreras es el calendario, bajando hasta las carreras. En pantallas anchas,
    Hoy y Calendario se ven a la vez (lo hace el CSS con main.plan). */
 const VISTAS = { hoy: ['vHoy', 'tHoy'], calendario: ['vCal', 'tCal'], datos: ['vDatos', 'tDatos'] };
+let vistaAct = 'hoy';
 function irA(hash) {
   const h = hash.replace('#', '');
   const v = h === 'carreras' ? 'calendario' : VISTAS[h] ? h : 'hoy';
@@ -813,26 +862,39 @@ function irA(hash) {
     $(panel).hidden = k !== v;
     $(tab).setAttribute('aria-selected', String(k === v));
   }
+  vistaAct = v;
   $('main').classList.toggle('plan', v !== 'datos');
   if (h === 'carreras') {
-    $('carreras').scrollIntoView({ block: ANCHA.matches ? 'nearest' : 'start' });
+    $('carreras').scrollIntoView(ANCHA.matches ? { block: 'nearest' } : { block: 'start', behavior: 'instant' });
     $('carreras').focus({ preventScroll: true });
     // Señala la carrera de la cuenta atrás: en el PC ya está a la vista y sin esto no se nota el toque
     const c = $('objetivos').querySelector(`[data-iso="${$('cuenta').dataset.fecha}"]`)?.closest('.obj-item');
-    if (c) { c.classList.add('aqui'); setTimeout(() => c.classList.remove('aqui'), 1800); }
+    if (c) { c.classList.remove('aqui'); void c.offsetWidth; c.classList.add('aqui'); setTimeout(() => c.classList.remove('aqui'), 1800); }
   }
-  else window.scrollTo(0, 0);
-  if (v === 'datos') pintarDatos();
+  else window.scrollTo({ top: 0, behavior: 'instant' });
+  if (v === 'datos') { pintarDatos(); entrarGraficas(); }
+}
+/* Con movimiento: hacia el lado de la pestaña. En pantallas anchas, Hoy y Calendario
+   ya se ven a la vez y no hay nada que deslizar. */
+function irAnimado(hash) {
+  const h = hash.replace('#', ''), v = h === 'carreras' ? 'calendario' : VISTAS[h] ? h : 'hoy';
+  const orden = Object.keys(VISTAS);
+  if (v === vistaAct || (ANCHA.matches && v !== 'datos' && vistaAct !== 'datos')) irA(hash);
+  else transicion(orden.indexOf(v) > orden.indexOf(vistaAct) ? 'tab-sig' : 'tab-ant', () => irA(hash));
 }
 const abrirVista = h => {
   if (location.hash !== h) history.pushState(null, '', h || location.pathname);
-  irA(h);
+  irAnimado(h);
 };
-$('tHoy').addEventListener('click', () => { sel = hoy; if (plan) pintarHoy(); abrirVista(''); });
+$('tHoy').addEventListener('click', () => {
+  if (plan && sel !== hoy) { if (vistaAct === 'hoy') irDia(hoy); else { sel = hoy; pintarHoy(); } }
+  abrirVista('');
+});
 $('tCal').addEventListener('click', () => abrirVista('#calendario'));
 $('tDatos').addEventListener('click', () => abrirVista('#datos'));
 $('cuenta').addEventListener('click', e => { e.preventDefault(); abrirVista('#carreras'); });
-window.addEventListener('popstate', () => irA(location.hash));
+// Si el navegador ya anima el gesto de volver (iOS), no se anima dos veces
+window.addEventListener('popstate', e => (e.hasUAVisualTransition ? irA : irAnimado)(location.hash));
 let rz;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(pintarDatos, 150); });
 
@@ -861,20 +923,31 @@ document.addEventListener('click', async e => {
   const nuevos = await marcarHecho(b.dataset.dia, b.dataset.check, b.dataset.hecho === '1');
   b.disabled = false;
   if (!nuevos) return;
-  hechos = nuevos;
-  pintarPlan(); pintarDatos();
-  if (ficha.open) abrir(fichaIso);
+  const pintar = () => {
+    hechos = nuevos;
+    recien = b.dataset.hecho === '1' ? { dia: b.dataset.dia, id: b.dataset.check } : null;
+    pintarPlan(); pintarDatos();
+    if (ficha.open) abrir(fichaIso);
+    recien = null;
+  };
+  // Si se ha pedido el PIN, primero termina de cerrarse el diálogo y luego se mueve el bloque
+  const dlg = document.querySelector('.dhecho');
+  if (dlg && !QUIETO.matches) {
+    getComputedStyle(dlg).opacity;                 // arranca ya la transición de cierre
+    await Promise.allSettled(dlg.getAnimations().map(a => a.finished));
+  }
+  if (ficha.open) pintar(); else transicion('hecho', pintar);
 });
 
 /* ---------- Mes ---------- */
+const irMes = m => { if (m !== mesVista) transicion(m > mesVista ? 'mes-sig' : 'mes-ant', () => { mesVista = m; pintarMes(); }); };
 const moverMes = n => {
   const [y, m] = mesVista.split('-').map(Number);
-  mesVista = aISO(new Date(Date.UTC(y, m - 1 + n, 1))).slice(0, 7);
-  pintarMes();
+  irMes(aISO(new Date(Date.UTC(y, m - 1 + n, 1))).slice(0, 7));
 };
 $('mesAnt').addEventListener('click', () => moverMes(-1));
 $('mesSig').addEventListener('click', () => moverMes(1));
-$('mesHoy').addEventListener('click', () => { mesVista = hoy.slice(0, 7); pintarMes(); });
+$('mesHoy').addEventListener('click', () => irMes(hoy.slice(0, 7)));
 
 /* ---------- Arranque y refresco ---------- */
 async function refrescar() {
@@ -896,6 +969,7 @@ async function refrescar() {
     plan = p.value;
     pintarPlan();
     irA(location.hash);
+    if (!QUIETO.matches) { $('main').classList.add('arranca'); setTimeout(() => $('main').classList.remove('arranca'), 1200); }
   } else {
     $('dia').innerHTML = '<p class="vacio">No he podido cargar el plan. Revisa la conexión y recarga.</p>';
   }
