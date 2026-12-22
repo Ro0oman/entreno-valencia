@@ -4,6 +4,7 @@
    se ve en minutos aunque Coolify tarde en redesplegar. Sin dependencias. */
 
 import { barrasApiladas, lineas } from './graficos.js';
+import { leerHechos, marcarHecho } from './hechos.js';
 
 const RAW = 'https://raw.githubusercontent.com/Ro0oman/entreno-valencia/main/public/';
 const TZ = 'Europe/Madrid';
@@ -69,6 +70,7 @@ const $ = id => document.getElementById(id);
 
 let plan = null;
 let datos = null;
+let hechos = {};            // checks de fisio y sombra: { fecha: { rutina: cuándo } }
 let actsPorDia = new Map();
 let fechaDatos = null;      // día (Madrid) de la última importación
 let hoy = hoyISO();
@@ -141,6 +143,7 @@ function dia(iso) {
   const sesiones = base.map(s0 => {
     const s = { ...s0 };
     const t = tipo(s.tipo);
+    if (!s.estado && s.rutina && hechos[iso]?.[s.rutina]) { s.estado = 'hecho'; s.check = true; }
     if (s.estado || t === 'descanso') return s;
     const encaja = a => (t === 'objetivo' ? a.tipo === 'carrera'
       : t === 'flexible' ? ENTRENO.has(a.tipo) && a.tipo !== 'boxeo'
@@ -168,7 +171,18 @@ const fichas = info => info.sesiones.filter(s => s.calendario !== false).map(s =
   .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => ({ t: a.tipo, abbr: TIPOS[a.tipo].abbr, full: tituloDe(a), hecho: true })));
 
 /* ---------- Piezas ---------- */
-function htmlSesion(s) {
+const params = p => new URLSearchParams(p).toString();
+function htmlAcciones(s, iso) {
+  const pg = s.timer ? { p: 'fisio', s: s.timer } : s.sombra ? { s: s.sombra } : null;
+  // r y d: qué rutina y qué día marcar al terminar. Solo si ese día se puede marcar.
+  const marcable = s.rutina && iso <= hoy;
+  let h = '';
+  if (pg) h += `<a class="btn-sombra" href="sombra.html?${esc(params({ ...pg, ...(marcable && s.estado !== 'hecho' ? { r: s.rutina, d: iso } : {}) }))}">▶ ${s.timer ? 'Empezar' : 'Empezar sombra'}</a>`;
+  if (marcable && s.check) h += `<button type="button" class="btn-check quitar" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="0">Quitar check</button>`;
+  else if (marcable && !s.estado) h += `<button type="button" class="btn-check" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="1">✓ Marcar hecho</button>`;
+  return h ? `<div class="acciones">${h}</div>` : '';
+}
+function htmlSesion(s, iso) {
   const t = tipo(s.tipo);
   const cls = ['ses', `t-${t}`, s.provisional ? 'prov' : '', s.falta ? 'falta' : ''].filter(Boolean).join(' ');
   const estado = s.estado === 'hecho' ? '<span class="est ok">✓ Hecho</span>'
@@ -184,7 +198,7 @@ function htmlSesion(s) {
     <h3>${esc(s.titulo || lblDe(s))}</h3>
     ${htmlDetalle(s)}
     ${s.pulso ? `<p class="pulso"><b>${esc(s.pulso)}</b> ppm</p>` : ''}
-    ${s.sombra ? `<a class="btn-sombra" href="sombra.html?s=${encodeURIComponent(s.sombra)}">▶ Empezar sombra</a>` : ''}
+    ${htmlAcciones(s, iso)}
     ${s.dato ? `<p class="dato">${esc(s.dato)}</p>` : ''}
   </div>`;
 }
@@ -217,7 +231,7 @@ function htmlActividad(a) {
 }
 function htmlCuerpo(info) {
   let h = info.cerrado ? htmlCerrado() : '';
-  if (info.sesiones.length) h += info.sesiones.map(htmlSesion).join('');
+  if (info.sesiones.length) h += info.sesiones.map(s => htmlSesion(s, info.iso)).join('');
   if (info.extras.length) {
     if (info.sesiones.length) h += '<p class="sub-h">Además</p>';
     h += info.extras.map(htmlActividad).join('');
@@ -633,7 +647,12 @@ function pintarFuerza() {
   }
 
   // Semanas con ejercicios del fisio, desde la primera vez que aparecen en el último año
-  const conFisio = ses.filter(h => h.detalle.some(e => FISIO.test(e.nombre)));
+  // Cuentan los de Hevy y los marcados como hechos en el calendario
+  const diasFisio = new Set(ses.filter(h => h.detalle.some(e => FISIO.test(e.nombre))).map(h => h.fecha));
+  for (const f of new Set([...Object.keys(hechos), ...Object.keys(plan.dias || {})])) {
+    if (f >= desde && f <= hoy && dia(f).sesiones.some(s => tipo(s.tipo) === 'fisio' && s.estado === 'hecho')) diasFisio.add(f);
+  }
+  const conFisio = [...diasFisio].sort().map(fecha => ({ fecha }));
   if (!conFisio.length) { $('fisio').innerHTML = '<p class="vacio">Sin ejercicios del fisio en el último año.</p>'; return; }
   // Desde el bloque actual: si hubo más de 8 semanas sin ellos, empieza de nuevo ahí
   let ini = 0;
@@ -798,18 +817,33 @@ window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(pint
 
 /* ---------- Ficha de un día ---------- */
 const ficha = $('ficha');
+let fichaIso = null;
 function abrir(iso) {
+  fichaIso = iso;
   const info = dia(iso);
   $('fichaTit').textContent = cap(largo(iso)) + (iso === hoy ? ' · hoy' : '');
   const origen = info.origen === 'dia' ? 'Ajustado para este día.' : info.origen === 'semana' ? 'Semana tipo.' : '';
   $('fichaCuerpo').innerHTML = htmlCuerpo(info) + (origen ? `<p class="origen">${origen}</p>` : '');
-  ficha.showModal();
+  if (!ficha.open) ficha.showModal();
 }
 $('fichaCerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-iso]');
   if (b && !ficha.contains(b)) abrir(b.dataset.iso);
+});
+
+/* ---------- Checks de fisio y sombra ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-check]');
+  if (!b) return;
+  b.disabled = true;
+  const nuevos = await marcarHecho(b.dataset.dia, b.dataset.check, b.dataset.hecho === '1');
+  b.disabled = false;
+  if (!nuevos) return;
+  hechos = nuevos;
+  pintarPlan(); pintarDatos();
+  if (ficha.open) abrir(fichaIso);
 });
 
 /* ---------- Mes ---------- */
@@ -824,17 +858,19 @@ $('mesHoy').addEventListener('click', () => { mesVista = hoy.slice(0, 7); pintar
 
 /* ---------- Arranque y refresco ---------- */
 async function refrescar() {
-  const [p, d] = await Promise.allSettled([cargar('plan.json'), cargar('datos.json')]);
+  const [p, d, h] = await Promise.allSettled([cargar('plan.json'), cargar('datos.json'), leerHechos()]);
   const cambioDia = hoyISO() !== hoy;
   if (cambioDia) { hoy = hoyISO(); mesVista = hoy.slice(0, 7); }
   let cambio = cambioDia;
   if (p.status === 'fulfilled' && marca(p.value) !== marca(plan)) { plan = p.value; cambio = true; }
   if (d.status === 'fulfilled' && marca(d.value) !== marca(datos)) { datos = d.value; prepararDatos(); cambio = true; }
+  if (h.status === 'fulfilled' && JSON.stringify(h.value) !== JSON.stringify(hechos)) { hechos = h.value; cambio = true; }
   if (cambio && plan) { pintarPlan(); pintarDatos(); }
 }
 
 (async () => {
-  const [p, d] = await Promise.allSettled([cargar('plan.json'), cargar('datos.json')]);
+  const [p, d, h] = await Promise.allSettled([cargar('plan.json'), cargar('datos.json'), leerHechos()]);
+  if (h.status === 'fulfilled') hechos = h.value;
   if (d.status === 'fulfilled') { datos = d.value; prepararDatos(); }
   if (p.status === 'fulfilled') {
     plan = p.value;

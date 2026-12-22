@@ -1,5 +1,5 @@
-/* Temporizador de sombra.
-   Lee sombra.json (del servidor y de GitHub, gana el "actualizado" más reciente,
+/* Temporizador de sombra y de fisio (sombra.html?p=fisio).
+   Lee sombra.json o fisio.json (del servidor y de GitHub, gana el "actualizado" más reciente,
    igual que plan.json) y va pasando por preparación → asalto → descanso → …
    enseñando en grande la cuenta atrás y la combinación que toca.
    - El tiempo se calcula contra el reloj (performance.now), no contando ticks:
@@ -9,9 +9,22 @@
    - Wake Lock: la pantalla no se apaga mientras corre (hay que volver a pedirlo
      si cambias de app; se hace solo al volver). Sin dependencias. */
 
+import { leerHechos, marcarHecho } from './hechos.js';
+
 const RAW = 'https://raw.githubusercontent.com/Ro0oman/entreno-valencia/main/public/';
 const $ = id => document.getElementById(id);
 const PALABRA = { 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis' };
+
+/* p: qué archivo de sesiones. r y d: rutina y día que se marcan al terminar.
+   Se quitan de la barra de direcciones para que el enlace que compartas no los lleve. */
+const URLP = new URLSearchParams(location.search);
+const ARCHIVO = URLP.get('p') === 'fisio' ? 'fisio.json' : 'sombra.json';
+const marcar = URLP.get('r') && URLP.get('d') ? { r: URLP.get('r'), d: URLP.get('d'), s: URLP.get('s') } : null;
+let marcado = false;
+if (marcar) {
+  const u = new URL(location.href); u.searchParams.delete('r'); u.searchParams.delete('d');
+  history.replaceState(null, '', u);
+}
 
 let cfg = null;          // sombra.json
 let ses = null;          // sesión elegida
@@ -27,9 +40,9 @@ let timer = null;
 const pedir = url => fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
 const marca = p => Date.parse(p?.actualizado) || 0;
 async function cargar() {
-  const res = await Promise.allSettled([pedir('sombra.json'), pedir(RAW + 'sombra.json')]);
+  const res = await Promise.allSettled([pedir(ARCHIVO), pedir(RAW + ARCHIVO)]);
   const ok = res.filter(r => r.status === 'fulfilled').map(r => r.value);
-  if (!ok.length) throw new Error('sin sombra.json');
+  if (!ok.length) throw new Error(`sin ${ARCHIVO}`);
   return ok.sort((a, b) => marca(b) - marca(a))[0];
 }
 
@@ -39,7 +52,19 @@ const numTxt = c => trozos(c).map(t => (t === 'pies' ? 'PIES' : t === 'esquiva' 
 const nombres = c => trozos(c).map(t => cfg.golpes?.[t] || (t === 'esquiva' ? 'Esquiva' : t === 'pies' ? 'Solo pies' : t)).join(' · ');
 const hablado = c => trozos(c).map(t => PALABRA[t] || t).join(', ');
 
+/* Un paso de sombra es { c: "1-2" }; uno de fisio, { txt: "Derecha" } */
+const grande = c => c.txt || numTxt(c.c);
+const pequeno = c => (c.txt ? c.sub || '' : nombres(c.c));
+const voz = c => c.dicho || c.txt || hablado(c.c);
+
 function comboEn(a, seg) {
+  if (a.tempo) {                                      // repeticiones con ritmo: sube / aguanta / baja
+    const ciclo = a.tempo.reduce((s, [, d]) => s + d, 0);
+    const rep = Math.max(0, Math.min(a.reps - 1, Math.floor(seg / ciclo)));
+    let r = seg - rep * ciclo, j = 0;
+    while (j < a.tempo.length - 1 && r >= a.tempo[j][1]) { r -= a.tempo[j][1]; j++; }
+    return { k: rep * a.tempo.length + j, c: { txt: a.tempo[j][0], sub: `Repetición ${rep + 1} de ${a.reps}`, nota: a.nota } };
+  }
   const cs = a.combos || [];
   if (cs.length <= 1) return { k: 0, c: cs[0] };
   const cada = a.cambio || 30;
@@ -99,6 +124,7 @@ function montarFases() {
   fases = [];
   if (ses.preparacion) fases.push({ t: 'prep', dur: ses.preparacion });
   ses.asaltos.forEach((a, i) => {
+    if (a.tempo) a.dur = a.reps * a.tempo.reduce((s, [, d]) => s + d, 0);
     fases.push({ t: 'asalto', dur: a.dur, i });
     if (a.descanso && i < ses.asaltos.length - 1) fases.push({ t: 'descanso', dur: a.descanso, i });
   });
@@ -114,12 +140,15 @@ function entrar(silencioso = false) {
     campana(1);
     const a = ses.asaltos[f.i];
     const c = a.combos?.[0];
-    decir(`Asalto ${f.i + 1}. ${c ? hablado(c.c) : ''}${c?.tras ? '. ' + c.tras : ''}`);
+    decir(a.tempo ? a.tempo[0][0] : a.etq ? voz(c) : `Asalto ${f.i + 1}. ${c ? voz(c) : ''}${c?.tras ? '. ' + c.tras : ''}`);
     ultCombo = 0;
   } else if (f.t === 'descanso') {
-    campana(3);
-    const sig = ses.asaltos[f.i + 1]?.combos?.[0];
-    setTimeout(() => decir(`Descanso.${sig ? ' Siguiente: ' + hablado(sig.c) : ''}`), 1300);
+    const sa = ses.asaltos[f.i + 1], sig = sa?.combos?.[0];
+    const que = sig ? voz(sig) : sa?.nombre || '';
+    const esta = idx;                                 // si saltas de fase, no habla la anterior
+    const corto = f.dur <= 10;                        // cambio de pierna, no descanso
+    campana(corto ? 1 : 3);
+    setTimeout(() => { if (corriendo && idx === esta) decir(corto ? `Cambia. ${que}` : `Descanso.${que ? ' Siguiente: ' + que : ''}`); }, corto ? 500 : 1300);
   } else if (f.t === 'prep') {
     decir('Prepárate');
   }
@@ -151,8 +180,8 @@ function tick() {
   if (f.t === 'asalto') {
     const a = ses.asaltos[f.i];
     const { k, c } = comboEn(a, f.dur - quedan);
-    if (k !== ultCombo && c) { ultCombo = k; pip(true); decir(hablado(c.c)); }
-    if (!avisado10 && quedan <= 10 && f.dur > 20) { avisado10 = true; golpeteo(); }
+    if (k !== ultCombo && c) { ultCombo = k; if (!a.tempo) pip(true); decir(voz(c)); }
+    if (!a.tempo && !avisado10 && quedan <= 10 && f.dur > 20) { avisado10 = true; golpeteo(); }
   } else if (seg !== ultSeg && seg <= 3 && seg >= 1) {
     pip(false);                                       // 3-2-1 antes del asalto
   }
@@ -202,28 +231,30 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 function ponerCombo(etq, c, a) {
   $('etq').textContent = etq;
-  $('num').textContent = c ? numTxt(c.c) : '';
-  $('num').classList.toggle('largo', c ? trozos(c.c).length > 4 : false);
-  $('nombres').textContent = c ? nombres(c.c) : '';
+  $('num').textContent = c ? grande(c) : '';
+  $('num').classList.toggle('largo', c?.c ? trozos(c.c).length > 4 : false);
+  $('num').classList.toggle('palabra', !!c?.txt);
+  $('nombres').textContent = c ? pequeno(c) : '';
   $('tras').textContent = c?.tras ? `→ ${c.tras}` : '';
   $('nota').textContent = c?.nota || '';
-  $('ritmo').textContent = a ? [a.peso ? `Con ${a.peso}` : 'Sin peso', a.ritmo].filter(Boolean).join(' · ') : '';
+  $('ritmo').textContent = a ? [a.peso ? `Con ${a.peso}` : a.etq ? '' : 'Sin peso', a.ritmo].filter(Boolean).join(' · ') : '';
 }
 
+const primero = a => (a?.tempo ? { txt: a.nombre, sub: `${a.reps} repeticiones · ${a.tempo.map(([n, d]) => `${n.toLowerCase()} ${d} s`).join(', ')}`, nota: a.nota } : a?.combos?.[0]);
 function pintar(quedan) {
   if (!ses) return;
   const n = ses.asaltos.length;
   const f = fases[idx];
   const estado = idx === -1 ? 'listo' : idx >= fases.length ? 'fin' : f.t;
   document.body.className = `f-${estado}` + (estado !== 'listo' && estado !== 'fin' && quedan <= 10 ? ' ultimos' : '');
-  $('sub').textContent = estado === 'listo' ? `DURACIÓN TOTAL · ${n} ASALTOS` : '';
+  $('sub').textContent = estado === 'listo' ? `DURACIÓN TOTAL · ${ses.cuenta || `${n} ASALTOS`}` : '';
   $('foco').innerHTML = ses.foco ? `Foco de hoy: <b>${esc(ses.foco)}</b>` : '';
 
   if (estado === 'listo') {
     $('fase').textContent = ses.titulo.toUpperCase();
     $('reloj').textContent = mmss(total());
     $('barra').style.width = '0';
-    ponerCombo('EMPIEZAS CON', ses.asaltos[0]?.combos?.[0], ses.asaltos[0]);
+    ponerCombo('EMPIEZAS CON', primero(ses.asaltos[0]), ses.asaltos[0]);
     if (ses.detalle) $('nota').textContent = ses.detalle;
   } else if (estado === 'fin') {
     $('fase').textContent = 'TERMINADO';
@@ -231,34 +262,51 @@ function pintar(quedan) {
     $('barra').style.width = '100%';
     ponerCombo('', null, null);
     $('num').textContent = '✓';
-    $('nombres').textContent = `${n} asaltos · ${mmss(total())}`;
+    $('nombres').textContent = `${ses.cuenta ? ses.titulo : `${n} asaltos`} · ${mmss(total())}`;
   } else {
     $('reloj').textContent = mmss(quedan);
     $('barra').style.width = `${Math.min(100, (1 - quedan / f.dur) * 100)}%`;
     if (f.t === 'asalto') {
       const a = ses.asaltos[f.i];
-      $('fase').textContent = `ASALTO ${f.i + 1} / ${n}`;
+      $('fase').textContent = a.etq || `ASALTO ${f.i + 1} / ${n}`;
       const { k, c } = comboEn(a, f.dur - quedan);
-      ponerCombo(a.combos.length > 1 ? `COMBINACIÓN ${k + 1} DE ${a.combos.length}` : 'COMBINACIÓN', c, a);
+      ponerCombo(a.etq ? '' : a.combos.length > 1 ? `COMBINACIÓN ${k + 1} DE ${a.combos.length}` : 'COMBINACIÓN', c, a);
     } else if (f.t === 'descanso') {
-      $('fase').textContent = 'DESCANSO';
+      $('fase').textContent = f.dur <= 10 ? 'CAMBIA' : 'DESCANSO';
       const a = ses.asaltos[f.i + 1];
-      ponerCombo(`SIGUIENTE · ASALTO ${f.i + 2}`, a?.combos?.[0], a);
+      ponerCombo(`SIGUIENTE · ${a?.etq || `ASALTO ${f.i + 2}`}`, primero(a), a);
     } else {
       $('fase').textContent = 'PREPÁRATE';
-      ponerCombo('EMPIEZAS CON', ses.asaltos[0]?.combos?.[0], ses.asaltos[0]);
+      ponerCombo('EMPIEZAS CON', primero(ses.asaltos[0]), ses.asaltos[0]);
     }
   }
 
+  pintarHecho(estado);
   $('bPlay').textContent = corriendo ? '❚❚ Pausa' : estado === 'listo' ? '▶ Empezar' : estado === 'fin' ? '↺ Otra vez' : '▶ Seguir';
   const asaltoAct = f?.t === 'asalto' ? f.i : f?.t === 'descanso' ? f.i + 0.5 : -1;
   $('lista').innerHTML = ses.asaltos.map((a, i) => {
     const cls = estado === 'fin' || i < asaltoAct ? 'hecho' : i === asaltoAct ? 'act' : '';
-    const combos = (a.combos || []).map(c => numTxt(c.c)).join('  /  ');
+    const combos = a.tempo ? `${a.nombre} × ${a.reps}` : (a.combos || []).map(grande).join('  /  ');
     const t = mmss(a.dur) + (a.descanso && i < n - 1 ? ` + ${mmss(a.descanso)}` : '');
     return `<li class="${cls}"><span>${i + 1}. ${esc(combos)}${a.peso ? ` · ${esc(a.peso)}` : ''}</span><span>${t}</span></li>`;
   }).join('');
 }
+
+/* ---------- Check al terminar ---------- */
+function pintarHecho(estado) {
+  const b = $('bHecho');
+  // Solo al acabar, y solo si es la sesión que tocaba (no otra elegida en la lista)
+  b.hidden = !(marcar && estado === 'fin' && cfg.sesiones[marcar.s] === ses);
+  b.disabled = marcado;
+  b.textContent = marcado ? '✓ Hecho' : '✓ Marcar como hecho';
+}
+$('bHecho').addEventListener('click', async () => {
+  $('bHecho').disabled = true;
+  const r = await marcarHecho(marcar.d, marcar.r, true);
+  if (r) marcado = true;
+  pintar();
+});
+if (marcar) leerHechos().then(h => { marcado = !!h[marcar.d]?.[marcar.r]; }).catch(() => {});
 
 /* ---------- Arranque ---------- */
 function elegir(id) {

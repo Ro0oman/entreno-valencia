@@ -1,0 +1,37 @@
+{
+  "actualizado": "2026-12-22T15:00:00+01:00",
+  "porDefecto": "isometricos",
+  "sesiones": {
+    "isometricos": {
+      "titulo": "Isométricos · talón",
+      "cuenta": "4 SERIES POR PIERNA",
+      "detalle": "De puntillas a media altura, quieto, empujando el suelo. Dolor máximo 3/10.",
+      "preparacion": 10,
+      "asaltos": [
+        { "dur": 45, "descanso": 5, "etq": "SERIE 1 / 4", "combos": [ { "txt": "Derecha", "nota": "Peso sobre el dedo gordo, tobillo recto" } ] },
+        { "dur": 45, "descanso": 90, "etq": "SERIE 1 / 4", "combos": [ { "txt": "Izquierda", "nota": "Peso sobre el dedo gordo, tobillo recto" } ] },
+        { "dur": 45, "descanso": 5, "etq": "SERIE 2 / 4", "combos": [ { "txt": "Derecha", "nota": "Empuja el suelo, sin bajar el talón" } ] },
+        { "dur": 45, "descanso": 90, "etq": "SERIE 2 / 4", "combos": [ { "txt": "Izquierda", "nota": "Empuja el suelo, sin bajar el talón" } ] },
+        { "dur": 45, "descanso": 5, "etq": "SERIE 3 / 4", "combos": [ { "txt": "Derecha", "nota": "Respira normal" } ] },
+        { "dur": 45, "descanso": 90, "etq": "SERIE 3 / 4", "combos": [ { "txt": "Izquierda", "nota": "Respira normal" } ] },
+        { "dur": 45, "descanso": 5, "etq": "SERIE 4 / 4", "combos": [ { "txt": "Derecha", "nota": "Al acabar, baja despacio" } ] },
+        { "dur": 45, "etq": "SERIE 4 / 4", "combos": [ { "txt": "Izquierda", "nota": "Al acabar, baja despacio" } ] }
+      ]
+    },
+    "aquiles": {
+      "titulo": "Aquiles · elevaciones lentas",
+      "cuenta": "3 DE PIE + 4 SENTADO",
+      "detalle": "Sigue la voz: sube, aguanta y baja. Dolor máximo 3/10.",
+      "preparacion": 10,
+      "asaltos": [
+        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "DE PIE 1 / 3", "nombre": "De pie", "nota": "Una mano en la pared" },
+        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "DE PIE 2 / 3", "nombre": "De pie", "nota": "Una mano en la pared" },
+        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "DE PIE 3 / 3", "nombre": "De pie", "nota": "Una mano en la pared" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 120, "etq": "SENTADO 1 / 4", "nombre": "Sentado", "peso": "10 kg", "nota": "Pies planos, rodillas a 90°" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 120, "etq": "SENTADO 2 / 4", "nombre": "Sentado", "peso": "20 kg", "nota": "Pies planos, rodillas a 90°" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 120, "etq": "SENTADO 3 / 4", "nombre": "Sentado", "peso": "20 kg", "nota": "Pies planos, rodillas a 90°" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "etq": "SENTADO 4 / 4", "nombre": "Sentado", "peso": "20 kg", "nota": "Pies planos, rodillas a 90°" }
+      ]
+    }
+  }
+}

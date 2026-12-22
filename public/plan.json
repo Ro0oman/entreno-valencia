@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T14:00:00+01:00",
+  "actualizado": "2026-12-22T15:00:00+01:00",
 
   "aviso": "Sin correr hasta el 3 de enero: lo primero son los ejercicios del talón, cada día. Ignora las carreras y el test FTP que quedan en el COROS.",
 
@@ -19,11 +19,11 @@
   ],
 
   "rutinas": {
-    "isometricos": {
+    "isometricos": { "timer": "isometricos",
       "calendario": false,
       "tipo": "fisio",
       "titulo": "Isométricos · talón",
-      "resumen": "4 × 30-45 s por pierna, 90 s de descanso. Unos 10 min, antes de entrenar.",
+      "resumen": "4 × 30-45 s por pierna, 90 s de descanso. Unos 11 min, antes de entrenar.",
       "detalle": "El isométrico de gemelo del protocolo de tu fisio (Hevy, Fuerza B). Esfuerzo alto pero aguantable: dolor máximo 3/10, y al día siguiente el talón no puede estar peor. Si duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.",
       "bloques": [
         {
@@ -46,7 +46,7 @@
         }
       ]
     },
-    "aquiles": {
+    "aquiles": { "timer": "aquiles",
       "tipo": "fisio",
       "titulo": "Aquiles · elevaciones lentas",
       "resumen": "De pie 3 × 10 (3 s arriba, 1 s, 4 s abajo) y sentado 4 × 12 (3 s arriba, 3 s abajo). Unos 15 min, después de los isométricos.",
@@ -189,7 +189,7 @@
     "2026-12-22": {
       "sesiones": [
         {"tipo": "carrera", "titulo": "Rodaje fácil 6 km", "pulso": "145-162"},
-        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos", "estado": "hecho"}
       ],
       "registro": "Paré hacia el 3 por molestia en el talón derecho, que subió al gemelo."
     },

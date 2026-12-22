@@ -132,6 +132,20 @@ En `c`, los números son golpes (`golpes`) y se pueden mezclar palabras: `esquiv
 
 ---
 
+## Fisio (`public/fisio.json`) y checks
+
+El mismo temporizador con `sombra.html?p=fisio&s=<id>`. Una rutina de `plan.json` lo abre con
+`"timer": "<id>"`. Cada asalto lleva `etq` y `combos: [{ "txt": "Derecha" }]`, o bien
+`reps` + `tempo: [["Sube", 3], ["Baja", 3]]` para guiar repeticiones lentas.
+Un `descanso` de 10 s o menos se anuncia como cambio de pierna.
+
+**Checks:** toda sesión con `rutina` se puede marcar como hecha (hoy o días pasados), en el
+calendario o al acabar el temporizador. Pide `APP_PIN`; "Recordar en este móvil" guarda un pase
+de 180 días que solo sirve para esto. Se guardan en `DATA_DIR/hechos.json` (por defecto `/app/data`).
+
+**En Coolify hace falta un volumen persistente con destino `/app/data`**, o los checks se
+borran en cada despliegue. `GET /api/hechos` los devuelve.
+
 ## Datos personales (con PIN)
 
 El botón **Ver datos personales** (en Carreras) pide un PIN y muestra lo privado:

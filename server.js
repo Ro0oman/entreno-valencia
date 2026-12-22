@@ -1,5 +1,6 @@
 import express from 'express';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,27 +40,97 @@ const huella = s => crypto.createHash('sha256').update(String(s)).digest();
 const fallosIp = new Map();           // ip -> { n, hasta }
 let fallosTotal = { n: 0, desde: Date.now() };
 
-app.post('/api/privado', express.json({ limit: '1kb' }), (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
+/* Comprueba el PIN. Si falla, responde ella misma y devuelve false. */
+function pinValido(req, res) {
   const pin = process.env.APP_PIN;
-  let datos = null;
-  try { datos = JSON.parse(process.env.DATOS_PRIVADOS || ''); } catch { /* sin datos */ }
-  if (!pin || !datos) return res.status(503).json({ error: 'sin-configurar' });
-
   const ahora = Date.now();
   if (ahora - fallosTotal.desde > 60 * 60e3) fallosTotal = { n: 0, desde: ahora };
   for (const [ip, r] of fallosIp) if (ahora > r.hasta) fallosIp.delete(ip);
   const reg = fallosIp.get(req.ip);
-  if ((reg && reg.n >= 5) || fallosTotal.n >= 30) return res.status(429).json({ error: 'espera' });
+  if ((reg && reg.n >= 5) || fallosTotal.n >= 30) { res.status(429).json({ error: 'espera' }); return false; }
 
   const ok = crypto.timingSafeEqual(huella(req.body?.pin ?? ''), huella(pin));
   if (!ok) {
     const r = reg || { n: 0, hasta: ahora + 15 * 60e3 };
     r.n++; fallosIp.set(req.ip, r); fallosTotal.n++;
-    return res.status(401).json({ error: 'pin' });
+    res.status(401).json({ error: 'pin' });
+    return false;
   }
   fallosIp.delete(req.ip);
-  res.json(datos);
+  return true;
+}
+
+app.post('/api/privado', express.json({ limit: '1kb' }), (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  let datos = null;
+  try { datos = JSON.parse(process.env.DATOS_PRIVADOS || ''); } catch { /* sin datos */ }
+  if (!process.env.APP_PIN || !datos) return res.status(503).json({ error: 'sin-configurar' });
+  if (pinValido(req, res)) res.json(datos);
+});
+
+/* Checks de fisio y sombra.
+   Se guardan en DATA_DIR/hechos.json (por defecto /app/data). En Coolify esa
+   carpeta tiene que ser un volumen persistente o se borra en cada despliegue.
+   Leer es público, como el resto de la web; marcar pide el PIN o un pase.
+   El pase sale de un PIN correcto, solo sirve para esto, caduca a los 180 días
+   y en disco solo queda su huella. Cambiar APP_PIN los anula todos. */
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const F_HECHOS = path.join(DATA_DIR, 'hechos.json');
+const DIAS_PASE = 180;
+let hechos = { dias: {}, pases: [] };
+try {
+  const j = JSON.parse(fs.readFileSync(F_HECHOS, 'utf8'));
+  hechos = { dias: j.dias || {}, pases: j.pases || [] };
+} catch (e) {
+  if (e.code !== 'ENOENT') {           // ilegible: se aparta, no se machaca
+    console.error('hechos.json no se puede leer:', e.message);
+    try { fs.renameSync(F_HECHOS, `${F_HECHOS}.roto-${Date.now()}`); } catch { /* nada */ }
+  }
+}
+function guardarHechos(nuevo) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(`${F_HECHOS}.tmp`, JSON.stringify(nuevo, null, 1));
+  fs.renameSync(`${F_HECHOS}.tmp`, F_HECHOS);   // atómico: nunca queda a medias
+  hechos = nuevo;
+}
+const huellaPase = p => crypto.createHmac('sha256', String(process.env.APP_PIN)).update(p).digest('hex');
+const fechaOk = f => typeof f === 'string' && /^20\d\d-\d\d-\d\d$/.test(f) && !Number.isNaN(Date.parse(f));
+const hoyMadrid = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+
+app.get('/api/hechos', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ dias: hechos.dias });
+});
+
+app.post('/api/hecho', express.json({ limit: '1kb' }), (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!process.env.APP_PIN) return res.status(503).json({ error: 'sin-configurar' });
+  const { fecha, id, hecho, pase, recordar } = req.body || {};
+  if (!fechaOk(fecha) || fecha > hoyMadrid() || typeof id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(id) || typeof hecho !== 'boolean') {
+    return res.status(400).json({ error: 'datos' });
+  }
+  const ahora = Date.now();
+  let pases = hechos.pases.filter(p => p.hasta > ahora);
+  let nuevoPase;
+  if (typeof pase === 'string' && pase) {
+    const h = huellaPase(pase);
+    if (!pases.some(p => p.h === h)) return res.status(401).json({ error: 'pase' });
+  } else {
+    if (!pinValido(req, res)) return;
+    if (recordar === true) {
+      nuevoPase = crypto.randomBytes(32).toString('base64url');
+      pases = [...pases, { h: huellaPase(nuevoPase), hasta: ahora + DIAS_PASE * 864e5 }].slice(-10);
+    }
+  }
+  const delDia = new Map(Object.entries(hechos.dias[fecha] || {}));
+  if (hecho) delDia.set(id, new Date().toISOString()); else delDia.delete(id);
+  const dias = { ...hechos.dias, [fecha]: Object.fromEntries(delDia) };
+  if (!delDia.size) delete dias[fecha];
+  try { guardarHechos({ dias, pases }); } catch (e) {
+    console.error('No se han podido guardar los checks:', e.message);
+    return res.status(500).json({ error: 'guardar' });
+  }
+  res.json({ dias, pase: nuevoPase });
 });
 
 // Sin caché larga: revalida cada carga (ETag → 304 si no cambió).

@@ -459,3 +459,11 @@ details.tabla th{font-family:var(--hd);font-weight:600;font-size:12px;color:var(
 .como summary::before{content:"+";font-size:16px;line-height:1;width:12px}
 .como[open] summary::before{content:"−"}
 .card.hoy .como summary{color:var(--accent400)}
+
+/* Temporizador y check de fisio y sombra */
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acciones .btn-sombra{margin-top:0;height:40px}
+.btn-check{height:40px;padding:0 14px;border:1px solid currentColor;background:transparent;color:inherit;
+  font-family:var(--hd);font-weight:600;font-size:15px;letter-spacing:.04em;cursor:pointer}
+.btn-check.quitar{border-color:transparent;padding:0 4px;opacity:.75;text-decoration:underline;text-underline-offset:3px}
+.btn-check:disabled{opacity:.5}

@@ -64,3 +64,11 @@ body:not(.f-listo):not(.f-fin) .sb-lista{display:none}
 .sb-opc{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:10px;color:var(--mut);font-size:14px}
 .sb-opc input{accent-color:var(--fc);margin-right:4px}
 .sb-lock{font-size:12px}
+
+/* Check al terminar (solo si se abrió desde el calendario) */
+.sb-hecho{width:100%;min-height:56px;margin-top:12px;border:0;background:#00b894;color:#0e1916;cursor:pointer;
+  font-family:var(--hd);font-weight:600;font-size:22px;letter-spacing:.06em}
+.sb-hecho[hidden]{display:none}
+.sb-hecho:disabled{background:transparent;color:#00b894;border:1px solid #00b894}
+/* Fisio: palabras en vez de números de golpe */
+.sb-num.palabra{font-size:clamp(46px,14vw,88px)}
