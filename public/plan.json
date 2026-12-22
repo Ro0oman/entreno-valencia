@@ -1,7 +1,7 @@
 {
-  "actualizado": "2026-12-20T15:00:00+01:00",
+  "actualizado": "2026-12-22T14:00:00+01:00",
 
-  "aviso": "Talón derecho: si duele al andar, ese día no se corre. Las carreras y el rodillo están en el COROS.",
+  "aviso": "Sin correr hasta el 3 de enero: lo primero son los ejercicios del talón, cada día. Ignora las carreras y el test FTP que quedan en el COROS.",
 
   "inicio": "2026-12-09",
 
@@ -13,8 +13,8 @@
   ],
 
   "objetivos": [
-    { "fecha": "2026-12-27", "hora": "20:00", "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)", "corto": "SSV", "lugar": "Plaça de la Constitució, junto al Castell", "coords": [39.4563, -0.4612], "meta": "Sin crono: 4,6 km suave-alegre", "estado": "no competitiva", "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.", "sinCuenta": true, "enlaces": [{ "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" }] },
-    { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "lugar": "Paseo de la Alameda", "meta": "52-53 min", "meta_s": [3120, 3180], "coords": [39.474, -0.364], "estado": "confirmada", "enlaces": [{ "texto": "Web oficial", "url": "https://10kvalencia.com/" }, { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }] },
+    { "fecha": "2026-12-27", "hora": "20:00", "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)", "corto": "SSV", "lugar": "Plaça de la Constitució, junto al Castell", "coords": [39.4563, -0.4612], "meta": "Andando o de público", "estado": "no competitiva", "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.", "sinCuenta": true, "enlaces": [{ "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" }] },
+    { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "lugar": "Paseo de la Alameda", "meta": "Sin marca: solo si el talón está bien", "meta_s": [3120, 3180], "coords": [39.474, -0.364], "estado": "confirmada", "enlaces": [{ "texto": "Web oficial", "url": "https://10kvalencia.com/" }, { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }] },
     { "fecha": "2027-02-14", "nombre": "Media Maratón Ciutat de Torrent", "corto": "Media", "lugar": "Ciutat de l'Esport, Parc Central", "estado": "por decidir", "nota": "Fecha sin confirmar (en 2026 fue el 15 feb). Se decide después del 10K." }
   ],
 
@@ -188,162 +188,150 @@
 
     "2026-12-22": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "provisional": true, "detalle": "Solo si el talón no duele al levantarte ni al andar. Si duele corriendo, para y vuelve andando.", "pulso": "145-162" },
-        { "tipo": "fuerza", "titulo": "Plan B · Pierna", "provisional": true, "detalle": "Si el talón no deja correr. Rutina de Hevy, ~35 min a RPE 6-7, sin elevaciones de talón (ayer ya hiciste las del Aquiles) ni saltos." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "carrera", "titulo": "Rodaje fácil 6 km", "pulso": "145-162"},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ],
-      "nota": "Una de las dos: correr si el talón está bien, pierna si no."
+      "registro": "Paré hacia el 3 por molestia en el talón derecho, que subió al gemelo."
     },
 
     "2026-12-23": {
       "sesiones": [
-        { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Si el talón sigue molestando, sin comba ni saltos." },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Sin comba, botes ni saltos. Si el talón duele al andar, no vayas."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2026-12-24": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Ritmo 10K · 5×3 min", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 5 × 3 min a 5:05-5:15/km (esfuerzo 8/10) con 2 min trotando + 1,5 km suave. Por la mañana." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "Mover piernas y ya. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2026-12-25": {
       "sesiones": [
-        { "tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre, salvo los ejercicios del talón." },
-        { "tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
-        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre, salvo los ejercicios del talón."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
+        {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
       ]
     },
 
     "2026-12-26": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Test FTP · rampa", "detalle": "En MyWhoosh, el entreno «Ramp Test» con el modo ERG activado (~37 min). 5 min suaves y la rampa sube cada minuto: aguanta hasta que no puedas mantener la cadencia y pasa al enfriamiento. Si la app no te da el FTP, es más o menos el 75 % de tu mejor minuto. Después ponlo en el COROS y en MyWhoosh." },
-        { "tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave", "resumen": "Solo si te quedan ganas después del test: 10 min muy suaves." },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ],
-      "nota": "Llega descansado y sin haber comido justo antes. Graba el rodillo una sola vez: o el .fit de MyWhoosh o el reloj."
+        {"tipo": "bici", "titulo": "Rodillo suave · 45 min", "detalle": "Zona 2 tranquila. El test FTP, cuando el talón esté bien. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ]
     },
 
     "2026-12-27": {
       "sesiones": [
-        { "tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "Recorrido largo (4,6 km). Antes, 2 km de trote para calentar; luego la carrera suave-alegre, sin apretar: ayer hiciste el test de FTP y el 31 tienes el test de 10K. Unos 7 km en total.", "pulso": "150-170" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ],
-      "nota": "Sin crono ni clasificación: es para disfrutarla."
+        {"tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "No la corras. Si andar no molesta, puedes hacerla andando; si no, de público."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ]
     },
 
     "2026-12-28": {
       "sesiones": [
-        { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
-        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+        {"tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Sin comba, botes ni saltos."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
+        {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
       ]
     },
 
     "2026-12-29": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje fácil 6 km", "detalle": "Si vas muy cómodo, hasta 7 km.", "pulso": "145-162" },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "bici", "titulo": "Rodillo suave · 45 min", "detalle": "Zona 2 tranquila. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2026-12-30": {
       "sesiones": [
-        { "tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Sin vaciarte: mañana por la mañana tienes el test de 10K." },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "boxeo", "titulo": "Boxeo", "hora": "18:00", "detalle": "Sin comba, botes ni saltos."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2026-12-31": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Test 10K · 3×2 km", "ritmo_obj": [305, 310], "detalle": "1,5 km de trote + 3 × 2 km a 5:05-5:10/km con 3 min trotando + 1,5 km suave. Por la mañana. Decide cómo sales el día 10." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Libre, salvo los isométricos."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2027-01-01": {
       "sesiones": [
-        { "tipo": "fuerza", "titulo": "Pierna corta", "detalle": "Rutina de Hevy sin las elevaciones de talón, que hoy van aparte. ~30 min a RPE 6: vienes del test de ayer. Si estás muy cargado, solo lo del fisio." },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
-        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles" }
+        {"tipo": "fuerza", "titulo": "Pierna corta", "detalle": "Rutina de Hevy sin las elevaciones de talón, que van aparte. ~30 min a RPE 6, sin saltos."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
+        {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
       ]
     },
 
     "2027-01-02": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 50 min", "detalle": "10 min muy suaves + 35 en zona 2 + 5 para soltar, con tope de ~150 ppm. Mañana, 8 km suaves." },
-        { "tipo": "otro", "titulo": "Sombra con mancuernas", "rutina": "sombra-mancuernas" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ]
+        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ],
+      "nota": "Día suave: mañana pruebas el talón."
     },
 
     "2027-01-03": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje 8 km suaves", "detalle": "La salida más larga antes de la carrera: tranquilo.", "pulso": "145-162" },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ]
+        {"tipo": "carrera", "titulo": "Prueba · 16 min trote y andar", "provisional": true, "detalle": "8 × (1 min trotando muy suave + 1 min andando). Solo si llevas unos días andando y subiendo escaleras sin dolor y las elevaciones de talón no molestan. Si no, 40 min de rodillo suave. Si molesta, para."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ],
+      "nota": "Lo que cuenta es cómo está el talón mañana al levantarte."
     },
 
     "2027-01-04": {
       "sesiones": [
-        { "tipo": "fuerza", "titulo": "Solo fisio", "detalle": "Ejercicios del fisio, suaves. Nada de pierna pesada." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" },
-        { "tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles", "resumen": "Semana de carrera, más suave: de pie 2 × 10 y sentado 2 × 12, sin subir peso." }
-      ],
-      "nota": "Semana de carrera: se baja la carga."
+        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Solo los ejercicios del talón."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
+        {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
+      ]
     },
 
     "2027-01-05": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Rodaje fácil 5 km", "detalle": "Solo para mantener las piernas sueltas.", "pulso": "145-162" },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "carrera", "titulo": "Trote y andar · 20 min", "provisional": true, "detalle": "5 × (3 min trotando suave + 1 min andando). Solo si la prueba del domingo no dejó molestia al día siguiente. Si la dejó, rodillo suave."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2027-01-06": {
       "sesiones": [
-        { "tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "Semana de carrera: 10 min muy suaves + 25 en zona 2 + 5 para soltar. Solo mover piernas, nada de apretar. Si no te apetece, descanso." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
+        {"tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "O descanso, si no te apetece. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
 
     "2027-01-07": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "5 km con 4×1 min a ritmo", "ritmo_obj": [305, 315], "detalle": "1,5 km de trote + 4 × 1 min a 5:05-5:15/km con 2 min trotando + 1,5 km suave. Para recordar el ritmo, no para cansarte." },
-        { "tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ]
+        {"tipo": "carrera", "titulo": "Trote suave · 25 min", "provisional": true, "detalle": "Seguido y muy suave, sin cambios de ritmo. Solo si el martes fue bien."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ],
+      "nota": "Mañana decides si corres el 10K."
     },
 
     "2027-01-08": {
       "sesiones": [
-        { "tipo": "boxeo", "titulo": "Boxeo suave", "hora": "18:00", "detalle": "Solo técnica, sin sparring fuerte. No te vacíes." },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ]
+        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Sin boxeo. Solo los isométricos."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ],
+      "nota": "10K: solo si las tres salidas fueron sin molestia, ni corriendo ni al día siguiente. Si no, no se corre."
     },
 
     "2027-01-09": {
       "sesiones": [
-        { "tipo": "carrera", "titulo": "Trote 15 min + 4 rectas", "detalle": "15 min muy suaves y 4 rectas de 20 s sueltas, solo para soltar piernas.", "pulso": "145-162" },
-        { "tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos" }
-      ],
-      "nota": "Sin boxeo: mañana corres."
+        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Paseo corto si te apetece. Solo los isométricos."},
+        {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
+      ]
     },
 
     "2027-01-10": {
       "sesiones": [
-        { "tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. El ritmo de salida lo decide el test del 31: si los 2 km salieron a 5:05 con margen, a por la marca (51:19, ~5:07/km); si costaron, sal a 5:20-5:25 y aprieta los últimos 3 km. No te emociones el primer km." }
+        {"tipo": "objetivo", "titulo": "10K Valencia Ibercaja by Kiprun", "corto": "10K", "hora": "09:30", "detalle": "Paseo de la Alameda. Solo si llegas sin molestias. Muy suave y sin mirar la marca; anda cuando quieras. Si molesta, te retiras."}
       ]
     },
 
