@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T15:00:00+01:00",
+  "actualizado": "2026-12-22T15:05:00+01:00",
 
   "aviso": "Sin correr hasta el 3 de enero: lo primero son los ejercicios del talón, cada día. Ignora las carreras y el test FTP que quedan en el COROS.",
 
@@ -75,7 +75,7 @@
       "sombra": "tecnica-4x2",
       "provisional": true,
       "opcional": true,
-      "resumen": "10 min: 4 asaltos de 2 min, lento y bien hecho.",
+      "resumen": "10 min: 4 asaltos de 2 min, lento y bien hecho. Por el talón: pies en el suelo, sin botar.",
       "detalle": "10 min: 4 asaltos de 2 min con 30 s de pausa. Cada día una cosa (jab, directo, gancho, esquivas o pies), lenta y bien hecha; el último asalto, más suelto. Es técnica: si acabas cansado, te has pasado."
     },
     "sombra-suave": {
@@ -85,7 +85,7 @@
       "sombra": "suave-10",
       "provisional": true,
       "opcional": true,
-      "resumen": "10 min muy suaves, sin peso.",
+      "resumen": "10 min muy suaves, sin peso. Por el talón: sin botar.",
       "detalle": "Día de descanso: 10 min muy suaves de técnica, sin peso. Que no canse."
     },
     "sombra-mancuernas": {
@@ -95,7 +95,7 @@
       "sombra": "mancuernas",
       "provisional": true,
       "opcional": true,
-      "resumen": "2-3 asaltos de 2 min con 1 kg y 1 sin peso, después del rodillo.",
+      "resumen": "2-3 asaltos de 2 min con 1 kg y 1 sin peso. Por el talón: sin botar.",
       "detalle": "Después del rodillo. 2-3 asaltos de 2 min con las de 1 kg: guardia alta, moviendo pies y cintura; si golpeas, lento y sin estirar del todo el brazo. Remata con 1 asalto sin peso, rápido y suelto, para que lo último que repitas sea el gesto bueno. Si molesta hombro o codo, fuera las mancuernas."
     }
   },
@@ -189,6 +189,7 @@
     "2026-12-22": {
       "sesiones": [
         {"tipo": "carrera", "titulo": "Rodaje fácil 6 km", "pulso": "145-162"},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos", "estado": "hecho"}
       ],
       "registro": "Paré hacia el 3 por molestia en el talón derecho, que subió al gemelo."
@@ -204,6 +205,7 @@
     "2026-12-24": {
       "sesiones": [
         {"tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "Mover piernas y ya. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
@@ -211,6 +213,7 @@
     "2026-12-25": {
       "sesiones": [
         {"tipo": "descanso", "titulo": "Descanso", "detalle": "Navidad. Libre, salvo los ejercicios del talón."},
+        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
         {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
       ]
@@ -219,6 +222,7 @@
     "2026-12-26": {
       "sesiones": [
         {"tipo": "bici", "titulo": "Rodillo suave · 45 min", "detalle": "Zona 2 tranquila. El test FTP, cuando el talón esté bien. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
@@ -226,6 +230,7 @@
     "2026-12-27": {
       "sesiones": [
         {"tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "SSV", "hora": "20:00", "detalle": "No la corras. Si andar no molesta, puedes hacerla andando; si no, de público."},
+        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
@@ -256,6 +261,7 @@
     "2026-12-31": {
       "sesiones": [
         {"tipo": "descanso", "titulo": "Descanso", "detalle": "Libre, salvo los isométricos."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
@@ -263,6 +269,7 @@
     "2027-01-01": {
       "sesiones": [
         {"tipo": "fuerza", "titulo": "Pierna corta", "detalle": "Rutina de Hevy sin las elevaciones de talón, que van aparte. ~30 min a RPE 6, sin saltos."},
+        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
         {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
       ]
@@ -270,7 +277,7 @@
 
     "2027-01-02": {
       "sesiones": [
-        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
+        {"tipo": "otro", "titulo": "Sombra con mancuernas", "rutina": "sombra-mancuernas"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ],
       "nota": "Día suave: mañana pruebas el talón."
@@ -279,6 +286,7 @@
     "2027-01-03": {
       "sesiones": [
         {"tipo": "carrera", "titulo": "Prueba · 16 min trote y andar", "provisional": true, "detalle": "8 × (1 min trotando muy suave + 1 min andando). Solo si llevas unos días andando y subiendo escaleras sin dolor y las elevaciones de talón no molestan. Si no, 40 min de rodillo suave. Si molesta, para."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ],
       "nota": "Lo que cuenta es cómo está el talón mañana al levantarte."
@@ -287,6 +295,7 @@
     "2027-01-04": {
       "sesiones": [
         {"tipo": "descanso", "titulo": "Descanso", "detalle": "Solo los ejercicios del talón."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"},
         {"tipo": "fisio", "titulo": "Aquiles · elevaciones lentas", "rutina": "aquiles"}
       ]
@@ -295,6 +304,7 @@
     "2027-01-05": {
       "sesiones": [
         {"tipo": "carrera", "titulo": "Trote y andar · 20 min", "provisional": true, "detalle": "5 × (3 min trotando suave + 1 min andando). Solo si la prueba del domingo no dejó molestia al día siguiente. Si la dejó, rodillo suave."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
@@ -302,6 +312,7 @@
     "2027-01-06": {
       "sesiones": [
         {"tipo": "bici", "titulo": "Rodillo suave · 40 min", "detalle": "O descanso, si no te apetece. Tope de ~150 ppm. Si el talón molesta pedaleando, para."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
@@ -309,6 +320,7 @@
     "2027-01-07": {
       "sesiones": [
         {"tipo": "carrera", "titulo": "Trote suave · 25 min", "provisional": true, "detalle": "Seguido y muy suave, sin cambios de ritmo. Solo si el martes fue bien."},
+        {"tipo": "otro", "titulo": "Sombra · técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ],
       "nota": "Mañana decides si corres el 10K."
@@ -317,6 +329,7 @@
     "2027-01-08": {
       "sesiones": [
         {"tipo": "descanso", "titulo": "Descanso", "detalle": "Sin boxeo. Solo los isométricos."},
+        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ],
       "nota": "10K: solo si las tres salidas fueron sin molestia, ni corriendo ni al día siguiente. Si no, no se corre."
@@ -325,6 +338,7 @@
     "2027-01-09": {
       "sesiones": [
         {"tipo": "descanso", "titulo": "Descanso", "detalle": "Paseo corto si te apetece. Solo los isométricos."},
+        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos · talón", "rutina": "isometricos"}
       ]
     },
