@@ -170,10 +170,10 @@ const SECUND = ['fisio', 'otro'];
 function marcasDia(info) {
   const hechas = [...new Set(info.sesiones.filter(s => s.estado === 'hecho' && !SECUND.includes(tipo(s.tipo))).map(s => tipo(s.tipo))
     .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => a.tipo)))];
-  if (hechas.length) return { hechas, lbl: TIPOS[hechas[0]].lbl };
+  if (hechas.length) return { hechas, lbl: TIPOS[hechas[0]].lbl, largo: cap(hechas.map(t => TIPOS[t].lbl.toLowerCase()).join(' y ')) };
   const p = principal(info);
   if (!p) return { hechas };
-  return { hechas, plan: claseDe(p), falta: p.falta, prov: p.provisional && !p.opcional,
+  return { hechas, largo: [p.titulo || lblDe(p), p.hora].filter(Boolean).join(', '), plan: claseDe(p), falta: p.falta, prov: p.provisional && !p.opcional,
     lbl: SECUND.includes(tipo(p.tipo)) ? (p.sombra ? 'Sombra' : TIPOS.fisio.lbl) : lblDe(p) };
 }
 const principal = info => info.sesiones.find(s => !SECUND.includes(tipo(s.tipo))) || info.sesiones[0];
@@ -274,6 +274,7 @@ function pintarCuenta() {
   el.hidden = !o;
   if (!o) return;
   const n = entre(hoy, o.fecha);
+  el.dataset.fecha = o.fecha;
   const nom = o.nombreCorto || o.nombre;
   el.innerHTML = `<span class="c-n">${n || 'Hoy'}</span>
     <span class="c-t"><b>${n ? `${n === 1 ? 'día' : 'días'} para el ${esc(nom)}` : esc(nom)}</b><span>${esc([cap(largo(o.fecha)), o.hora].filter(Boolean).join(', '))}</span></span>
@@ -291,9 +292,11 @@ function pintarHoy() {
   }).join('');
   let h = htmlDia(dia(sel));
   if (esHoy) {
-    const man = sumar(hoy, 1), p = principal(dia(man));
+    const man = sumar(hoy, 1), info = dia(man), p = principal(info);
     h += `<button type="button" class="manana" data-sel="${man}"><span>Mañana</span><b>${esc(p ? [p.titulo || lblDe(p), p.hora].filter(Boolean).join(', ') : 'Nada programado')}</b></button>`;
     if (plan.aviso) h += `<p class="nota">${esc(plan.aviso)}</p>`;
+    // En pantallas anchas hay sitio para mañana entero, en vez del botón
+    h += `<section class="manana-pc"><h2>Mañana, ${DIAS[diaSem(man)]} ${numDia(man)}</h2>${htmlDia(info)}</section>`;
   }
   $('dia').innerHTML = h;
 }
@@ -325,7 +328,7 @@ function pintarMes() {
     if (info.cerrado) cerr.push(d);
     const cls = ['md', iso === hoy ? 'es-hoy' : k.hechas.length ? `hecho t-${k.hechas[0]}` : k.plan ? `plan t-${k.plan}` : '', k.falta ? 'falta' : '', k.prov ? 'prov' : ''].filter(Boolean).join(' ');
     const dos = iso !== hoy && k.hechas[1] ? ` style="--c2:var(--${k.hechas[1]})"` : '';
-    html += `<button type="button" class="${cls}${dos ? ' dos' : ''}"${dos} data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}${info.cerrado ? ', gimnasio cerrado' : ''}: ${esc(resumen(info))}"><b>${d}</b><span>${esc(iso === hoy ? 'Hoy' : k.lbl || '')}</span></button>`;
+    html += `<button type="button" class="${cls}${dos ? ' dos' : ''}"${dos} data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}${info.cerrado ? ', gimnasio cerrado' : ''}: ${esc(resumen(info))}"><b>${d}</b><span class="m-c">${esc(iso === hoy ? 'Hoy' : k.lbl || '')}</span><span class="m-l">${esc(iso === hoy ? 'Hoy' : k.largo || '')}</span></button>`;
   }
   $('mes').innerHTML = html;
   $('mesTxt').textContent = 'Relleno, hecho. Con borde, previsto.' + (cerr.length ? ` Gimnasio cerrado ${rangos(cerr)}.` : '');
@@ -774,6 +777,7 @@ function rellenarTiempo() {
   }
 }
 
+const ANCHA = window.matchMedia('(min-width:960px)');
 let sub = 'semana';
 const PINTAR = {
   semana: () => { pintarSemana(); pintarCarga(); },
@@ -784,7 +788,9 @@ const PINTAR = {
 function pintarDatos() {
   if ($('vDatos').hidden) return;          // los gráficos necesitan ancho real
   if (!datos) { $('semCard').innerHTML = '<p class="vacio">No he podido cargar los datos.</p>'; return; }
-  PINTAR[sub]();
+  // En pantallas anchas se ve todo a la vez, sin subpestañas (lo hace el CSS)
+  if (ANCHA.matches) { $('cargaMas').open = true; for (const f of Object.values(PINTAR)) f(); }
+  else PINTAR[sub]();
 }
 $('subtabs').addEventListener('click', e => {
   const b = e.target.closest('[data-sub]');
@@ -808,7 +814,13 @@ function irA(hash) {
     $(tab).setAttribute('aria-selected', String(k === v));
   }
   $('main').classList.toggle('plan', v !== 'datos');
-  if (h === 'carreras') { $('carreras').scrollIntoView(); $('carreras').focus({ preventScroll: true }); }
+  if (h === 'carreras') {
+    $('carreras').scrollIntoView({ block: ANCHA.matches ? 'nearest' : 'start' });
+    $('carreras').focus({ preventScroll: true });
+    // Señala la carrera de la cuenta atrás: en el PC ya está a la vista y sin esto no se nota el toque
+    const c = $('objetivos').querySelector(`[data-iso="${$('cuenta').dataset.fecha}"]`)?.closest('.obj-item');
+    if (c) { c.classList.add('aqui'); setTimeout(() => c.classList.remove('aqui'), 1800); }
+  }
   else window.scrollTo(0, 0);
   if (v === 'datos') pintarDatos();
 }

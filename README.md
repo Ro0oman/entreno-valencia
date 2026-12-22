@@ -30,7 +30,7 @@ Oscuro, un color por deporte (`--carrera`, `--boxeo`… en `styles.css`) y tres 
 - **Calendario** (`#calendario`): el mes, relleno lo hecho y con borde lo previsto, y las carreras (`#carreras`).
 - **Datos** (`#datos`): Semana, Correr, Fuerza y Año. Cada tarjeta empieza por la conclusión y luego la gráfica.
 
-Desde 960 px, Hoy y Calendario se ven a la vez. No repetir el mismo dato en dos sitios.
+Desde 960 px, Hoy (con mañana entero), Calendario y Carreras se ven a la vez, y Datos enseña todas las tarjetas en columnas. No repetir el mismo dato en dos sitios.
 
 ---
 

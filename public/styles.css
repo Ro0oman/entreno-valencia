@@ -93,6 +93,7 @@ details[open] .f-t span{display:block}
 .chk.on{background:var(--txt);border-color:var(--txt);color:var(--tinta)}
 .chk.fijo{background:none;border-color:transparent;color:var(--txt)}
 .manana{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:8px 16px;border-radius:12px;background:var(--s1);text-align:left}
+.manana-pc{display:none}
 .manana b{font-weight:700;text-align:right}
 .nota{color:var(--mut)}
 .nota b{font-weight:600;color:var(--txt)}
@@ -113,6 +114,7 @@ details[open] .f-t span{display:block}
 .md.hecho{background:var(--tc);color:var(--tinta)}
 .md.dos{background:linear-gradient(135deg,var(--tc) 60%,var(--c2) 60%)}
 .md.es-hoy{background:var(--txt);color:var(--tinta)}
+.md .m-l{display:none}
 .md.plan b,.md.hecho b,.md.es-hoy b{font-weight:700}
 
 .carreras{display:flex;flex-direction:column;gap:12px;margin-top:12px;scroll-margin-top:20px}
@@ -120,6 +122,8 @@ details[open] .f-t span{display:block}
 .objetivos{display:grid;gap:12px}
 .obj-item{border-radius:12px;background:var(--s1);padding:14px 16px}
 .obj-item.pasado{opacity:.6}
+.obj-item{outline:3px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.obj-item.aqui{outline-color:var(--txt)}
 .obj{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;width:100%;text-align:left}
 .obj-n{display:flex;flex-direction:column;font-size:34px}
 .obj-n small{font:400 16px/1.3 Archivo,sans-serif;color:var(--mut)}
@@ -139,7 +143,7 @@ details[open] .f-t span{display:block}
 .subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--s1)}
 .subtabs button{min-height:46px;border-radius:9px;font-weight:700}
 .subtabs [aria-pressed=true]{background:var(--txt);color:var(--tinta)}
-.sub{display:flex;flex-direction:column;gap:12px}
+.paneles,.sub{display:flex;flex-direction:column;gap:12px}
 .tarjeta{display:flex;flex-direction:column;gap:12px;padding:18px 16px;border-radius:14px;background:var(--s1);min-width:0}
 .preg{font:500 16px/1.3 Archivo,sans-serif;color:var(--mut)}
 .tarjeta .preg{margin-bottom:-10px}
@@ -241,22 +245,58 @@ details[open] .f-t span{display:block}
   h1{font-size:24px}
 }
 
-/* ---------- Pantallas anchas: Hoy y Calendario a la vez ---------- */
+/* ---------- Pantallas anchas ----------
+   Desde 960: Hoy a la izquierda; Calendario y Carreras a la derecha.
+   Desde 1600: tres columnas. Datos enseña todo a la vez, en columnas. */
 @media (min-width:960px){
-  #app{max-width:1120px;padding-top:72px}
+  #app{max-width:1440px;padding-top:64px}
   main{padding:28px 32px 48px}
+  .manana{display:none}
+  .manana-pc{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .manana-pc>h2{font-size:21px}
   .tabbar{top:0;bottom:auto;max-width:none;justify-content:center;gap:8px;padding:0}
   .tabbar button{flex:0 0 140px}
   .tabbar [aria-selected=true]{box-shadow:inset 0 -3px 0 var(--txt)}
   #tCal{display:none}
-  main.plan{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:0 48px;align-items:start}
+  main.plan{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 40px;align-items:start}
   main.plan #vHoy[hidden],main.plan #vCal[hidden]{display:flex!important}
   .pie{grid-column:1/-1}
-  .carreras{scroll-margin-top:96px}
-  .md{min-height:76px}
-  .md span{font-size:14px;font-stretch:90%}
-  .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  #vDatos .subtabs{max-width:440px}
+  .carreras{scroll-margin:88px 0 24px}
+  .mes{gap:6px}
+  .md{min-height:92px;padding:9px;border-radius:10px}
+  .md.prov{padding:7px}
+  .md .m-c{display:none}
+  .md .m-l{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;
+    font-size:14px;font-stretch:88%;line-height:1.2;white-space:normal;overflow-wrap:break-word;hyphens:auto}
+  .objetivos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .objetivos .obj{grid-template-columns:minmax(0,1fr);gap:8px}
+  .objetivos .obj-n{flex-direction:row;align-items:baseline;gap:8px}
+  .objetivos .obj-tiempo,.objetivos .obj-links{margin-left:0}
+
+  #subtabs{display:none}
+  .paneles{display:block;columns:2;column-gap:16px}
+  .paneles .sub,.paneles .sub[hidden]{display:contents!important}
+  .tarjeta{break-inside:avoid;margin-bottom:16px;padding:20px}
   #ficha{margin:auto;border-radius:18px;max-height:84dvh}
+}
+@media (min-width:1600px){
+  #app{max-width:1800px}
+  main{padding:32px 48px 48px}
+  main.plan{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:0 48px}
+  main.plan #vCal,main.plan #vCal[hidden]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(340px,400px);grid-template-rows:auto auto auto 1fr;gap:16px 48px}
+  #vCal>.cab,#vCal>.mes,#vCal>.expl{grid-column:1}
+  #vCal>.carreras{grid-column:2;grid-row:1/-1;margin-top:0;gap:16px}
+  .carreras h2{font-size:27px;line-height:44px}
+  .objetivos{grid-template-columns:minmax(0,1fr)}
+  .md{min-height:clamp(96px,12.5vh,170px)}
+  .md b{font-size:19px}
+  .md .m-l{font-size:15px}
+  .paneles{columns:3}
+}
+@media (min-width:2000px){
+  #app{max-width:2240px}
+  main.plan{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+  main.plan #vCal,main.plan #vCal[hidden]{grid-template-columns:minmax(0,1fr) 440px}
+  .paneles{columns:4}
 }
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
