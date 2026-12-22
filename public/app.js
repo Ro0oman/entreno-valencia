@@ -3,7 +3,7 @@
    se queda con la copia más reciente de cada uno ("actualizado"): así un push
    se ve en minutos aunque Coolify tarde en redesplegar. Sin dependencias. */
 
-import { barrasApiladas, lineas } from './graficos.js';
+import { barrasApiladas, lineas } from './graficos.js?v=2';
 import { leerHechos, marcarHecho } from './hechos.js';
 
 const RAW = 'https://raw.githubusercontent.com/Ro0oman/entreno-valencia/main/public/';
@@ -16,30 +16,29 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 const TIPOS = {
-  carrera:  { lbl: 'Correr',   abbr: 'RUN' },
-  boxeo:    { lbl: 'Boxeo',    abbr: 'BOX' },
-  fuerza:   { lbl: 'Fuerza',   abbr: 'FZA' },
-  bici:     { lbl: 'Bici',     abbr: 'BICI' },
-  flexible: { lbl: 'Libre',    abbr: 'LIBRE' },
-  descanso: { lbl: 'Descanso', abbr: 'DESC' },
-  objetivo: { lbl: 'Carrera',  abbr: 'META' },
-  paseo:    { lbl: 'Paseo',    abbr: 'PASEO' },
-  fisio:    { lbl: 'Fisio',    abbr: 'FISIO' },
-  otro:     { lbl: 'Otro',     abbr: '+' }
+  carrera:  { lbl: 'Correr' },
+  boxeo:    { lbl: 'Boxeo' },
+  fuerza:   { lbl: 'Fuerza' },
+  bici:     { lbl: 'Bici' },
+  flexible: { lbl: 'Libre' },
+  descanso: { lbl: 'Libre' },
+  objetivo: { lbl: 'Carrera' },
+  paseo:    { lbl: 'Paseo' },
+  fisio:    { lbl: 'Fisio' },
+  otro:     { lbl: 'Otro' }
 };
 /* Deportes que cuentan en las gráficas. Orden fijo = orden de apilado y de
    colores (paleta validada: azul, naranja, aguamarina, amarillo). */
 const DEPORTES = [
-  { clave: 'carrera', nombre: 'Correr', color: '#257de0' },
-  { clave: 'boxeo',   nombre: 'Boxeo',  color: '#f47230' },
-  { clave: 'bici',    nombre: 'Bici',   color: '#00b894' },
-  { clave: 'fuerza',  nombre: 'Fuerza', color: '#f2a600' }
+  { clave: 'carrera', nombre: 'Correr', color: '#79aeff' },
+  { clave: 'boxeo',   nombre: 'Boxeo',  color: '#ff7f50' },
+  { clave: 'bici',    nombre: 'Bici',   color: '#3fc48d' },
+  { clave: 'fuerza',  nombre: 'Fuerza', color: '#ffd447' }
 ];
 const ENTRENO = new Set(DEPORTES.map(d => d.clave));
 const PULSO_FACIL = [145, 162];
 
 const tipo = t => (TIPOS[t] ? t : 'otro');
-const abbrDe = s => (tipo(s.tipo) === 'objetivo' ? (s.corto || TIPOS.objetivo.abbr) : TIPOS[tipo(s.tipo)].abbr);
 const lblDe = s => (tipo(s.tipo) === 'objetivo' ? (s.corto || TIPOS.objetivo.lbl) : TIPOS[tipo(s.tipo)].lbl);
 
 /* ---------- Fechas: 'YYYY-MM-DD' y aritmética en UTC ---------- */
@@ -75,6 +74,7 @@ let actsPorDia = new Map();
 let fechaDatos = null;      // día (Madrid) de la última importación
 let hoy = hoyISO();
 let mesVista = hoy.slice(0, 7);
+let sel = hoy;              // día elegido en la pestaña Hoy
 
 /* ---------- Carga ---------- */
 async function pedir(url) {
@@ -159,56 +159,71 @@ function dia(iso) {
 }
 /* Días con el gimnasio de boxeo cerrado: plan.cerrado.dias */
 const estaCerrado = iso => (plan.cerrado?.dias || []).includes(iso);
-const htmlCerrado = () =>
-  `<p class="cerrado"><b>${esc(plan.cerrado?.titulo || 'Gimnasio cerrado')}</b>${esc(plan.cerrado?.texto || 'Hoy no hay boxeo.')}</p>`;
 const resumen = info => {
   const t = info.sesiones.map(s => s.titulo || lblDe(s)).concat(info.extras.map(tituloDe));
   return t.length ? t.join(', ') : 'nada';
 };
-/* Fichas pequeñas para semana y mes: lo planificado + lo hecho fuera de plan */
-/* Lo diario (isométricos, sombra) lleva "calendario": false: sale en la ficha del día, no en cada casilla */
-const fichas = info => info.sesiones.filter(s => s.calendario !== false).map(s => ({ t: tipo(s.tipo), abbr: abbrDe(s), full: s.titulo || lblDe(s), prov: s.provisional, hecho: s.estado === 'hecho', falta: s.falta }))
-  .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => ({ t: a.tipo, abbr: TIPOS[a.tipo].abbr, full: tituloDe(a), hecho: true })));
+/* Lo que cuenta en la tira y el mes. Fisio y sombra solo salen si no hay otra cosa.
+   Lo diario lleva "calendario": false y no ocupa casilla. */
+const claseDe = s => (s.sombra ? 'boxeo' : tipo(s.tipo));
+const SECUND = ['fisio', 'otro'];
+function marcasDia(info) {
+  const hechas = [...new Set(info.sesiones.filter(s => s.estado === 'hecho' && !SECUND.includes(tipo(s.tipo))).map(s => tipo(s.tipo))
+    .concat(info.extras.filter(a => ENTRENO.has(a.tipo)).map(a => a.tipo)))];
+  if (hechas.length) return { hechas, lbl: TIPOS[hechas[0]].lbl };
+  const p = principal(info);
+  if (!p) return { hechas };
+  return { hechas, plan: claseDe(p), falta: p.falta, prov: p.provisional && !p.opcional,
+    lbl: SECUND.includes(tipo(p.tipo)) ? (p.sombra ? 'Sombra' : TIPOS.fisio.lbl) : lblDe(p) };
+}
+const principal = info => info.sesiones.find(s => !SECUND.includes(tipo(s.tipo))) || info.sesiones[0];
 
 /* ---------- Piezas ---------- */
 const params = p => new URLSearchParams(p).toString();
-function htmlAcciones(s, iso) {
+const SVG_OK = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+const marcable = (s, iso) => !!s.rutina && iso <= hoy;
+function urlTimer(s, iso) {
   const pg = s.timer ? { p: 'fisio', s: s.timer } : s.sombra ? { s: s.sombra } : null;
   // r y d: qué rutina y qué día marcar al terminar. Solo si ese día se puede marcar.
-  const marcable = s.rutina && iso <= hoy;
-  let h = '';
-  if (pg) h += `<a class="btn-sombra" href="sombra.html?${esc(params({ ...pg, ...(marcable && s.estado !== 'hecho' ? { r: s.rutina, d: iso } : {}) }))}">▶ ${s.timer ? 'Empezar' : 'Empezar sombra'}</a>`;
-  if (marcable && s.check) h += `<button type="button" class="btn-check quitar" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="0">Quitar check</button>`;
-  else if (marcable && !s.estado) h += `<button type="button" class="btn-check" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="1">✓ Marcar hecho</button>`;
-  return h ? `<div class="acciones">${h}</div>` : '';
+  return pg && `sombra.html?${esc(params({ ...pg, ...(marcable(s, iso) && s.estado !== 'hecho' ? { r: s.rutina, d: iso } : {}) }))}`;
 }
-function htmlSesion(s, iso) {
-  const t = tipo(s.tipo);
-  const cls = ['ses', `t-${t}`, s.provisional ? 'prov' : '', s.falta ? 'falta' : ''].filter(Boolean).join(' ');
-  const estado = s.estado === 'hecho' ? '<span class="est ok">✓ Hecho</span>'
-    : s.estado === 'saltado' ? '<span class="est no">Saltado</span>'
-    : s.falta ? '<span class="est no">Sin registro</span>' : '';
-  return `<div class="${cls}">
-    <div class="ses-top">
-      <span class="chip">${esc(lblDe(s))}</span>
-      ${s.hora ? `<span class="hora">${esc(s.hora)}</span>` : ''}
-      ${s.provisional ? `<span class="prov-lbl">${s.opcional ? 'Opcional' : 'Provisional'}</span>` : ''}
-      ${estado}
-    </div>
-    <h3>${esc(s.titulo || lblDe(s))}</h3>
+/* El bloque grande: lo siguiente que toca (o lo principal, en otro día) */
+function htmlGrande(s, iso) {
+  const url = urlTimer(s, iso), check = marcable(s, iso) && !s.estado;
+  const lado = s.estado === 'hecho' ? 'Hecho' : s.falta ? 'Sin registro' : s.parado ? 'Parado' : s.hora || (s.pulso ? `${s.pulso} ppm` : '');
+  const etq = s.opcional ? 'Opcional' : s.provisional ? 'Provisional' : '';
+  return `<section class="grande t-${claseDe(s)}">
+    <div class="g-cab"><h2>${esc(s.titulo || lblDe(s))}</h2>${lado ? `<strong>${esc(lado)}</strong>` : ''}</div>
+    ${etq ? `<p>${etq}</p>` : ''}
+    ${s.dato ? `<p>${esc(s.dato)}</p>` : ''}
     ${htmlDetalle(s)}
-    ${s.pulso ? `<p class="pulso"><b>${esc(s.pulso)}</b> ppm</p>` : ''}
-    ${htmlAcciones(s, iso)}
-    ${s.dato ? `<p class="dato">${esc(s.dato)}</p>` : ''}
-  </div>`;
+    ${url || check ? `<div class="g-bot">${url ? `<a class="btn-emp" href="${url}">Empezar</a>` : ''}${check ? `<button type="button" class="btn-ya" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="1">Ya hecho</button>` : ''}</div>` : ''}
+  </section>`;
 }
+/* Fila del resto de sesiones: se abre para ver el detalle */
+function htmlFila(s, iso, registro) {
+  const hecho = s.estado === 'hecho';
+  const corto = hecho ? s.dato || 'Hecho' : s.estado === 'saltado' ? 'Saltado' : s.falta ? 'Sin registro'
+    : s.parado ? registro || 'Parado' : [s.hora, s.opcional ? 'Opcional' : s.provisional ? 'Provisional' : '', s.resumen || (s.pulso ? `${s.pulso} ppm` : s.detalle)].filter(Boolean).join('. ');
+  const url = urlTimer(s, iso);
+  const det = (s.detalle ? `<p>${esc(s.detalle)}</p>` : '') + (s.bloques || []).map(htmlBloque).join('') + (url ? `<a class="btn-emp" href="${url}">Empezar</a>` : '');
+  const tit = s.titulo || lblDe(s);
+  const cab = `<span class="f-t"><b>${esc(tit)}</b><span>${esc(corto)}</span></span>`;
+  const puede = marcable(s, iso) && (!s.estado || s.check);
+  const chk = puede ? `<button type="button" class="chk${hecho ? ' on' : ''}" aria-pressed="${hecho}" aria-label="${esc((hecho ? 'Quitar check: ' : 'Marcar como hecho: ') + tit)}" data-check="${esc(s.rutina)}" data-dia="${iso}" data-hecho="${hecho ? 0 : 1}">${SVG_OK}</button>`
+    : hecho ? `<span class="chk on fijo">${SVG_OK}</span>` : '';
+  return `<div class="fila t-${claseDe(s)}"><i class="punto" aria-hidden="true"></i>
+    ${det ? `<details><summary>${cab}</summary><div class="f-det">${det}</div></details>` : cab}${chk}</div>`;
+}
+const deActividad = a => ({ tipo: a.tipo, titulo: tituloDe(a), estado: 'hecho', dato: datoDe(a) });
+
 /* Con "resumen", se ve solo esa línea y el detalle y los bloques quedan
    plegados en "Cómo se hace": así lo que se repite cada día no ocupa media pantalla. */
 function htmlDetalle(s) {
-  const det = s.detalle ? `<p class="det">${esc(s.detalle)}</p>` : '';
+  const det = s.detalle ? `<p>${esc(s.detalle)}</p>` : '';
   const blq = (s.bloques || []).map(htmlBloque).join('');
   if (!s.resumen) return det + blq;
-  return `<p class="det">${esc(s.resumen)}</p>` +
+  return `<p>${esc(s.resumen)}</p>` +
     (det || blq ? `<details class="como"><summary>Cómo se hace</summary>${det}${blq}</details>` : '');
 }
 /* Lista de ejercicios: { titulo, items: ["texto" | ["texto", "cantidad"]] } */
@@ -221,116 +236,108 @@ function htmlBloque(b) {
     <ul class="blq-l">${(b.items || []).map(fila).join('')}</ul>
   </div>`;
 }
-function htmlActividad(a) {
-  const t = tipo(a.tipo);
-  return `<div class="ses t-${t} act">
-    <div class="ses-top"><span class="chip">${esc(TIPOS[t].lbl)}</span><span class="est ok">✓ Hecho</span></div>
-    <h3>${esc(tituloDe(a))}</h3>
-    <p class="dato">${esc(datoDe(a))}</p>
-  </div>`;
-}
-function htmlCuerpo(info) {
-  let h = info.cerrado ? htmlCerrado() : '';
-  if (info.sesiones.length) h += info.sesiones.map(s => htmlSesion(s, info.iso)).join('');
-  if (info.extras.length) {
-    if (info.sesiones.length) h += '<p class="sub-h">Además</p>';
-    h += info.extras.map(htmlActividad).join('');
+/* Un día entero. Hoy, el bloque grande es lo siguiente por hacer: primero el fisio
+   (va antes de entrenar), luego la sesión y al final lo opcional. Otro día, lo principal. */
+const cerrada = s => !!(s.estado || s.parado || s.falta) || tipo(s.tipo) === 'descanso';
+const turno = s => (tipo(s.tipo) === 'fisio' ? 0 : s.opcional ? 2 : 1);
+function htmlDia(info) {
+  const { iso } = info, esHoy = iso === hoy;
+  const todas = info.sesiones.concat(info.extras.map(deActividad));
+  let g = null, linea = '', html = '';
+  if (esHoy) {
+    const pend = info.sesiones.filter(s => !cerrada(s)).sort((a, b) => turno(a) - turno(b));
+    const debe = pend.filter(s => !s.opcional).length;
+    g = pend[0];
+    if (debe) linea = debe === 1 ? 'Te queda una cosa por hacer.' : `Te quedan ${debe} cosas por hacer.`;
+    else if (g) linea = 'Lo importante ya está. Queda algo opcional.';
+    else if (todas.some(s => s.estado === 'hecho')) html = '<section class="grande t-listo"><div class="g-cab"><h2>Hoy ya está</h2></div><p>No te queda nada por hacer.</p></section>';
   }
-  if (!info.sesiones.length && !info.extras.length) h += `<p class="vacio">${info.origen === 'nada' ? 'Nada registrado.' : 'Nada programado.'}</p>`;
-  if (info.nota) h += `<p class="nota">${esc(info.nota)}</p>`;
-  if (info.registro) h += `<p class="registro"><span>TÚ</span>${esc(info.registro)}</p>`;
-  return h;
+  if (!g && !html) g = principal(info) || todas[0];
+  if (info.cerrado) linea = [linea, `${plan.cerrado?.titulo || 'Gimnasio cerrado'}. ${esHoy ? plan.cerrado?.texto || '' : 'No hay boxeo.'}`].filter(Boolean).join(' ');
+  const resto = todas.filter(s => s !== g).sort((a, b) => cerrada(a) - cerrada(b) || turno(a) - turno(b));
+  if (g) html = htmlGrande(g, iso);
+  if (!todas.length) html = `<section class="grande t-nada"><div class="g-cab"><h2>${info.origen === 'nada' ? 'Nada registrado' : 'Nada programado'}</h2></div></section>`;
+  const parado = resto.some(s => s.parado);
+  return (linea ? `<p class="linea">${esc(linea)}</p>` : '') + html +
+    (resto.length ? `<div class="filas">${resto.map(s => htmlFila(s, iso, info.registro)).join('')}</div>` : '') +
+    (info.nota ? `<p class="nota">${esc(info.nota)}</p>` : '') +
+    (info.registro && !parado ? `<p class="nota"><b>Lo que contaste:</b> ${esc(info.registro)}</p>` : '');
 }
 
 /* ============================================================
    VISTA PLAN
    ============================================================ */
+/* Cuenta atrás a la próxima carrera. Al tocarla, lleva a Carreras. */
 function pintarCuenta() {
   const el = $('cuenta');
   const o = (plan.objetivos || []).filter(x => x.fecha >= hoy && !x.sinCuenta).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
-  if (!o) { el.hidden = true; return; }
+  el.hidden = !o;
+  if (!o) return;
   const n = entre(hoy, o.fecha);
-  const c = esc((o.corto || '').toUpperCase()) + (o.estado === 'por decidir' ? '?' : '');
-  el.innerHTML = n === 0
-    ? `<span class="n">HOY</span><span class="l">${c}</span>`
-    : `<span class="n">${n}</span><span class="l">${n === 1 ? 'DÍA' : 'DÍAS'} · ${c}</span>`;
-  el.hidden = false;
+  const nom = o.nombreCorto || o.nombre;
+  el.innerHTML = `<span class="c-n">${n || 'Hoy'}</span>
+    <span class="c-t"><b>${n ? `${n === 1 ? 'día' : 'días'} para el ${esc(nom)}` : esc(nom)}</b><span>${esc([cap(largo(o.fecha)), o.hora].filter(Boolean).join(', '))}</span></span>
+    <span class="c-f" aria-hidden="true">›</span>`;
+  el.setAttribute('aria-label', `${n ? `${n} ${n === 1 ? 'día' : 'días'} para` : 'Hoy,'} ${nom}. Ver carreras`);
 }
-function pintarAviso() {
-  $('aviso').textContent = plan.aviso || '';
-  $('aviso').hidden = !plan.aviso;
-}
-function pintarDupla() {
-  const manana = sumar(hoy, 1);
-  $('dupla').innerHTML =
-    `<article class="card hoy" aria-label="Hoy">
-      <div class="kick"><span>HOY</span><span class="fecha">${largo(hoy)}</span></div>
-      ${htmlCuerpo(dia(hoy))}
-    </article>
-    <article class="card manana" aria-label="Mañana">
-      <div class="kick"><span>MAÑANA</span><span class="fecha">${largo(manana)}</span></div>
-      ${htmlCuerpo(dia(manana))}
-    </article>`;
-}
-function pintarSemana() {
-  const l = lunesDe(hoy);
-  $('semana').innerHTML = Array.from({ length: 7 }, (_, i) => {
-    const iso = sumar(l, i);
-    const info = dia(iso);
-    const f = fichas(info);
-    const cls = ['sd', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : '', info.cerrado ? 'cerr' : ''].filter(Boolean).join(' ');
-    const barras = f.map(x => `<i class="t-${x.t}${x.prov ? ' prov' : ''}"></i>`).join('');
-    const abbr = f.length ? f[0].abbr + (f.length > 1 ? ` +${f.length - 1}` : '') : '—';
-    const ok = f.length && f.some(x => x.hecho) ? ' ✓' : '';
-    const cerr = info.cerrado ? ', gimnasio cerrado' : '';
-    return `<button type="button" class="${cls}" data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}${cerr}: ${esc(resumen(info))}">
-      <span class="sd-ini">${INI[i]}</span>
-      <span class="sd-num">${numDia(iso)}</span>
-      <span class="sd-bar">${barras}</span>
-      <span class="sd-abbr">${esc(abbr)}${ok}</span>
-      ${f.length ? `<span class="sd-t">${esc(f[0].full)}</span>` : ''}
-      ${info.cerrado ? '<span class="cerr-lbl">Cerrado</span>' : ''}
-    </button>`;
+function pintarHoy() {
+  const esHoy = sel === hoy, l = lunesDe(sel);
+  $('hoyTit').textContent = `${esHoy ? 'Hoy, ' + DIAS[diaSem(sel)] : cap(DIAS[diaSem(sel)])} ${sel.slice(0, 7) === hoy.slice(0, 7) ? numDia(sel) : corta(sel)}`;
+  $('volverHoy').hidden = esHoy;
+  $('tira').innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const iso = sumar(l, i), info = dia(iso), m = marcasDia(info);
+    return `<button type="button" class="td${iso === hoy ? ' es-hoy' : ''}" data-sel="${iso}" aria-pressed="${iso === sel}" aria-label="${esc(cap(largo(iso)))}${info.cerrado ? ', gimnasio cerrado' : ''}: ${esc(resumen(info))}">
+      <span>${INI[i]}</span><b>${numDia(iso)}</b><i class="t-${m.hechas[0] || m.plan || 'nada'}"></i></button>`;
   }).join('');
+  let h = htmlDia(dia(sel));
+  if (esHoy) {
+    const man = sumar(hoy, 1), p = principal(dia(man));
+    h += `<button type="button" class="manana" data-sel="${man}"><span>Mañana</span><b>${esc(p ? [p.titulo || lblDe(p), p.hora].filter(Boolean).join(', ') : 'Nada programado')}</b></button>`;
+    if (plan.aviso) h += `<p class="nota">${esc(plan.aviso)}</p>`;
+  }
+  $('dia').innerHTML = h;
+}
+$('volverHoy').addEventListener('click', () => { sel = hoy; pintarHoy(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sel]');
+  if (!b) return;
+  sel = b.dataset.sel;
+  pintarHoy();
+  if (b.classList.contains('manana')) window.scrollTo(0, 0);
+  else document.querySelector(`.td[data-sel="${sel}"]`)?.focus();
+});
+
+/* "24, 25, 26, 27, 31" → "del 24 al 27 y el 31" */
+function rangos(ns) {
+  const t = [];
+  for (const n of ns) { const u = t[t.length - 1]; if (u && u[1] === n - 1) u[1] = n; else t.push([n, n]); }
+  const x = t.map(([a, b]) => (a === b ? `el ${a}` : `del ${a} al ${b}`));
+  return x.length > 1 ? `${x.slice(0, -1).join(', ')} y ${x[x.length - 1]}` : x[0];
 }
 function pintarMes() {
   const [y, m] = mesVista.split('-').map(Number);
-  $('hMes').textContent = `${cap(MESES[m - 1])} ${y}`;
-  const desde = lunesDe(`${mesVista}-01`);
-  const hasta = sumar(lunesDe(aISO(new Date(Date.UTC(y, m, 0)))), 6);
-  let html = INI.map(x => `<div class="mh" aria-hidden="true">${x}</div>`).join('');
-  for (let iso = desde; iso <= hasta; iso = sumar(iso, 1)) {
-    const info = dia(iso);
-    const f = fichas(info);
-    const cls = ['md', iso.slice(0, 7) !== mesVista ? 'fuera' : '', iso === hoy ? 'es-hoy' : '', iso < hoy ? 'pasado' : '', info.cerrado ? 'cerr' : ''].filter(Boolean).join(' ');
-    const chips = f.slice(0, 2).map(x =>
-      `<span class="mc t-${x.t}${x.prov ? ' prov' : ''}${x.hecho ? ' hecho' : ''}${x.falta ? ' falta' : ''}"><span class="mc-a">${esc(x.abbr)}</span><span class="mc-f">${esc(x.full)}</span></span>`).join('');
-    const mas = f.length > 2 ? `<span class="mas">+${f.length - 2}</span>` : '';
-    const punto = info.nota || info.registro ? '<span class="pto" aria-hidden="true"></span>' : '';
-    const cerr = info.cerrado ? '<span class="cerr-lbl">Cerrado</span>' : '';
-    const txt = (info.cerrado ? 'Gimnasio cerrado. ' : '') + resumen(info);
-    html += `<button type="button" class="${cls}" data-iso="${iso}" title="${esc(txt)}" aria-label="${esc(cap(largo(iso)))}: ${esc(txt)}">
-      <span class="md-num">${numDia(iso)}</span>${chips}${mas}${cerr}${punto}
-    </button>`;
+  $('hMes').textContent = cap(MESES[m - 1]) + (String(y) !== hoy.slice(0, 4) ? ` ${y}` : '');
+  const ini = `${mesVista}-01`, nd = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let html = INI.map(x => `<span class="mh" aria-hidden="true">${x}</span>`).join('') + '<span></span>'.repeat(diaSem(ini));
+  const cerr = [];
+  for (let d = 1; d <= nd; d++) {
+    const iso = sumar(ini, d - 1), info = dia(iso), k = marcasDia(info);
+    if (info.cerrado) cerr.push(d);
+    const cls = ['md', iso === hoy ? 'es-hoy' : k.hechas.length ? `hecho t-${k.hechas[0]}` : k.plan ? `plan t-${k.plan}` : '', k.falta ? 'falta' : '', k.prov ? 'prov' : ''].filter(Boolean).join(' ');
+    const dos = iso !== hoy && k.hechas[1] ? ` style="--c2:var(--${k.hechas[1]})"` : '';
+    html += `<button type="button" class="${cls}${dos ? ' dos' : ''}"${dos} data-iso="${iso}" aria-label="${esc(cap(largo(iso)))}${info.cerrado ? ', gimnasio cerrado' : ''}: ${esc(resumen(info))}"><b>${d}</b><span>${esc(iso === hoy ? 'Hoy' : k.lbl || '')}</span></button>`;
   }
   $('mes').innerHTML = html;
-}
-function pintarLeyenda() {
-  const orden = ['carrera', 'boxeo', 'bici', 'fuerza', 'fisio', 'flexible', 'descanso', 'objetivo'];
-  $('leyenda').innerHTML = orden.map(t =>
-    `<span class="mc t-${t}">${TIPOS[t].abbr}</span><span class="ley-lbl">${TIPOS[t].lbl}</span>`).join('') +
-    '<span class="mc t-carrera hecho">RUN</span><span class="ley-lbl">Hecho</span>' +
-    '<span class="mc prov t-carrera">RUN</span><span class="ley-lbl">Provisional</span>' +
-    ((plan.cerrado?.dias || []).length ? '<span class="ley-cerr" aria-hidden="true"></span><span class="ley-lbl">Gimnasio cerrado (sin boxeo)</span>' : '');
+  $('mesTxt').textContent = 'Relleno, hecho. Con borde, previsto.' + (cerr.length ? ` Gimnasio cerrado ${rangos(cerr)}.` : '');
 }
 function pintarObjetivos() {
   const lista = (plan.objetivos || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
   $('objetivos').innerHTML = lista.map(o => {
     const n = entre(hoy, o.fecha);
     const cls = ['obj', n < 0 ? 'pasado' : '', o.estado === 'por decidir' ? 'dudosa' : ''].filter(Boolean).join(' ');
-    const cifra = n < 0 ? '✓' : n === 0 ? 'HOY' : String(n);
+    const cifra = n < 0 ? '✓' : n === 0 ? 'Hoy' : String(n);
     const sub = n > 0 ? (n === 1 ? 'día' : 'días') : '';
-    const linea = [cap(largo(o.fecha)), o.hora, o.lugar].filter(Boolean).map(esc).join(' · ');
+    const linea = [cap(largo(o.fecha)), o.hora, o.lugar].filter(Boolean).map(esc).join(', ');
     const priv = privado?.carreras?.[o.fecha] || {};
     const enlaces = [...(o.enlaces || []), ...(priv.enlaces || []).map(l => ({ ...l, priv: true }))]
       .filter(l => /^https:\/\//.test(l.url || ''));
@@ -341,9 +348,8 @@ function pintarObjetivos() {
     return `<div class="obj-item${n < 0 ? ' pasado' : ''}"><button type="button" class="${cls}" data-iso="${o.fecha}">
       <span class="obj-n">${cifra}<small>${sub}</small></span>
       <span class="obj-t">
-        ${o.estado ? `<span class="obj-est">${esc(o.estado)}</span>` : ''}
         <span class="obj-nom">${esc(o.nombre)}</span>
-        <span class="obj-lin">${linea}</span>
+        <span class="obj-lin">${linea}${o.estado ? `. ${esc(cap(o.estado))}` : ''}</span>
         ${o.meta ? `<span class="obj-meta">Objetivo: ${esc(o.meta)}</span>` : ''}
         ${o.nota ? `<span class="obj-nota">${esc(o.nota)}</span>` : ''}
         ${priv.nota ? `<span class="obj-priv">${esc(priv.nota)}</span>` : ''}
@@ -356,9 +362,8 @@ const cuando = iso => new Intl.DateTimeFormat('es-ES', { timeZone: TZ, day: 'num
 function pintarPie() {
   const pl = plan?.actualizado ? cuando(plan.actualizado) : '—';
   const da = datos?.actualizado ? cuando(datos.actualizado) : 'sin datos';
-  const txt = `Plan: ${esc(pl)} · Datos de COROS y Hevy: ${esc(da)}<br>¿Cambios? Díselos a Claude en el chat.`;
+  const txt = `Plan actualizado el ${esc(pl)}.<br>Datos de COROS y Hevy, el ${esc(da)}.`;
   $('pie').innerHTML = txt;
-  $('pieDatos').innerHTML = txt;
 }
 /* ---------- Datos personales (PIN) ----------
    Se piden al servidor con el PIN y solo viven en memoria: al recargar, se vuelven a ocultar. */
@@ -391,7 +396,7 @@ $('fPin').addEventListener('submit', async e => {
 });
 
 function pintarPlan() {
-  pintarCuenta(); pintarAviso(); pintarDupla(); pintarSemana(); pintarMes(); pintarLeyenda(); pintarObjetivos(); pintarPie();
+  pintarCuenta(); pintarHoy(); pintarMes(); pintarObjetivos(); pintarPie();
 }
 
 /* ============================================================
@@ -407,53 +412,59 @@ function horasSemana(lunes) {
   return v;
 }
 
-function pintarSemanaNumeros() {
-  const l = lunesDe(hoy);
-  const v = horasSemana(l);
-  const total = Object.values(v).reduce((a, b) => a + b, 0);
-  // cumplimiento: sesiones entrenables del plan hasta ayer (o hasta lo importado)
-  let prog = 0, hechas = 0;
-  for (let i = 0; i < 7; i++) {
-    const iso = sumar(l, i);
-    if (iso > hoy) break;
-    for (const s of dia(iso).sesiones) {
-      const t = tipo(s.tipo);
-      if (!ENTRENO.has(t) && t !== 'objetivo') continue;
-      if (s.provisional) continue;
-      if (iso === hoy && s.estado !== 'hecho') continue;  // hoy aún no cuenta si no está hecho
-      prog++; if (s.estado === 'hecho') hechas++;
-    }
-  }
-  $('semNum').innerHTML = `
-    <div class="kpis">
-      <div class="kpi"><span class="kpi-n">${total ? hm(total) : '0h'}</span><span class="kpi-l">entrenado</span></div>
-      <div class="kpi"><span class="kpi-n">${prog ? `${hechas}<small>/${prog}</small>` : '—'}</span><span class="kpi-l">${prog ? 'sesiones del plan hechas' : 'aún no hay sesiones del plan que contar'}</span></div>
-    </div>
-    <div class="reparto">${DEPORTES.map(d => `<span class="rep"><i style="background:${d.color}"></i>${d.nombre} <b>${v[d.clave] ? hm(v[d.clave]) : '—'}</b></span>`).join('')}</div>
-    <p class="expl">Semana del ${corta(l)} al ${corta(sumar(l, 6))}.${fechaDatos && fechaDatos <= hoy ? ` Datos hasta el ${corta(sumar(fechaDatos, -1))}.` : ''}</p>`;
-}
+/* Titular de cada tarjeta: la conclusión en grande y una frase */
+const titular = (t, x) => `<p class="tit">${t}</p>${x ? `<p>${x}</p>` : ''}`;
 
-function pintarHoras() {
+/* Horas por semana: 8 semanas, se toca una y se ve su desglose. Al empezar la semana
+   (lunes a miércoles) sale elegida la anterior, que ya está completa. */
+let semSel = null;
+function pintarSemana() {
   const l0 = lunesDe(hoy);
-  const semanas = Array.from({ length: 8 }, (_, i) => sumar(l0, -7 * (7 - i)));
-  const filas = semanas.map(l => ({ etiqueta: corta(l), titulo: `Semana del ${corta(l)}`, valores: horasSemana(l), actual: l === l0 }));
-  $('legHoras').innerHTML = DEPORTES.map(d => `<span class="rep"><i style="background:${d.color}"></i>${d.nombre}</span>`).join('');
-  barrasApiladas($('gHoras'), { datos: filas, series: DEPORTES, fmtValor: hm, fmtEje: t => `${t}h` });
-  $('tHoras').innerHTML = `<table><thead><tr><th>Semana</th>${DEPORTES.map(d => `<th>${d.nombre}</th>`).join('')}<th>Total</th></tr></thead><tbody>` +
-    filas.map(f => {
-      const tot = DEPORTES.reduce((s, d) => s + (f.valores[d.clave] || 0), 0);
-      return `<tr><td>${f.etiqueta}</td>${DEPORTES.map(d => `<td>${f.valores[d.clave] ? hm(f.valores[d.clave]) : '—'}</td>`).join('')}<td><b>${tot ? hm(tot) : '—'}</b></td></tr>`;
-    }).join('') + '</tbody></table>';
+  const sem = Array.from({ length: 8 }, (_, i) => sumar(l0, -7 * (7 - i))).map(l => {
+    const v = horasSemana(l);
+    return { l, v, t: Object.values(v).reduce((a, b) => a + b, 0) };
+  });
+  if (!sem.some(s => s.l === semSel)) semSel = diaSem(hoy) <= 2 ? sem[6].l : l0;
+  const s = sem.find(x => x.l === semSel), actual = semSel === l0;
+  const media = sem.slice(0, 7).reduce((a, x) => a + x.t, 0) / 7;
+  const max = Math.max(1, media, ...sem.map(x => x.t));
+  let frase;
+  if (actual) {
+    let prog = 0, hechas = 0;
+    for (let iso = l0; iso <= hoy; iso = sumar(iso, 1)) for (const x of dia(iso).sesiones) {
+      const t = tipo(x.tipo);
+      if ((!ENTRENO.has(t) && t !== 'objetivo') || x.provisional || (iso === hoy && x.estado !== 'hecho')) continue;
+      prog++; if (x.estado === 'hecho') hechas++;
+    }
+    frase = (prog ? `${hechas} de ${prog} ${prog === 1 ? 'sesión' : 'sesiones'} del plan hasta ahora. ` : 'La semana acaba de empezar. ') + (fechaDatos ? `Datos hasta el ${corta(sumar(fechaDatos, -1))}.` : '');
+  } else {
+    const dif = s.t - media;
+    frase = Math.abs(dif) < 0.25 ? 'Como tu media.' : `${hm(Math.abs(dif))} ${dif > 0 ? 'más' : 'menos'} que tu media.`;
+  }
+  const nom = actual ? 'Esta semana' : semSel === sem[6].l ? 'La semana pasada' : `Semana del ${corta(semSel)}`;
+  $('semCard').innerHTML = `<h2 class="preg">${nom}</h2><p class="tit xl">${hm(s.t)}</p><p>${frase}</p>
+    <div class="barras" style="--media:${(media / max * 100).toFixed(1)}%">${sem.map(x => `<button type="button" data-sem="${x.l}" aria-pressed="${x.l === semSel}" aria-label="Semana del ${corta(x.l)}: ${hm(x.t)}">${DEPORTES.filter(d => x.v[d.clave]).map(d => `<i style="height:${(x.v[d.clave] / max * 100).toFixed(1)}%;background:${d.color}"></i>`).join('')}</button>`).join('')}</div>
+    <div class="barras-x" aria-hidden="true">${sem.map(x => `<span>${corta(x.l).replace(' ', '<br>')}</span>`).join('')}</div>
+    <div class="reparto">${DEPORTES.map(d => `<span class="rep"><i style="background:${d.color}"></i>${d.nombre}<b>${s.v[d.clave] ? hm(s.v[d.clave]) : '0'}</b></span>`).join('')}</div>
+    <p class="expl">La línea es tu media de las 7 semanas completas: ${hm(media)}.</p>`;
 }
+$('semCard').addEventListener('click', e => {
+  const b = e.target.closest('[data-sem]');
+  if (!b) return;
+  semSel = b.dataset.sem; pintarSemana();
+  document.querySelector(`[data-sem="${semSel}"]`)?.focus();
+});
 
-const ESTADO_CARGA = { Optimized: 'optimizada', Maintaining: 'mantenimiento', Performance: 'rendimiento', Decreasing: 'descendiendo', Excessive: 'excesiva', Overreaching: 'excesiva' };
+const ESTADO_CARGA = { Optimized: 'En su punto', Maintaining: 'De mantenimiento', Performance: 'De rendimiento', Decreasing: 'Bajando', Excessive: 'Excesiva', Overreaching: 'Excesiva' };
 function pintarCarga() {
   const c = (datos?.carga || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
   if (!c.length) { $('cargaTxt').textContent = 'Aún no hay datos de carga.'; $('gCarga').innerHTML = ''; return; }
   const u = c[c.length - 1];
-  $('cargaTxt').innerHTML = `Relación de carga el ${corta(u.fecha)}: <b>${num(u.ratio, 2)}</b> · ${esc(ESTADO_CARGA[u.estado] || u.estado)} (COROS). Es la carga corta dividida entre la larga: por encima de 1 estás cargando más de lo habitual; por debajo, aflojando.`;
-  const corta_ = { nombre: 'Corta', color: 'var(--ink)', puntos: c.map(x => ({ x: diaN(x.fecha), y: x.corta })) };
-  const larga_ = { nombre: 'Larga', color: '#8a8a90', guiones: true, puntos: c.map(x => ({ x: diaN(x.fecha), y: x.larga })) };
+  const pct = Math.round((u.ratio - 1) * 100);
+  $('cargaTxt').innerHTML = titular(esc(ESTADO_CARGA[u.estado] || u.estado), `${pct ? `Estos días entrenas un ${Math.abs(pct)} % ${pct > 0 ? 'más' : 'menos'} de lo habitual` : 'Estos días entrenas lo habitual'}, según COROS (${corta(u.fecha)}).`);
+  if (!$('cargaMas').open) return;              // la gráfica necesita ancho real
+  const corta_ = { nombre: 'Estos días', color: 'var(--txt)', puntos: c.map(x => ({ x: diaN(x.fecha), y: x.corta })) };
+  const larga_ = { nombre: 'Lo habitual', color: 'var(--mut)', guiones: true, puntos: c.map(x => ({ x: diaN(x.fecha), y: x.larga })) };
   lineas($('gCarga'), {
     series: [corta_, larga_],
     fmtY: t => String(Math.round(t)),
@@ -466,32 +477,18 @@ function pintarCarga() {
   });
 }
 
+$('cargaMas').addEventListener('toggle', pintarCarga);
+
 function pintar10K() {
   const obj = (plan.objetivos || []).find(o => /10k/i.test(o.corto || o.nombre || '') && o.fecha >= hoy) || (plan.objetivos || []).find(o => /10k/i.test(o.corto || ''));
   const meta = obj?.meta_s;
   const forma = (datos?.forma || []).filter(f => f.p10k_s).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const u = forma[forma.length - 1];
-  let hero = '';
-  if (u) {
-    const margen = meta ? meta[0] - u.p10k_s : null;
-    hero = `<div class="kpis">
-        <div class="kpi"><span class="kpi-n">${mmss(u.p10k_s)}</span><span class="kpi-l">predicción COROS</span></div>
-        ${meta ? `<div class="kpi"><span class="kpi-n">${mmss(meta[0])}–${mmss(meta[1])}</span><span class="kpi-l">tu objetivo</span></div>` : ''}
-      </div>
-      ${margen !== null ? `<p class="expl">${margen >= 0 ? `COROS te da <b>${mmss(margen)}</b> de margen sobre ${mmss(meta[0])}.` : `COROS te ve <b>${mmss(-margen)}</b> por encima de ${mmss(meta[0])}.`} La predicción sale del pulso y del VO2max; las piernas para aguantar 10 km se ganan corriendo.</p>` : ''}`;
-  } else {
-    hero = '<p class="vacio">Aún no hay predicción de COROS.</p>';
-  }
-  $('pred').innerHTML = hero;
-  if (u) {
-    lineas($('gPred'), {
-      series: [{ nombre: 'Predicción 10K', color: 'var(--ink)', puntos: forma.map(f => ({ x: diaN(f.fecha), y: f.p10k_s })) }],
-      banda: meta ? { y0: meta[0], y1: meta[1], etiqueta: 'Objetivo' } : null,
-      invertir: true, marcadores: true, alto: 170, tiempo: true,
-      fmtY: t => mmss(t), fmtX: n => corta(deDiaN(n)),
-      fmtTip: (n, filas) => `<b>${esc(cap(largo(deDiaN(n))))}</b><span>Predicción ${mmss(filas[0].p.y)}</span>`
-    });
-    $('predNota').textContent = forma.length < 2 ? 'La evolución se irá dibujando con cada actualización (cada 3 días).' : '';
+  if (!u) $('pred').innerHTML = '<p class="vacio">Aún no hay predicción de COROS.</p>';
+  else {
+    const m = meta ? meta[0] - u.p10k_s : null;
+    $('pred').innerHTML = titular(mmss(u.p10k_s), `Predicción de COROS del ${corta(u.fecha)}, por pulso y VO2max. No cuenta si las piernas aguantan 10 km.` +
+      (m === null ? '' : ` Tu objetivo es ${mmss(meta[0])}-${mmss(meta[1])}: ${mmss(Math.abs(m))} ${m >= 0 ? 'de margen' : 'por encima'}.`));
   }
 
   // Ritmo de los rodajes hechos en el rango de pulso fácil
@@ -506,26 +503,20 @@ function pintar10K() {
     const v = runs.slice(Math.max(0, i - 4), i + 1);
     return { x: diaN(a.fecha), y: v.reduce((s, r) => s + r.ritmo_s_km, 0) / v.length };
   });
-  let txtR = `Cada punto es un rodaje fácil (pulso medio entre ${PULSO_FACIL[0]} y ${PULSO_FACIL[1]}). Más arriba = más rápido con el mismo esfuerzo, o sea, mejor forma. La línea discontinua es la media de los últimos 5, para ver la tendencia sin el ruido de cada día (calor, cansancio, cuestas).`;
   const iUlt = runs.length - 1, objetivo = diaN(ult.fecha) - 90;
   let iAnt = -1;
   for (let i = 4; i < iUlt; i++) if (diaN(runs[i].fecha) <= objetivo) iAnt = i;
-  if (runs.length >= 5) {
-    const ahora = media5[iUlt].y;
-    txtR += ` Ahora tu media es <b>${mmss(ahora)}/km</b>`;
-    if (iAnt >= 0) {
-      const dif = Math.round(media5[iAnt].y - ahora);
-      txtR += dif >= 5 ? `; hace unos 3 meses era ${mmss(media5[iAnt].y)}/km: vas <b>${dif} s/km más rápido</b> al mismo pulso.`
-        : dif <= -5 ? `; hace unos 3 meses era ${mmss(media5[iAnt].y)}/km: vas ${-dif} s/km más lento al mismo pulso (el calor y correr poco lo empeoran).`
-        : `, prácticamente igual que hace 3 meses.`;
-    } else txtR += '.';
+  const ahora = media5[iUlt].y;
+  let tit = `${mmss(ahora)}/km`;
+  if (iAnt >= 0) {
+    const dif = Math.round(media5[iAnt].y - ahora);
+    tit = dif >= 5 ? `${dif} s/km más rápido que hace 3 meses` : dif <= -5 ? `${-dif} s/km más lento que hace 3 meses` : 'Igual que hace 3 meses';
   }
-  $('ritmoTxt').innerHTML = txtR;
-  $('legRitmo').innerHTML = `<span class="rep"><i style="background:${DEPORTES[0].color}"></i>Cada rodaje</span><span class="rep"><i class="guion" style="background:var(--ink)"></i>Media de los últimos 5</span>`;
+  $('ritmoTxt').innerHTML = titular(tit, `${mmss(ahora)}/km de media en tus últimos ${Math.min(5, runs.length)} rodajes fáciles.`);
   lineas($('gRitmo'), {
     series: [
-      { nombre: 'Ritmo', color: DEPORTES[0].color, puntos: runs.map(a => ({ x: diaN(a.fecha), y: a.ritmo_s_km, a })) },
-      { nombre: 'Media de 5', color: 'var(--ink)', guiones: true, sinMarcas: true, puntos: media5 }
+      { nombre: 'Ritmo', color: DEPORTES[0].color, sinLinea: true, puntos: runs.map(a => ({ x: diaN(a.fecha), y: a.ritmo_s_km, a })) },
+      { nombre: 'Media de 5', color: 'var(--txt)', sinMarcas: true, puntos: media5 }
     ],
     invertir: true, marcadores: true, tiempo: true,
     fmtY: t => mmss(t), fmtX: n => corta(deDiaN(n)),
@@ -540,7 +531,7 @@ function pintar10K() {
 /* ---------- Km corriendo por semana ----------
    Aviso de subida fuerte: más de un 30 % y al menos 5 km sobre la semana anterior,
    que es cuando más se cargan los tendones. Color de estado (aviso) + ▲ + texto. */
-const AVISO = '#fbb315';
+const AVISO = '#ffd447';
 const SUBIDA = { pct: 0.3, km: 5, base: 5, saltoDesdeCero: 15 };
 const kmSemana = lunes => {
   let km = 0;
@@ -559,17 +550,10 @@ function pintarKm() {
     return { etiqueta: corta(l), titulo: `Semana del ${corta(l)}${sube ? ' · ▲ subida fuerte' : ''}`, valores: sube ? { subida: v } : { km: v }, actual: l === l0, sube, v, prev };
   });
   const series = [{ clave: 'km', nombre: 'Km', color: DEPORTES[0].color }, { clave: 'subida', nombre: 'Km con subida fuerte', color: AVISO }];
-  $('legKm').innerHTML = filas.some(f => f.sube)
-    ? `<span class="rep"><i style="background:${DEPORTES[0].color}"></i>Km</span><span class="rep"><i style="background:${AVISO}"></i>▲ Subida fuerte</span>` : '';
   barrasApiladas($('gKm'), { datos: filas, series, fmtValor: v => `${num(v, 1)} km`, fmtEje: t => `${t}` });
   const act = filas[filas.length - 1], ant = filas[filas.length - 2];
-  let txt = `Cada barra son los km que corriste esa semana. Esta semana llevas <b>${num(act.v, 1)} km</b>; la pasada, ${num(ant.v, 1)} km.`;
-  if (act.sube) txt += ` <span class="st-warn">Esta semana es una subida fuerte</span>: vigila gemelos y Aquiles.`;
-  txt += ` Una barra amarilla con ▲ es una semana en la que subiste de golpe (más de un 30 % y 5 km sobre la anterior): es cuando más sufren los tendones. Subir poco a poco es lo que evita lesiones.`;
-  $('kmTxt').innerHTML = txt;
-  $('tKm').innerHTML = '<table><thead><tr><th>Semana</th><th>Km</th><th>Cambio</th></tr></thead><tbody>' +
-    filas.map(f => `<tr><td>${f.etiqueta}</td><td>${f.v ? num(f.v, 1) : '—'}</td><td>${f.prev ? `${f.v >= f.prev ? '+' : ''}${num(f.v - f.prev, 1)} km` : '—'}${f.sube ? ' ▲' : ''}</td></tr>`).join('') +
-    '</tbody></table>';
+  $('kmTxt').innerHTML = titular(`${num(act.v, 1)} km esta semana`, (act.sube ? '<b>Es una subida fuerte: vigila gemelos y Aquiles.</b> ' : '') + `La pasada, ${num(ant.v, 1)} km.`);
+  $('kmExpl').textContent = filas.some(f => f.sube) ? 'En amarillo, las semanas en que subiste de golpe (más de un 30 % y 5 km): es cuando más sufren los tendones.' : '';
 }
 
 /* ---------- Series contra el objetivo ----------
@@ -593,7 +577,7 @@ function htmlSerie(s, obj, titulo) {
   const media = Math.round(ps.reduce((a, b) => a + b, 0) / ps.length);
   return `<div class="ser">
     <div class="ser-cab"><b>${esc(titulo)}</b><span>${cap(largo(s.fecha))}</span></div>
-    <p class="expl">${obj ? `Tocaba ${mmss(obj[0])}–${mmss(obj[1])}/km (franja verde) · <b>${dentro} de ${s.reps.length}</b> dentro · ` : ''}media ${mmss(media)}/km${!obj ? refDe(s) : ''}</p>
+    <p class="expl">${obj ? `Tocaba ${mmss(obj[0])}–${mmss(obj[1])}/km (franja verde). <b>${dentro} de ${s.reps.length}</b> dentro. ` : ''}Media, ${mmss(media)}/km${!obj ? refDe(s) : ''}</p>
     <ol class="ser-l">${filas}</ol>
     <div class="ser-eje"><span></span><span><span>más lento</span><span>más rápido</span></span><span></span></div>
   </div>`;
@@ -626,7 +610,7 @@ function pintarFuerza() {
   for (const h of ses) for (const e of h.detalle) if (e.kg && PIERNA.test(e.nombre)) cuenta.set(e.nombre, (cuenta.get(e.nombre) || 0) + 1);
   const lista = [...cuenta].filter(([, n]) => n >= 4).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k);
   if (!lista.length) {
-    $('fzaSel').innerHTML = ''; $('gFza').innerHTML = ''; $('tFza').innerHTML = '';
+    $('fzaSel').innerHTML = ''; $('gFza').innerHTML = '';
     $('fzaTxt').textContent = 'Aún no hay ejercicios de pierna con peso suficientes para ver una progresión.';
   } else {
     if (!lista.includes(fzaSel)) fzaSel = lista.find(n => /^Sentadilla \(Barra\)/.test(n)) || lista[0];
@@ -641,9 +625,8 @@ function pintarFuerza() {
     });
     const mejor = pts.reduce((m, p) => (p.y > m.y || (p.y === m.y && p.e.reps_kg > m.e.reps_kg) ? p : m), pts[0]);
     const ult = pts[pts.length - 1];
-    $('fzaTxt').innerHTML = `Cada punto es el peso de tu serie más pesada ese día (toca otro ejercicio arriba para cambiar). Si la línea sube, estás más fuerte. La última vez: <b>${num(ult.y, 1)} kg × ${ult.e.reps_kg}</b> (${corta(ult.fecha)}); tu máximo del último año: ${num(mejor.y, 1)} kg × ${mejor.e.reps_kg} (${corta(mejor.fecha)}).`;
-    $('tFza').innerHTML = '<table><thead><tr><th>Día</th><th>Peso × reps</th><th>Series</th></tr></thead><tbody>' +
-      pts.slice().reverse().map(p => `<tr><td>${corta(p.fecha)}</td><td>${num(p.y, 1)} kg × ${p.e.reps_kg}</td><td>${p.e.series}</td></tr>`).join('') + '</tbody></table>';
+    $('hFza').textContent = nombreCorto(fzaSel);
+    $('fzaTxt').innerHTML = titular(`${num(ult.y, 1)} kg × ${ult.e.reps_kg}`, `El ${corta(ult.fecha)}. Tu máximo del último año, ${num(mejor.y, 1)} kg × ${mejor.e.reps_kg} (${corta(mejor.fecha)}).`);
   }
 
   // Semanas con ejercicios del fisio, desde la primera vez que aparecen en el último año
@@ -662,8 +645,11 @@ function pintarFuerza() {
   const semanas = [];
   for (let l = lIni; l <= l0; l = sumar(l, 7)) semanas.push(l);
   const n = semanas.filter(l => hechas.has(l)).length;
-  $('fisio').innerHTML = `<p class="expl">Cada cuadrado es una semana desde que empezaste este bloque (${corta(lIni)}); relleno si esa semana hiciste los ejercicios del fisio al menos una vez. Los has hecho <b>${n} de ${semanas.length} semanas</b>. Al tendón lo protege la constancia, no la cantidad: lo ideal es que no haya huecos.</p>
-    <div class="fisio">${semanas.map(l => `<i class="${[hechas.has(l) ? 'si' : '', l === l0 ? 'ahora' : ''].join(' ')}" title="${esc(`Semana del ${corta(l)}: ${hechas.has(l) ? 'sí' : 'no'}`)}"></i>`).join('')}</div>`;
+  // Semanas seguidas; la actual solo suma, no rompe la racha si aún no toca
+  let seg = 0;
+  for (let i = semanas.length - 1; i >= 0; i--) { if (hechas.has(semanas[i])) seg++; else if (semanas[i] !== l0) break; }
+  $('fisio').innerHTML = titular(seg ? `${seg} ${seg === 1 ? 'semana' : 'semanas seguidas'}` : 'Se ha cortado la racha', `${n} de ${semanas.length} semanas desde el ${corta(lIni)}. Al tendón lo protege la constancia.`) +
+    `<div class="fisio" role="img" aria-label="${n} de ${semanas.length} semanas con ejercicios del fisio">${semanas.map(l => `<i class="${hechas.has(l) ? 'si' : ''}" title="${esc(`Semana del ${corta(l)}: ${hechas.has(l) ? 'sí' : 'no'}`)}"></i>`).join('')}</div>`;
 }
 $('fzaSel').addEventListener('click', e => {
   const b = e.target.closest('[data-ej]');
@@ -693,12 +679,12 @@ function pintarMarcas() {
     else if (a.duracion_s < m.tiempo_s) Object.assign(m, nueva, { anterior: m.tiempo_s });
   }
   if (!marcas.length) { $('marcas').innerHTML = '<p class="vacio">Sin marcas apuntadas.</p>'; return; }
-  $('marcas').innerHTML = `<p class="expl">Tu mejor tiempo en cada distancia. Si lo bates en una carrera del plan, se actualiza solo.</p><div class="marcas">${marcas.map(m => {
+  $('marcas').innerHTML = `<div class="marcas">${marcas.map(m => {
     const dist = DIST_PRUEBA[m.prueba];
     return `<div class="marca">
-      <p class="marca-p">${esc(m.prueba)}${m.nueva ? '<span class="marca-nueva">NUEVA</span>' : ''}</p>
+      <p class="marca-p">${esc(m.prueba)}${m.nueva ? '<span class="marca-nueva">Nueva</span>' : ''}</p>
       <p class="marca-t">${mmss(m.tiempo_s)}</p>
-      <p class="marca-d">${dist ? `${mmss(m.tiempo_s / dist)}/km · ` : ''}${esc(corta(m.fecha))} ${m.fecha.slice(0, 4)}${m.nombre ? ` · ${esc(m.nombre)}` : ''}</p>
+      <p class="marca-d">${dist ? `${mmss(m.tiempo_s / dist)}/km, ` : ''}${esc(corta(m.fecha))} ${m.fecha.slice(0, 4)}</p>
       ${m.reloj ? `<p class="marca-d">Tiempo del reloj${m.anterior ? `; antes ${mmss(m.anterior)}` : ''}. Pásame el oficial y lo cambio.</p>` : ''}
     </div>`;
   }).join('')}</div>`;
@@ -707,7 +693,7 @@ function pintarMarcas() {
 /* ---------- Tu año ---------- */
 function pintarAnio() {
   const y = hoy.slice(0, 4);
-  $('hAnio').textContent = `Tu ${y}`;
+  $('hAnio').textContent = `Días entrenados en ${y}`;
   const por = Object.fromEntries(DEPORTES.map(d => [d.clave, { n: 0, h: 0, km: 0 }]));
   const dias = new Set();
   let larga = null, semMax = null;
@@ -729,21 +715,15 @@ function pintarAnio() {
   for (const d of [...dias].sort()) { cur = prev && entre(prev, d) === 1 ? cur + 1 : 1; racha = Math.max(racha, cur); prev = d; }
   const horas = Object.values(por).reduce((s, p) => s + p.h, 0);
   const transcurridos = entre(`${y}-01-01`, hoy) + 1;
-  $('anio').innerHTML = `
-    <div class="kpis">
-      <div class="kpi"><span class="kpi-n">${Math.round(horas)}<small>h</small></span><span class="kpi-l">entrenando en total</span></div>
-      <div class="kpi"><span class="kpi-n">${dias.size}<small>/${transcurridos}</small></span><span class="kpi-l">días entrenados de los que van de año</span></div>
-      <div class="kpi"><span class="kpi-n">${num(por.carrera.km, 0)}<small>km</small></span><span class="kpi-l">corriendo</span></div>
-      <div class="kpi"><span class="kpi-n">${racha}<small>días</small></span><span class="kpi-l">seguidos entrenando, tu mejor racha</span></div>
-    </div>
-    <table class="tabla-anio"><thead><tr><th>Deporte</th><th>Sesiones</th><th>Horas</th><th>Km</th></tr></thead><tbody>
-      ${DEPORTES.map(d => { const p = por[d.clave]; return `<tr><td><span class="rep"><i style="background:${d.color}"></i>${d.nombre}</span></td><td>${p.n || '—'}</td><td>${p.h ? hm(p.h) : '—'}</td><td>${p.km ? num(p.km, 0) : '—'}</td></tr>`; }).join('')}
-    </tbody></table>
-    <p class="expl">${larga ? `Salida más larga: <b>${num(larga.distancia_km, 1)} km</b> (${corta(larga.fecha)}).` : ''}${semMax ? ` Semana con más horas: la del ${corta(semMax[0])}, ${hm(semMax[1])}.` : ''}</p>`;
+  $('anioDias').innerHTML = titular(`${dias.size} de ${transcurridos}`, `Tu mejor racha, ${racha} días seguidos.`);
+  const maxH = Math.max(1, ...DEPORTES.map(d => por[d.clave].h));
+  $('anioHoras').innerHTML = titular(`${Math.round(horas)} horas`, semMax ? `La semana con más, la del ${corta(semMax[0])}: ${hm(semMax[1])}.` : '') +
+    `<div class="hbar">${DEPORTES.slice().sort((a, b) => por[b.clave].h - por[a.clave].h).map(d => { const p = por[d.clave]; return `<span>${d.nombre}</span><span><i style="width:${(p.h / maxH * 100).toFixed(1)}%;background:${d.color}"></i></span><span>${Math.round(p.h)} h${p.km ? `, ${num(p.km, 0)} km` : ''}</span>`; }).join('')}</div>` +
+    (larga ? `<p class="expl">Salida más larga corriendo: ${num(larga.distancia_km, 1)} km (${corta(larga.fecha)}).</p>` : '');
 
   // Mapa de constancia: 12 meses, un cuadrado por día
   $('legMapa').innerHTML = DEPORTES.map(d => `<span class="rep"><i style="background:${d.color}"></i>${d.nombre}</span>`).join('') +
-    '<span class="rep"><i style="background:#e1e1e4"></i>Sin entreno</span>';
+    '<span class="rep"><i style="background:var(--s2)"></i>Sin entreno</span>';
   let h = '';
   for (let m = 0; m < 12; m++) {
     const ini = `${y}-${String(m + 1).padStart(2, '0')}-01`;
@@ -794,24 +774,53 @@ function rellenarTiempo() {
   }
 }
 
+let sub = 'semana';
+const PINTAR = {
+  semana: () => { pintarSemana(); pintarCarga(); },
+  correr: () => { pintar10K(); pintarKm(); pintarMarcas(); pintarSeries(); },
+  fuerza: () => pintarFuerza(),
+  anio: () => pintarAnio()
+};
 function pintarDatos() {
   if ($('vDatos').hidden) return;          // los gráficos necesitan ancho real
-  if (!datos) { $('semNum').innerHTML = '<p class="vacio">No he podido cargar los datos.</p>'; return; }
-  pintarSemanaNumeros(); pintarHoras(); pintarKm(); pintarCarga(); pintar10K(); pintarSeries(); pintarFuerza(); pintarMarcas(); pintarAnio(); pintarPie();
+  if (!datos) { $('semCard').innerHTML = '<p class="vacio">No he podido cargar los datos.</p>'; return; }
+  PINTAR[sub]();
 }
+$('subtabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-sub]');
+  if (!b) return;
+  sub = b.dataset.sub;
+  for (const x of $('subtabs').children) x.setAttribute('aria-pressed', String(x === b));
+  for (const k of Object.keys(PINTAR)) $(`s-${k}`).hidden = k !== sub;
+  pintarDatos();
+});
 
-/* ---------- Pestañas ---------- */
-function irA(vista) {
-  const datosV = vista === 'datos';
-  $('vPlan').hidden = datosV; $('vDatos').hidden = !datosV;
-  $('tPlan').setAttribute('aria-selected', String(!datosV));
-  $('tDatos').setAttribute('aria-selected', String(datosV));
-  if (location.hash !== (datosV ? '#datos' : '')) history.replaceState(null, '', datosV ? '#datos' : location.pathname);
-  window.scrollTo(0, 0);
-  if (datosV) pintarDatos();
+/* ---------- Pestañas ----------
+   Cada una tiene su dirección (#calendario, #carreras, #datos): se puede volver atrás.
+   #carreras es el calendario, bajando hasta las carreras. En pantallas anchas,
+   Hoy y Calendario se ven a la vez (lo hace el CSS con main.plan). */
+const VISTAS = { hoy: ['vHoy', 'tHoy'], calendario: ['vCal', 'tCal'], datos: ['vDatos', 'tDatos'] };
+function irA(hash) {
+  const h = hash.replace('#', '');
+  const v = h === 'carreras' ? 'calendario' : VISTAS[h] ? h : 'hoy';
+  for (const [k, [panel, tab]] of Object.entries(VISTAS)) {
+    $(panel).hidden = k !== v;
+    $(tab).setAttribute('aria-selected', String(k === v));
+  }
+  $('main').classList.toggle('plan', v !== 'datos');
+  if (h === 'carreras') { $('carreras').scrollIntoView(); $('carreras').focus({ preventScroll: true }); }
+  else window.scrollTo(0, 0);
+  if (v === 'datos') pintarDatos();
 }
-$('tPlan').addEventListener('click', () => irA('plan'));
-$('tDatos').addEventListener('click', () => irA('datos'));
+const abrirVista = h => {
+  if (location.hash !== h) history.pushState(null, '', h || location.pathname);
+  irA(h);
+};
+$('tHoy').addEventListener('click', () => { sel = hoy; if (plan) pintarHoy(); abrirVista(''); });
+$('tCal').addEventListener('click', () => abrirVista('#calendario'));
+$('tDatos').addEventListener('click', () => abrirVista('#datos'));
+$('cuenta').addEventListener('click', e => { e.preventDefault(); abrirVista('#carreras'); });
+window.addEventListener('popstate', () => irA(location.hash));
 let rz;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(pintarDatos, 150); });
 
@@ -821,9 +830,8 @@ let fichaIso = null;
 function abrir(iso) {
   fichaIso = iso;
   const info = dia(iso);
-  $('fichaTit').textContent = cap(largo(iso)) + (iso === hoy ? ' · hoy' : '');
-  const origen = info.origen === 'dia' ? 'Ajustado para este día.' : info.origen === 'semana' ? 'Semana tipo.' : '';
-  $('fichaCuerpo').innerHTML = htmlCuerpo(info) + (origen ? `<p class="origen">${origen}</p>` : '');
+  $('fichaTit').textContent = cap(largo(iso)) + (iso === hoy ? ', hoy' : '');
+  $('fichaCuerpo').innerHTML = htmlDia(info);
   if (!ficha.open) ficha.showModal();
 }
 $('fichaCerrar').addEventListener('click', () => ficha.close());
@@ -860,7 +868,7 @@ $('mesHoy').addEventListener('click', () => { mesVista = hoy.slice(0, 7); pintar
 async function refrescar() {
   const [p, d, h] = await Promise.allSettled([cargar('plan.json'), cargar('datos.json'), leerHechos()]);
   const cambioDia = hoyISO() !== hoy;
-  if (cambioDia) { hoy = hoyISO(); mesVista = hoy.slice(0, 7); }
+  if (cambioDia) { if (sel === hoy) sel = hoyISO(); hoy = hoyISO(); mesVista = hoy.slice(0, 7); }
   let cambio = cambioDia;
   if (p.status === 'fulfilled' && marca(p.value) !== marca(plan)) { plan = p.value; cambio = true; }
   if (d.status === 'fulfilled' && marca(d.value) !== marca(datos)) { datos = d.value; prepararDatos(); cambio = true; }
@@ -875,9 +883,9 @@ async function refrescar() {
   if (p.status === 'fulfilled') {
     plan = p.value;
     pintarPlan();
-    irA(location.hash === '#datos' ? 'datos' : 'plan');
+    irA(location.hash);
   } else {
-    $('dupla').innerHTML = '<p class="vacio">No he podido cargar el plan. Revisa la conexión y recarga.</p>';
+    $('dia').innerHTML = '<p class="vacio">No he podido cargar el plan. Revisa la conexión y recarga.</p>';
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && plan) refrescar().catch(() => {}); });
   setInterval(() => { if (plan) refrescar().catch(() => {}); }, 10 * 60 * 1000);

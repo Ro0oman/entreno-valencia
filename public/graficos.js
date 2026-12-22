@@ -69,7 +69,7 @@ function ejeY(svg, ticks, y, x0, x1, fmt) {
 /* Barras apiladas. datos: [{etiqueta, valores:{serie:n}, nota?}], series: [{clave, nombre, color}] */
 export function barrasApiladas(cont, { datos, series, fmtValor, fmtEje, alto = 210 }) {
   const { svg, ancho, mostrar, ocultar } = lienzo(cont, alto);
-  const m = { t: 10, r: 6, b: 26, l: 34 };
+  const m = { t: 10, r: 6, b: 38, l: 34 };
   const total = d => series.reduce((s, x) => s + (d.valores[x.clave] || 0), 0);
   const maxV = Math.max(1, ...datos.map(total));
   const ticks = marcas(0, maxV, 4);
@@ -98,8 +98,9 @@ export function barrasApiladas(cont, { datos, series, fmtValor, fmtEje, alto = 2
       }
       base = top;
     });
-    const lbl = el('text', { x: cx, y: alto - 8, 'text-anchor': 'middle', class: 'ejex' + (d.actual ? ' fuerte' : '') }, svg);
-    lbl.textContent = d.etiqueta;
+    const lbl = el('text', { x: cx, y: alto - 20, 'text-anchor': 'middle', class: 'ejex' + (d.actual ? ' fuerte' : '') }, svg);
+    // "14 dic" en dos líneas: así no se pisan en el móvil
+    d.etiqueta.split(' ').forEach((t, k) => { el('tspan', { x: cx, dy: k * 15 }, lbl).textContent = t; });
     // zona táctil: la columna entera, más grande que la barra
     const hit = el('rect', { x: m.l + banda * i, y: m.t, width: banda, height: alto - m.t - m.b, fill: 'transparent', class: 'hit' }, svg);
     const html = `<b>${esc(d.titulo || d.etiqueta)}</b>` +
@@ -145,15 +146,15 @@ export function lineas(cont, { series, fmtY, fmtX, fmtTip, alto = 200, invertir 
 
   for (const s of series) {
     const pts = s.puntos.slice().sort((a, b) => a.x - b.x);
-    if (pts.length > 1) {
+    if (pts.length > 1 && !s.sinLinea) {
       el('path', {
         d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.x).toFixed(1)},${y(p.y).toFixed(1)}`).join(' '),
-        fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+        fill: 'none', stroke: s.color, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
         'stroke-dasharray': s.guiones ? '5 4' : null
       }, svg);
     }
     if ((marcadores && !s.sinMarcas) || pts.length === 1) {
-      for (const p of pts) el('circle', { cx: x(p.x), cy: y(p.y), r: 4.5, fill: s.color, stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+      for (const p of pts) el('circle', { cx: x(p.x), cy: y(p.y), r: s.sinLinea ? 3 : 4, fill: s.color, 'fill-opacity': s.sinLinea ? 0.6 : 1 }, svg);
     }
   }
 

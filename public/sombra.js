@@ -19,6 +19,7 @@ const PALABRA = { 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'se
    Se quitan de la barra de direcciones para que el enlace que compartas no los lleve. */
 const URLP = new URLSearchParams(location.search);
 const ARCHIVO = URLP.get('p') === 'fisio' ? 'fisio.json' : 'sombra.json';
+document.documentElement.dataset.p = ARCHIVO === 'fisio.json' ? 'fisio' : 'sombra';
 const marcar = URLP.get('r') && URLP.get('d') ? { r: URLP.get('r'), d: URLP.get('d'), s: URLP.get('s') } : null;
 let marcado = false;
 if (marcar) {
@@ -48,8 +49,8 @@ async function cargar() {
 
 /* ---------- Combinaciones ---------- */
 const trozos = c => String(c).split('-').map(s => s.trim()).filter(Boolean);
-const numTxt = c => trozos(c).map(t => (t === 'pies' ? 'PIES' : t === 'esquiva' ? 'ESQ' : t)).join(' · ');
-const nombres = c => trozos(c).map(t => cfg.golpes?.[t] || (t === 'esquiva' ? 'Esquiva' : t === 'pies' ? 'Solo pies' : t)).join(' · ');
+const numTxt = c => trozos(c).map(t => (t === 'pies' ? 'Pies' : t === 'esquiva' ? 'esq' : t)).join('-');
+const nombres = c => trozos(c).map(t => cfg.golpes?.[t] || (t === 'esquiva' ? 'Esquiva' : t === 'pies' ? 'Solo pies' : t)).join(', ').replace(/, (?=\S+)(.)/g, (m, c) => ', ' + c.toLowerCase());
 const hablado = c => trozos(c).map(t => PALABRA[t] || t).join(', ');
 
 /* Un paso de sombra es { c: "1-2" }; uno de fisio, { txt: "Derecha" } */
@@ -110,7 +111,7 @@ async function bloquear() {
   if (!('wakeLock' in navigator)) { $('lock').textContent = 'Tu navegador no deja fijar la pantalla'; return; }
   try {
     lock = await navigator.wakeLock.request('screen');
-    $('lock').textContent = '☀ Pantalla fija';
+    $('lock').textContent = 'Pantalla fija';
     lock.addEventListener('release', () => { lock = null; $('lock').textContent = ''; });
   } catch { $('lock').textContent = 'No se ha podido fijar la pantalla'; }
 }
@@ -235,61 +236,62 @@ function ponerCombo(etq, c, a) {
   $('num').classList.toggle('largo', c?.c ? trozos(c.c).length > 4 : false);
   $('num').classList.toggle('palabra', !!c?.txt);
   $('nombres').textContent = c ? pequeno(c) : '';
-  $('tras').textContent = c?.tras ? `→ ${c.tras}` : '';
+  $('tras').textContent = c?.tras ? `Después, ${c.tras.charAt(0).toLowerCase()}${c.tras.slice(1)}` : '';
   $('nota').textContent = c?.nota || '';
-  $('ritmo').textContent = a ? [a.peso ? `Con ${a.peso}` : a.etq ? '' : 'Sin peso', a.ritmo].filter(Boolean).join(' · ') : '';
+  $('ritmo').textContent = a ? [a.peso ? `Con ${a.peso}` : a.etq ? '' : 'Sin peso', a.ritmo].filter(Boolean).join('. ') : '';
 }
 
-const primero = a => (a?.tempo ? { txt: a.nombre, sub: `${a.reps} repeticiones · ${a.tempo.map(([n, d]) => `${n.toLowerCase()} ${d} s`).join(', ')}`, nota: a.nota } : a?.combos?.[0]);
+const primero = a => (a?.tempo ? { txt: a.nombre, sub: `${a.reps} repeticiones: ${a.tempo.map(([n, d]) => `${n.toLowerCase()} ${d} s`).join(', ')}`, nota: a.nota } : a?.combos?.[0]);
 function pintar(quedan) {
   if (!ses) return;
   const n = ses.asaltos.length;
   const f = fases[idx];
   const estado = idx === -1 ? 'listo' : idx >= fases.length ? 'fin' : f.t;
   document.body.className = `f-${estado}` + (estado !== 'listo' && estado !== 'fin' && quedan <= 10 ? ' ultimos' : '');
-  $('sub').textContent = estado === 'listo' ? `DURACIÓN TOTAL · ${ses.cuenta || `${n} ASALTOS`}` : '';
+  $('sub').textContent = estado === 'listo' ? `En total, ${ses.cuenta || `${n} asaltos`}` : '';
   $('foco').innerHTML = ses.foco ? `Foco de hoy: <b>${esc(ses.foco)}</b>` : '';
 
   if (estado === 'listo') {
-    $('fase').textContent = ses.titulo.toUpperCase();
+    $('fase').textContent = ses.titulo;
     $('reloj').textContent = mmss(total());
     $('barra').style.width = '0';
-    ponerCombo('EMPIEZAS CON', primero(ses.asaltos[0]), ses.asaltos[0]);
+    ponerCombo('Empiezas con', primero(ses.asaltos[0]), ses.asaltos[0]);
     if (ses.detalle) $('nota').textContent = ses.detalle;
   } else if (estado === 'fin') {
-    $('fase').textContent = 'TERMINADO';
+    $('fase').textContent = 'Terminado';
     $('reloj').textContent = '0:00';
     $('barra').style.width = '100%';
     ponerCombo('', null, null);
     $('num').textContent = '✓';
-    $('nombres').textContent = `${ses.cuenta ? ses.titulo : `${n} asaltos`} · ${mmss(total())}`;
+    $('nombres').textContent = `${ses.cuenta ? ses.titulo : `${n} asaltos`}, ${mmss(total())}`;
   } else {
     $('reloj').textContent = mmss(quedan);
     $('barra').style.width = `${Math.min(100, (1 - quedan / f.dur) * 100)}%`;
     if (f.t === 'asalto') {
       const a = ses.asaltos[f.i];
-      $('fase').textContent = a.etq || `ASALTO ${f.i + 1} / ${n}`;
+      $('fase').textContent = a.etq || `Asalto ${f.i + 1} de ${n}`;
       const { k, c } = comboEn(a, f.dur - quedan);
-      ponerCombo(a.etq ? '' : a.combos.length > 1 ? `COMBINACIÓN ${k + 1} DE ${a.combos.length}` : 'COMBINACIÓN', c, a);
+      ponerCombo(a.etq ? '' : a.combos.length > 1 ? `Combinación ${k + 1} de ${a.combos.length}` : '', c, a);
     } else if (f.t === 'descanso') {
-      $('fase').textContent = f.dur <= 10 ? 'CAMBIA' : 'DESCANSO';
+      $('fase').textContent = f.dur <= 10 ? 'Cambia' : 'Descanso';
       const a = ses.asaltos[f.i + 1];
-      ponerCombo(`SIGUIENTE · ${a?.etq || `ASALTO ${f.i + 2}`}`, primero(a), a);
+      ponerCombo(`Después, ${a?.etq || `asalto ${f.i + 2}`}`, primero(a), a);
     } else {
-      $('fase').textContent = 'PREPÁRATE';
-      ponerCombo('EMPIEZAS CON', primero(ses.asaltos[0]), ses.asaltos[0]);
+      $('fase').textContent = 'Prepárate';
+      ponerCombo('Empiezas con', primero(ses.asaltos[0]), ses.asaltos[0]);
     }
   }
 
+  $('reloj').classList.toggle('cinco', $('reloj').textContent.length > 4);
   pintarHecho(estado);
   $('bCorr').hidden = !cfg.correcciones || corriendo;   // con el tiempo en marcha no estorba
-  $('bPlay').textContent = corriendo ? '❚❚ Pausa' : estado === 'listo' ? '▶ Empezar' : estado === 'fin' ? '↺ Otra vez' : '▶ Seguir';
+  $('bPlay').textContent = corriendo ? 'Pausar' : estado === 'listo' ? 'Empezar' : estado === 'fin' ? 'Otra vez' : 'Seguir';
   const asaltoAct = f?.t === 'asalto' ? f.i : f?.t === 'descanso' ? f.i + 0.5 : -1;
   $('lista').innerHTML = ses.asaltos.map((a, i) => {
     const cls = estado === 'fin' || i < asaltoAct ? 'hecho' : i === asaltoAct ? 'act' : '';
     const combos = a.tempo ? `${a.nombre} × ${a.reps}` : (a.combos || []).map(grande).join('  /  ');
     const t = mmss(a.dur) + (a.descanso && i < n - 1 ? ` + ${mmss(a.descanso)}` : '');
-    return `<li class="${cls}"><span>${i + 1}. ${esc(combos)}${a.peso ? ` · ${esc(a.peso)}` : ''}</span><span>${t}</span></li>`;
+    return `<li class="${cls}"><span>${i + 1}. ${esc(combos)}${a.peso ? `, ${esc(a.peso)}` : ''}</span><span>${t}</span></li>`;
   }).join('');
 }
 
@@ -318,7 +320,7 @@ function pintarHecho(estado) {
   // Solo al acabar, y solo si es la sesión que tocaba (no otra elegida en la lista)
   b.hidden = !(marcar && estado === 'fin' && cfg.sesiones[marcar.s] === ses);
   b.disabled = marcado;
-  b.textContent = marcado ? '✓ Hecho' : '✓ Marcar como hecho';
+  b.textContent = marcado ? 'Hecho' : 'Marcar como hecho';
 }
 $('bHecho').addEventListener('click', async () => {
   $('bHecho').disabled = true;

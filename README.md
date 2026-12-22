@@ -21,6 +21,19 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
 
 ---
 
+## Diseño
+
+Oscuro, un color por deporte (`--carrera`, `--boxeo`… en `styles.css`) y tres pestañas:
+
+- **Hoy**: cuenta atrás (al tocarla, va a Carreras), la semana en una tira y el día elegido.
+  El bloque grande es lo siguiente por hacer: primero fisio, luego la sesión y al final lo opcional.
+- **Calendario** (`#calendario`): el mes, relleno lo hecho y con borde lo previsto, y las carreras (`#carreras`).
+- **Datos** (`#datos`): Semana, Correr, Fuerza y Año. Cada tarjeta empieza por la conclusión y luego la gráfica.
+
+Desde 960 px, Hoy y Calendario se ven a la vez. No repetir el mismo dato en dos sitios.
+
+---
+
 ## `plan.json`
 
 ```jsonc
@@ -33,6 +46,7 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
   "objetivos": [                   // carreras: cuenta atrás y lista
     { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia…", "corto": "10K",
       "lugar": "…", "meta": "52-53 min", "estado": "confirmada" }
+    // "nombreCorto": "10K Valencia" → el que sale en la cuenta atrás de la pestaña Hoy
     // "sinCuenta": true → sale en la lista y el calendario, pero no en la cuenta atrás de arriba
     // "enlaces": [{ "texto": "Web oficial", "url": "https://…" }] → botones bajo la carrera (solo https)
     // "coords": [39.474, -0.364] → previsión del tiempo (Open-Meteo) a la hora de salida, desde 7 días antes
@@ -48,7 +62,7 @@ Sin base de datos y sin login. Todo el plan es un archivo: **`public/plan.json`*
   "cerrado": {                     // días con el gimnasio de boxeo cerrado (opcional)
     "titulo": "Gimnasio cerrado", "texto": "Hoy no hay boxeo.",
     "dias": ["2026-12-24", "2026-12-25"]
-  },                               // → rayado + "CERRADO" en semana y mes, y aviso arriba en la ficha del día
+  },                               // → aviso en el día y lista bajo el mes
 
   "rutinas": {                     // sesiones que se repiten, escritas una sola vez
     "isometricos": { "tipo": "fisio", "titulo": "Isométricos · talón", "resumen": "…", "detalle": "…", "bloques": [] }
@@ -87,6 +101,7 @@ que deja el día vacío). Si no, se usa la semana tipo. `nota` y `registro` se m
 | `provisional` | `true` → se pinta con borde discontinuo y no sale "Sin registro" si no hay actividad |
 | `opcional` | Con `provisional`, la etiqueta dice "Opcional" en vez de "Provisional" (p. ej. la sombra) |
 | `estado` | `"hecho"` · `"saltado"` |
+| `parado` | `true` → la empezaste y la cortaste: deja de salir como pendiente y enseña el `registro` del día al lado |
 | `dato` | Lo que salió (`"26,4 km · 1h11 · 169 ppm"`) |
 | `bloques` | Listas de ejercicios: `[{ "titulo": "Movilidad · 10 min", "items": [["Gato-vaca", "10"], "Postura del niño"] }]` |
 | `ritmo_obj` | Franja de ritmo de las series en s/km (`[305, 315]` = 5:05–5:15). La pestaña Datos compara cada serie con ella |

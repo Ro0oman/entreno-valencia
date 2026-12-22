@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T15:30:00+01:00",
+  "actualizado": "2026-12-22T15:50:00+01:00",
   "porDefecto": "tecnica-3",
   "golpes": {
     "1": "Recto izq.",
@@ -26,7 +26,7 @@
   },
   "sesiones": {
     "tecnica-3": {
-      "titulo": "Sombra · 3 asaltos",
+      "titulo": "Sombra, 3 asaltos",
       "detalle": "3 × 3 min con 1 min de descanso. Sin pesas. Lento y bien hecho: la velocidad sale sola.",
       "foco": "De perfil a 45° y rodillas flexionadas",
       "preparacion": 10,
@@ -44,7 +44,7 @@
       ]
     },
     "tecnica-4x2": {
-      "titulo": "Sombra · técnica",
+      "titulo": "Sombra, técnica",
       "detalle": "4 × 2 min con 30 s de pausa. Técnica: si acabas cansado, te has pasado.",
       "foco": "Tras el 2, la izquierda toca la mejilla antes del crochet",
       "preparacion": 10,

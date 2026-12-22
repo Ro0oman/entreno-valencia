@@ -1,15 +1,15 @@
 /* Diálogo del PIN para los checks; lo usan index.html y sombra.html */
-.dhecho{border:0;border-top:3px solid #f47230;padding:18px;width:calc(100% - 32px);max-width:360px;margin:auto;background:#fff;color:#1d2d3d;
-  font-family:"Barlow",system-ui,sans-serif;text-align:left}
-.dhecho::backdrop{background:rgba(15,26,37,.6)}
-.dhecho form{display:flex;flex-direction:column;gap:8px}
-.dhecho h2{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:600;font-size:22px;margin:0}
-.dhecho label{font-size:14px;color:#4d5a67}
-.dhecho #dhPin{height:46px;width:100%;font-size:22px;letter-spacing:.3em;padding:0 12px;border:1px solid #b9c0c7;background:#fff;color:inherit;border-radius:0}
-.dhecho .dh-rec{display:flex;align-items:center;gap:8px;min-height:36px}
-.dhecho .dh-rec input{width:18px;height:18px}
-.dhecho .dh-msg{min-height:18px;font-size:14px;color:#a33;margin:0}
+.dhecho{border:0;border-radius:18px;padding:18px;width:calc(100% - 32px);max-width:360px;margin:auto;background:#1c1f26;color:#f4f5f7;
+  font-family:Archivo,system-ui,sans-serif;text-align:left}
+.dhecho::backdrop{background:rgba(0,0,0,.65)}
+.dhecho form{display:flex;flex-direction:column;gap:10px}
+.dhecho h2{font-stretch:116%;font-weight:750;font-size:22px;line-height:1.1;margin:0}
+.dhecho label{font-size:16px}
+.dhecho #dhPin{height:52px;width:100%;font-size:22px;letter-spacing:.3em;padding:0 14px;border:2px solid #3a3f4c;border-radius:10px;background:#292d37;color:inherit}
+.dhecho .dh-rec{display:flex;align-items:center;gap:10px;min-height:44px}
+.dhecho .dh-rec input{width:20px;height:20px;accent-color:#cdb8ff}
+.dhecho .dh-msg{min-height:22px;color:#ffd447;margin:0}
 .dhecho .dh-bot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dhecho button{height:44px;font:600 16px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.04em;border:1px solid #1d2d3d;background:#fff;color:#1d2d3d;cursor:pointer}
-.dhecho .dh-si{background:#1d2d3d;color:#fff}
+.dhecho button{min-height:52px;border:0;border-radius:10px;font:700 17px Archivo,system-ui,sans-serif;background:#3a3f4c;color:#f4f5f7;cursor:pointer}
+.dhecho .dh-si{background:#f4f5f7;color:#15171c}
 .dhecho button:disabled{opacity:.5}
