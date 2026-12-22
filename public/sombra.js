@@ -282,6 +282,7 @@ function pintar(quedan) {
   }
 
   pintarHecho(estado);
+  $('bCorr').hidden = !cfg.correcciones || corriendo;   // con el tiempo en marcha no estorba
   $('bPlay').textContent = corriendo ? '❚❚ Pausa' : estado === 'listo' ? '▶ Empezar' : estado === 'fin' ? '↺ Otra vez' : '▶ Seguir';
   const asaltoAct = f?.t === 'asalto' ? f.i : f?.t === 'descanso' ? f.i + 0.5 : -1;
   $('lista').innerHTML = ses.asaltos.map((a, i) => {
@@ -290,6 +291,25 @@ function pintar(quedan) {
     const t = mmss(a.dur) + (a.descanso && i < n - 1 ? ` + ${mmss(a.descanso)}` : '');
     return `<li class="${cls}"><span>${i + 1}. ${esc(combos)}${a.peso ? ` · ${esc(a.peso)}` : ''}</span><span>${t}</span></li>`;
   }).join('');
+}
+
+/* ---------- Qué corregir: críticas del último vídeo ("correcciones" en sombra.json) ---------- */
+function montarCorrecciones() {
+  const k = cfg.correcciones;
+  if (!k) return;
+  const dia = new Date(`${k.fecha}T12:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+  const p = k.primero;
+  $('dCorr').innerHTML = `
+    <header><h2 id="corrTit">Qué corregir</h2><p>De tus vídeos del ${esc(dia)}</p></header>
+    <div class="corr-cuerpo" tabindex="0">
+      ${p ? `<section class="corr-1"><h3>Lo primero: ${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${p.ejercicio ? `<p><b>Ejercicio:</b> ${esc(p.ejercicio)}</p>` : ''}</section>` : ''}
+      ${(k.puntos || []).map(x => `<section class="corr-p"><h3>${esc(x.c)}</h3><ul>${x.haz.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}
+      ${k.bien ? `<p class="corr-pie"><b>Ya te sale bien:</b> ${esc(k.bien)}</p>` : ''}
+      ${k.antes ? `<p class="corr-pie"><b>Antes de empezar:</b> ${esc(k.antes)}</p>` : ''}
+    </div>
+    <form method="dialog"><button class="corr-ok" autofocus>Entendido</button></form>`;
+  $('bCorr').addEventListener('click', () => $('dCorr').showModal());
+  $('dCorr').addEventListener('click', e => { if (e.target === $('dCorr')) $('dCorr').close(); });   // toque fuera
 }
 
 /* ---------- Check al terminar ---------- */
@@ -329,6 +349,7 @@ $('sel').addEventListener('change', e => {
 try {
   cfg = await cargar();
   $('sel').innerHTML = Object.entries(cfg.sesiones).map(([k, s]) => `<option value="${esc(k)}">${esc(s.titulo)}</option>`).join('');
+  montarCorrecciones();
   elegir(new URLSearchParams(location.search).get('s'));
 } catch {
   $('fase').textContent = 'No he podido cargar las sesiones';

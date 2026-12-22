@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19T21:30:00+01:00",
+  "actualizado": "2026-12-22T15:30:00+01:00",
   "porDefecto": "tecnica-3",
   "golpes": {
     "1": "Recto izq.",
@@ -8,6 +8,21 @@
     "4": "Crochet der.",
     "5": "Uppercut izq.",
     "6": "Uppercut der."
+  },
+  "correcciones": {
+    "fecha": "2026-12-22",
+    "primero": {
+      "titulo": "La izquierda no baja antes del crochet",
+      "texto": "Tras el 2 se te va al pecho y muy atrás, y dejas la cara descubierta. Lánzalo desde la mejilla, corto, y párate en el centro.",
+      "ejercicio": "2 min de 1-2-3 a cámara lenta: tras el 2, la izquierda toca la mejilla, pausa de 1 s y crochet. Quita la pausa cuando salga limpio."
+    },
+    "puntos": [
+      { "c": "1", "haz": ["El puño sale primero, con el codo apuntando al suelo", "Uno o dos jabs y te mueves"] },
+      { "c": "1-2", "haz": ["La derecha sale desde el pómulo, sin bajar antes a la clavícula", "Una combinación cada 3-4 s"] },
+      { "c": "Mezcla", "haz": ["Mete también 1-2-3 y 1-2-esquiva-2, no solo 1-1-2", "En la derecha, la cabeza no pasa de la rodilla delantera"] }
+    ],
+    "bien": "Manos altas en guardia, la izquierda vuelve tras el jab, giro de cadera en la derecha y crochet con el codo doblado.",
+    "antes": "Ponte zapatillas. Si te grabas, aleja el móvil para que se vean los pies."
   },
   "sesiones": {
     "tecnica-3": {
@@ -31,7 +46,7 @@
     "tecnica-4x2": {
       "titulo": "Sombra · técnica",
       "detalle": "4 × 2 min con 30 s de pausa. Técnica: si acabas cansado, te has pasado.",
-      "foco": "La mano vuelve a la cara después de cada golpe",
+      "foco": "Tras el 2, la izquierda toca la mejilla antes del crochet",
       "preparacion": 10,
       "asaltos": [
         { "dur": 120, "descanso": 30, "ritmo": "Lento", "combos": [ { "c": "1", "tras": "Muévete 2-3 s", "nota": "Brazo recto a la barbilla, codo abajo" } ] },

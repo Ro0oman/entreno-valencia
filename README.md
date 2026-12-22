@@ -130,6 +130,10 @@ Igual que el plan, lo edita Claude desde el chat y la web coge la copia más rec
 
 En `c`, los números son golpes (`golpes`) y se pueden mezclar palabras: `esquiva`, `pies`.
 
+**Qué corregir:** el bloque opcional `correcciones` (`fecha`, `primero`, `puntos`, `bien`, `antes`)
+guarda las críticas del último vídeo. Se abren con el botón **Qué corregir** del temporizador,
+que se oculta mientras corre el tiempo. Con cada vídeo nuevo se sustituye entero.
+
 ---
 
 ## Fisio (`public/fisio.json`) y checks
