@@ -1,6 +1,19 @@
 {
- "actualizado": "2026-12-22T06:20:42+01:00",
+ "actualizado": "2026-12-23T12:08:48+01:00",
  "actividades": [
+  {
+   "id": "482631869259612261",
+   "fecha": "2026-12-22",
+   "inicio": 1797942105,
+   "fin": 1797943383,
+   "deporte": 100,
+   "tipo": "carrera",
+   "nombre": "Rodaje fácil 6 km",
+   "duracion_s": 1278,
+   "distancia_km": 3.01,
+   "ritmo_s_km": 425,
+   "fc_media": 136
+  },
   {
    "id": "482613770267427017",
    "fecha": "2026-12-21",
@@ -10890,11 +10903,39 @@
  ],
  "carga": [
   {
+   "fecha": "2026-12-23",
+   "estado": "Maintaining",
+   "corta": 54,
+   "larga": 57,
+   "ratio": 0.94
+  },
+  {
+   "fecha": "2026-12-22",
+   "estado": "Optimized",
+   "corta": 62,
+   "larga": 58,
+   "ratio": 1.06
+  },
+  {
+   "fecha": "2026-12-21",
+   "estado": "Optimized",
+   "corta": 69,
+   "larga": 59,
+   "ratio": 1.16
+  },
+  {
+   "fecha": "2026-12-20",
+   "estado": "Optimized",
+   "corta": 57,
+   "larga": 57,
+   "ratio": 1
+  },
+  {
    "fecha": "2026-12-19",
    "estado": "Optimized",
-   "corta": 63,
+   "corta": 64,
    "larga": 58,
-   "ratio": 1.08
+   "ratio": 1.1
   },
   {
    "fecha": "2026-12-18",
@@ -11178,6 +11219,14 @@
   }
  ],
  "forma": [
+  {
+   "fecha": "2026-12-23",
+   "vo2max": 52,
+   "umbral_s_km": 298,
+   "p5k_s": 1433,
+   "p10k_s": 2992,
+   "pmedia_s": 6692
+  },
   {
    "fecha": "2026-12-19",
    "vo2max": 52,
