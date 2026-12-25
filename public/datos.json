@@ -1,6 +1,18 @@
 {
- "actualizado": "2026-12-25T06:21:03+01:00",
+ "actualizado": "2026-12-25T13:32:08+01:00",
  "actividades": [
+  {
+   "id": "482701127761035367",
+   "fecha": "2026-12-24",
+   "inicio": 1798117976,
+   "fin": 1798120389,
+   "deporte": 200,
+   "tipo": "bici",
+   "duracion_s": 2413,
+   "distancia_km": 18.6,
+   "velocidad_kmh": 27.7,
+   "fc_media": 131
+  },
   {
    "id": "482660177395351852",
    "fecha": "2026-12-23",
@@ -10914,11 +10926,25 @@
  ],
  "carga": [
   {
-   "fecha": "2026-12-23",
+   "fecha": "2026-12-25",
    "estado": "Maintaining",
-   "corta": 54,
+   "corta": 49,
+   "larga": 56,
+   "ratio": 0.87
+  },
+  {
+   "fecha": "2026-12-24",
+   "estado": "Optimized",
+   "corta": 57,
    "larga": 57,
-   "ratio": 0.94
+   "ratio": 1
+  },
+  {
+   "fecha": "2026-12-23",
+   "estado": "Optimized",
+   "corta": 66,
+   "larga": 59,
+   "ratio": 1.11
   },
   {
    "fecha": "2026-12-22",
@@ -11230,6 +11256,14 @@
   }
  ],
  "forma": [
+  {
+   "fecha": "2026-12-25",
+   "vo2max": 52,
+   "umbral_s_km": 298,
+   "p5k_s": 1433,
+   "p10k_s": 2992,
+   "pmedia_s": 6692
+  },
   {
    "fecha": "2026-12-23",
    "vo2max": 52,
