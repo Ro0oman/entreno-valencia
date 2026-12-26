@@ -1,21 +1,21 @@
 {
-  "actualizado": "2026-12-22T15:50:00+01:00",
+  "actualizado": "2026-12-26T12:06:00+01:00",
   "porDefecto": "isometricos",
   "sesiones": {
     "isometricos": {
       "titulo": "Isométricos de talón",
-      "cuenta": "4 series por pierna",
+      "cuenta": "4 × 30 s por pierna",
       "detalle": "De puntillas a media altura, quieto, empujando el suelo. Dolor máximo 3/10.",
       "preparacion": 10,
       "asaltos": [
-        { "dur": 45, "descanso": 5, "etq": "Serie 1 de 4", "combos": [ { "txt": "Derecha", "nota": "Peso sobre el dedo gordo, tobillo recto" } ] },
-        { "dur": 45, "descanso": 90, "etq": "Serie 1 de 4", "combos": [ { "txt": "Izquierda", "nota": "Peso sobre el dedo gordo, tobillo recto" } ] },
-        { "dur": 45, "descanso": 5, "etq": "Serie 2 de 4", "combos": [ { "txt": "Derecha", "nota": "Empuja el suelo, sin bajar el talón" } ] },
-        { "dur": 45, "descanso": 90, "etq": "Serie 2 de 4", "combos": [ { "txt": "Izquierda", "nota": "Empuja el suelo, sin bajar el talón" } ] },
-        { "dur": 45, "descanso": 5, "etq": "Serie 3 de 4", "combos": [ { "txt": "Derecha", "nota": "Respira normal" } ] },
-        { "dur": 45, "descanso": 90, "etq": "Serie 3 de 4", "combos": [ { "txt": "Izquierda", "nota": "Respira normal" } ] },
-        { "dur": 45, "descanso": 5, "etq": "Serie 4 de 4", "combos": [ { "txt": "Derecha", "nota": "Al acabar, baja despacio" } ] },
-        { "dur": 45, "etq": "Serie 4 de 4", "combos": [ { "txt": "Izquierda", "nota": "Al acabar, baja despacio" } ] }
+        { "dur": 30, "descanso": 5, "etq": "Serie 1 de 4", "combos": [ { "txt": "Derecha", "nota": "Peso sobre el dedo gordo, tobillo recto" } ] },
+        { "dur": 30, "descanso": 90, "etq": "Serie 1 de 4", "combos": [ { "txt": "Izquierda", "nota": "Peso sobre el dedo gordo, tobillo recto" } ] },
+        { "dur": 30, "descanso": 5, "etq": "Serie 2 de 4", "combos": [ { "txt": "Derecha", "nota": "Empuja el suelo, sin bajar el talón" } ] },
+        { "dur": 30, "descanso": 90, "etq": "Serie 2 de 4", "combos": [ { "txt": "Izquierda", "nota": "Empuja el suelo, sin bajar el talón" } ] },
+        { "dur": 30, "descanso": 5, "etq": "Serie 3 de 4", "combos": [ { "txt": "Derecha", "nota": "Respira normal" } ] },
+        { "dur": 30, "descanso": 90, "etq": "Serie 3 de 4", "combos": [ { "txt": "Izquierda", "nota": "Respira normal" } ] },
+        { "dur": 30, "descanso": 5, "etq": "Serie 4 de 4", "combos": [ { "txt": "Derecha", "nota": "Al acabar, baja despacio" } ] },
+        { "dur": 30, "etq": "Serie 4 de 4", "combos": [ { "txt": "Izquierda", "nota": "Al acabar, baja despacio" } ] }
       ]
     },
     "aquiles": {

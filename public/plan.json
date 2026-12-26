@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T15:50:00+01:00",
+  "actualizado": "2026-12-26T12:06:00+01:00",
 
   "aviso": "Isométricos del talón cada día, y a correr poco a poco desde el 3 de enero. Ignora las carreras y el test FTP que quedan en el COROS.",
 
@@ -22,7 +22,7 @@
       "calendario": false,
       "tipo": "fisio",
       "titulo": "Isométricos de talón",
-      "resumen": "4 × 30-45 s por pierna, 90 s de descanso. Unos 11 min, antes de entrenar.",
+      "resumen": "4 × 30 s por pierna, 90 s de descanso. Unos 9 min, antes de entrenar.",
       "detalle": "El isométrico de gemelo del protocolo de tu fisio (Hevy, Fuerza B). Esfuerzo alto pero aguantable: dolor máximo 3/10, y al día siguiente el talón no puede estar peor. Si duele al apretar los lados del hueso del talón, o en reposo o de noche, no los hagas y llama al fisio.",
       "bloques": [
         {
