@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26T12:06:00+01:00",
+  "actualizado": "2026-12-27T15:29:36+01:00",
 
   "aviso": "Isométricos del talón cada día, y a correr poco a poco desde el 3 de enero. Ignora las carreras y el test FTP que quedan en el COROS.",
 
@@ -231,7 +231,8 @@
         {"tipo": "objetivo", "titulo": "Sant Silvestre de la Il·lusió", "corto": "S. Silv.", "hora": "20:00", "detalle": "No la corras. Si andar no molesta, puedes hacerla andando; si no, de público."},
         {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos de talón", "rutina": "isometricos"}
-      ]
+      ],
+      "registro": "Primer sparring, con un amigo. El pulsómetro quedó lejos y midió mal: ese pulso no vale."
     },
 
     "2026-12-28": {
