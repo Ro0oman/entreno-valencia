@@ -1,6 +1,30 @@
 {
- "actualizado": "2026-12-27T15:29:36+01:00",
+ "actualizado": "2026-12-28T06:21:19+01:00",
  "actividades": [
+  {
+   "id": "482754202282524674",
+   "fecha": "2026-12-27",
+   "inicio": 1798398044,
+   "fin": 1798399527,
+   "deporte": 100,
+   "tipo": "carrera",
+   "duracion_s": 1484,
+   "distancia_km": 4.49,
+   "ritmo_s_km": 330,
+   "fc_media": 168
+  },
+  {
+   "id": "482750623226298770",
+   "fecha": "2026-12-27",
+   "inicio": 1798382401,
+   "fin": 1798386197,
+   "deporte": 900,
+   "tipo": "paseo",
+   "duracion_s": 3795,
+   "distancia_km": 4,
+   "ritmo_s_km": 948,
+   "fc_media": 93
+  },
   {
    "id": "482746864593043556",
    "fecha": "2026-12-27",
@@ -10949,6 +10973,20 @@
  ],
  "carga": [
   {
+   "fecha": "2026-12-28",
+   "estado": "Maintaining",
+   "corta": 50,
+   "larga": 56,
+   "ratio": 0.89
+  },
+  {
+   "fecha": "2026-12-27",
+   "estado": "Optimized",
+   "corta": 59,
+   "larga": 58,
+   "ratio": 1.01
+  },
+  {
    "fecha": "2026-12-26",
    "estado": "Maintaining",
    "corta": 51,
@@ -11286,6 +11324,14 @@
   }
  ],
  "forma": [
+  {
+   "fecha": "2026-12-28",
+   "vo2max": 52,
+   "umbral_s_km": 298,
+   "p5k_s": 1433,
+   "p10k_s": 2992,
+   "pmedia_s": 6692
+  },
   {
    "fecha": "2026-12-26",
    "vo2max": 52,
