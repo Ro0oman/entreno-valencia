@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T15:29:36+01:00",
+  "actualizado": "2026-12-30T12:57:06+01:00",
 
   "aviso": "Isométricos del talón cada día, y a correr poco a poco desde el 3 de enero. Ignora las carreras y el test FTP que quedan en el COROS.",
 
@@ -14,7 +14,8 @@
 
   "objetivos": [
     { "fecha": "2026-12-27", "hora": "20:00", "nombre": "Sant Silvestre de la Il·lusió (Alaquàs)", "corto": "S. Silv.", "lugar": "Plaça de la Constitució, junto al Castell", "coords": [39.4563, -0.4612], "meta": "Andando o de público", "estado": "no competitiva", "nota": "Inscripción online hasta el 26. Dorsal del 15 al 26 en Atmosfera Sport Alaquàs, en horario comercial (el 26, hasta las 13:00), o el 27 de 17 a 19 h en la salida. Lleva el justificante. Sin dorsal no cuentas como inscrito.", "sinCuenta": true, "enlaces": [{ "texto": "Información e inscripción", "url": "https://www.alaquas.org/citas_espacios/informacio.asp?id_es=216" }] },
-    { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia Ibercaja by Kiprun", "nombreCorto": "10K Valencia", "corto": "10K", "lugar": "Paseo de la Alameda", "meta": "Sin marca: solo si el talón está bien", "coords": [39.474, -0.364], "estado": "confirmada", "enlaces": [{ "texto": "Web oficial", "url": "https://10kvalencia.com/" }, { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }] }
+    { "fecha": "2027-01-10", "hora": "09:30", "nombre": "10K Valencia Ibercaja by Kiprun", "nombreCorto": "10K Valencia", "corto": "10K", "lugar": "Paseo de la Alameda", "meta": "Sin marca: solo si el talón está bien", "coords": [39.474, -0.364], "estado": "confirmada", "enlaces": [{ "texto": "Web oficial", "url": "https://10kvalencia.com/" }, { "texto": "Zona privada de tu inscripción", "url": "https://registration.10kvalencia.com/sport-event/10k-valencia-ibercaja-by-kiprun-2027/private-zone/login" }] },
+    { "fecha": "2027-10-03", "nombre": "Media Maratón del Kaki", "nombreCorto": "Media del Kaki", "corto": "Media", "lugar": "L'Alcúdia", "estado": "por decidir", "sinCuenta": true, "nota": "Fecha sin confirmar: los dos últimos años fue el primer domingo de octubre. Mirar inscripciones el 14 de junio.", "enlaces": [{ "texto": "Sportmaniacs, carreras en Valencia", "url": "https://sportmaniacs.com/es/races/search/valencia" }, { "texto": "H&J Crono, edición 2026", "url": "https://www.hj-crono.es/eventos/xi-mitja-marato-del-kaki-l-alcudia" }] }
   ],
 
   "rutinas": {
@@ -358,6 +359,16 @@
     "2027-01-12": {
       "sesiones": [
         { "tipo": "carrera", "titulo": "Rodaje muy suave", "detalle": "20-30 min para soltar piernas.", "pulso": "145-162" }
+      ]
+    },
+
+    "2027-06-14": {
+      "nota": "Mira si ya han abierto las inscripciones de la Media del Kaki. Los enlaces están en Carreras."
+    },
+
+    "2027-10-03": {
+      "sesiones": [
+        { "tipo": "objetivo", "titulo": "Media Maratón del Kaki", "corto": "Media", "provisional": true, "detalle": "L'Alcúdia. Fecha sin confirmar." }
       ]
     }
   }
