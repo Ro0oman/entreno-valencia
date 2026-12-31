@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T11:06:50+01:00",
+  "actualizado": "2026-12-31T11:11:04+01:00",
 
   "aviso": "Isométricos del talón cada día. En boxeo, sin comba ni saltos hasta el 10K.",
 
@@ -49,21 +49,22 @@
     "aquiles": { "timer": "aquiles",
       "tipo": "fisio",
       "titulo": "Aquiles, elevaciones lentas",
-      "resumen": "De pie 3 × 10 (3 s arriba, 1 s, 4 s abajo) y sentado 4 × 12 (3 s arriba, 3 s abajo). Unos 15 min, después de los isométricos.",
-      "detalle": "Del protocolo de tu fisio (Hevy, Fuerza B), con 2 min de descanso entre series. Dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si duele justo donde el tendón se une al hueso del talón, las de pie hazlas en el suelo, sin bajar el talón por debajo del pie.",
+      "resumen": "3 × 10 con las piernas rectas (3 s arriba, 1 s, 4 s abajo) y 3 × 12 con las rodillas dobladas (3 s arriba, 3 s abajo). Unos 17 min, después de los isométricos.",
+      "detalle": "Las de piernas rectas son del protocolo de tu fisio (Hevy, Fuerza B), con 2 min de descanso. Las de rodillas dobladas sustituyen al gemelo sentado, que pedía máquina o discos, y trabajan el mismo músculo (sóleo). Dolor máximo 3/10 y que al día siguiente el talón no esté peor. Si duele justo donde el tendón se une al hueso del talón, hazlas todas en el suelo, sin bajar el talón por debajo del pie.",
       "bloques": [
         {
-          "titulo": "De pie",
+          "titulo": "Piernas rectas",
           "items": [
             "En el escalón, con una mano en la pared para el equilibrio",
             "Con las dos piernas; si va fácil y sin dolor, a una pierna (las dos)"
           ]
         },
         {
-          "titulo": "Sentado",
+          "titulo": "Rodillas dobladas",
           "items": [
-            "En el banco, pies planos y rodillas a 90°",
-            "Disco o mancuerna sobre las rodillas: 10 kg la 1ª serie, 20 kg las demás"
+            "De pie en el suelo, manos en la pared, sin discos",
+            "Dobla un poco las rodillas y no las estires al subir",
+            "Con las dos piernas; a una cuando salga fácil y sin dolor"
           ]
         }
       ]

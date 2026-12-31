@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26T12:06:00+01:00",
+  "actualizado": "2026-12-31T11:11:04+01:00",
   "porDefecto": "isometricos",
   "sesiones": {
     "isometricos": {
@@ -20,17 +20,16 @@
     },
     "aquiles": {
       "titulo": "Aquiles, elevaciones lentas",
-      "cuenta": "3 de pie + 4 sentado",
+      "cuenta": "3 rectas + 3 dobladas",
       "detalle": "Sigue la voz: sube, aguanta y baja. Dolor máximo 3/10.",
       "preparacion": 10,
       "asaltos": [
-        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "De pie 1 de 3", "nombre": "De pie", "nota": "Una mano en la pared" },
-        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "De pie 2 de 3", "nombre": "De pie", "nota": "Una mano en la pared" },
-        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "De pie 3 de 3", "nombre": "De pie", "nota": "Una mano en la pared" },
-        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 120, "etq": "Sentado 1 de 4", "nombre": "Sentado", "peso": "10 kg", "nota": "Pies planos, rodillas a 90°" },
-        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 120, "etq": "Sentado 2 de 4", "nombre": "Sentado", "peso": "20 kg", "nota": "Pies planos, rodillas a 90°" },
-        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 120, "etq": "Sentado 3 de 4", "nombre": "Sentado", "peso": "20 kg", "nota": "Pies planos, rodillas a 90°" },
-        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "etq": "Sentado 4 de 4", "nombre": "Sentado", "peso": "20 kg", "nota": "Pies planos, rodillas a 90°" }
+        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "Piernas rectas 1 de 3", "nombre": "Piernas rectas", "nota": "Una mano en la pared" },
+        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "Piernas rectas 2 de 3", "nombre": "Piernas rectas", "nota": "Una mano en la pared" },
+        { "reps": 10, "tempo": [["Sube", 3], ["Aguanta", 1], ["Baja", 4]], "descanso": 120, "etq": "Piernas rectas 3 de 3", "nombre": "Piernas rectas", "nota": "Una mano en la pared" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 90, "etq": "Rodillas dobladas 1 de 3", "nombre": "Rodillas dobladas", "nota": "Manos en la pared, sin estirarlas al subir" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "descanso": 90, "etq": "Rodillas dobladas 2 de 3", "nombre": "Rodillas dobladas", "nota": "Manos en la pared, sin estirarlas al subir" },
+        { "reps": 12, "tempo": [["Sube", 3], ["Baja", 3]], "etq": "Rodillas dobladas 3 de 3", "nombre": "Rodillas dobladas", "nota": "Manos en la pared, sin estirarlas al subir" }
       ]
     }
   }
