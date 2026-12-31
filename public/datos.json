@@ -1,6 +1,17 @@
 {
- "actualizado": "2026-12-30T12:37:28+01:00",
+ "actualizado": "2026-12-31T06:20:50+01:00",
  "actividades": [
+  {
+   "id": "482822490914062438",
+   "fecha": "2026-12-30",
+   "inicio": 1798649165,
+   "fin": 1798653925,
+   "deporte": 906,
+   "tipo": "boxeo",
+   "nombre": "Boxeo",
+   "duracion_s": 4760,
+   "fc_media": 137
+  },
   {
    "id": "482793873821696000",
    "fecha": "2026-12-29",
@@ -11008,11 +11019,18 @@
  ],
  "carga": [
   {
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-31",
    "estado": "Maintaining",
-   "corta": 48,
-   "larga": 56,
-   "ratio": 0.85
+   "corta": 52,
+   "larga": 57,
+   "ratio": 0.91
+  },
+  {
+   "fecha": "2026-12-30",
+   "estado": "Optimized",
+   "corta": 61,
+   "larga": 58,
+   "ratio": 1.05
   },
   {
    "fecha": "2026-12-29",
@@ -11373,6 +11391,14 @@
   }
  ],
  "forma": [
+  {
+   "fecha": "2026-12-31",
+   "vo2max": 52,
+   "umbral_s_km": 298,
+   "p5k_s": 1433,
+   "p10k_s": 2992,
+   "pmedia_s": 6692
+  },
   {
    "fecha": "2026-12-30",
    "vo2max": 52,
