@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T11:11:04+01:00",
+  "actualizado": "2026-12-31T11:17:45+01:00",
 
   "aviso": "Isométricos del talón cada día. En boxeo, sin comba ni saltos hasta el 10K.",
 
@@ -370,16 +370,15 @@
 
     "2027-01-08": {
       "sesiones": [
-        {"tipo": "descanso", "titulo": "Descanso y recoger el dorsal", "detalle": "Viernes de 9 a 21 h, con el DNI, en Feria Valencia, pabellón 6 bis (entrada por Foro Norte). Sin boxeo: el domingo es el 10K. Solo los isométricos."},
-        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
+        {"tipo": "boxeo", "titulo": "Boxeo", "detalle": "Por la mañana. Sin comba, botes ni saltos."},
+        {"tipo": "otro", "titulo": "Recoger el dorsal", "detalle": "Por la tarde, hasta las 21 h y con el DNI: Feria Valencia, pabellón 6 bis (entrada por Foro Norte)."},
         {"tipo": "fisio", "titulo": "Isométricos de talón", "rutina": "isometricos"}
       ]
     },
 
     "2027-01-09": {
       "sesiones": [
-        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Sin boxeo: mañana es el 10K. Paseo corto si te apetece y los isométricos."},
-        {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
+        {"tipo": "boxeo", "titulo": "Boxeo", "hora": "09:30", "detalle": "Sin comba, botes ni saltos. Mañana es el 10K."},
         {"tipo": "fisio", "titulo": "Isométricos de talón", "rutina": "isometricos"}
       ]
     },
