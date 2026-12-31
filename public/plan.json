@@ -1,11 +1,11 @@
 {
-  "actualizado": "2026-12-31T11:17:45+01:00",
+  "actualizado": "2026-12-31T14:11:44+01:00",
 
   "aviso": "Isométricos del talón cada día. En boxeo, sin comba ni saltos hasta el 10K.",
 
   "inicio": "2026-12-09",
 
-  "cerrado": { "titulo": "Gimnasio cerrado", "texto": "Hoy no hay boxeo.", "dias": ["2026-12-19", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-06"] },
+  "cerrado": { "titulo": "Gimnasio cerrado", "texto": "Hoy no hay clase.", "dias": ["2026-12-19", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-06"] },
 
   "marcas": [
     { "prueba": "10K", "tiempo_s": 3079, "fecha": "2026-04-12" },
@@ -307,12 +307,27 @@
         {"tipo": "otro", "titulo": "Sombra, técnica", "rutina": "sombra-tecnica"},
         {"tipo": "fisio", "titulo": "Isométricos de talón", "rutina": "isometricos"}
       ],
-      "nota": "Cambiado con el viernes: hoy pierna, mañana descanso. Es la última fuerza antes del 10K."
+      "nota": "Es la última fuerza antes del 10K."
     },
 
     "2027-01-01": {
       "sesiones": [
-        {"tipo": "descanso", "titulo": "Descanso", "detalle": "Año Nuevo. Libre, salvo los isométricos."},
+        {
+          "tipo": "bici",
+          "titulo": "Rodillo, 50 min",
+          "detalle": "Cardio sin impacto: tú entrenas y el talón descansa. Si vas entero, alarga hasta 60 min. Si el talón molesta pedaleando, baja vatios.",
+          "bloques": [
+            {
+              "titulo": "Cómo va",
+              "items": [
+                ["Calentar suave", "10 min"],
+                ["A 125-140 ppm y 85-90 rpm", "4 × 8 min"],
+                ["Tras cada bloque, a 100 rpm sin subir vatios", "1 min"],
+                ["Soltar piernas", "4 min"]
+              ]
+            }
+          ]
+        },
         {"tipo": "otro", "titulo": "Sombra suave", "rutina": "sombra-suave"},
         {"tipo": "fisio", "titulo": "Isométricos de talón", "rutina": "isometricos"}
       ]
@@ -320,10 +335,10 @@
 
     "2027-01-02": {
       "sesiones": [
-        {"tipo": "otro", "titulo": "Sombra con mancuernas", "rutina": "sombra-mancuernas"},
+        {"tipo": "boxeo", "titulo": "Sparring, 6 asaltos", "detalle": "Con un amigo. Casco, bucal y sin botar. Hoy, nada más: aquí ya le das caña al corazón."},
         {"tipo": "fisio", "titulo": "Isométricos de talón", "rutina": "isometricos"}
       ],
-      "nota": "Día suave: mañana corres."
+      "nota": "Mañana corres solo si el talón amanece como siempre."
     },
 
     "2027-01-03": {
