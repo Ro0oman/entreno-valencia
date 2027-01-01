@@ -1,6 +1,17 @@
 {
- "actualizado": "2026-12-31T06:20:50+01:00",
+ "actualizado": "2027-01-01T06:21:06+01:00",
  "actividades": [
+  {
+   "id": "482839262767644972",
+   "fecha": "2026-12-31",
+   "inicio": 1798713509,
+   "fin": 1798716408,
+   "deporte": 400,
+   "tipo": "fuerza",
+   "nombre": "Cardio Gym",
+   "duracion_s": 2899,
+   "fc_media": 94
+  },
   {
    "id": "482822490914062438",
    "fecha": "2026-12-30",
@@ -3617,6 +3628,60 @@
   }
  ],
  "hevy": [
+  {
+   "id": "39f88aca-3a28-4fb8-8238-373ab0ec6a23",
+   "fecha": "2026-12-31",
+   "inicio": 1798713267,
+   "fin": 1798716390,
+   "titulo": "Pierna · bloque 10K (35 min)",
+   "ejercicios": 6,
+   "series": 17,
+   "volumen_kg": 1488,
+   "detalle": [
+    {
+     "nombre": "Elevación de Talones de Pie en Escalón",
+     "plantilla": "e4d2e5e1-95b1-4d74-94a1-20baa70c05eb",
+     "series": 3,
+     "reps": 30
+    },
+    {
+     "nombre": "Spanish Squat con Banda Elástica (ISOMETRICO)",
+     "plantilla": "05bcbe31-33f3-4474-bd8f-1436836508c5",
+     "series": 3,
+     "seg": 122
+    },
+    {
+     "nombre": "Sentadilla (Barra)",
+     "plantilla": "D04AC939",
+     "series": 3,
+     "kg": 32,
+     "reps_kg": 6,
+     "reps": 18
+    },
+    {
+     "nombre": "Peso Muerto Rumano (Barra)",
+     "plantilla": "2B4B7310",
+     "series": 3,
+     "kg": 30,
+     "reps_kg": 8,
+     "reps": 24
+    },
+    {
+     "nombre": "Sentadilla Búlgara (Mancuerna)",
+     "plantilla": "B5D3A742",
+     "series": 2,
+     "kg": 12,
+     "reps_kg": 8,
+     "reps": 16
+    },
+    {
+     "nombre": "Plancha",
+     "plantilla": "C6C9B8A0",
+     "series": 3,
+     "seg": 117
+    }
+   ]
+  },
   {
    "id": "ba6b8a05-ac1a-4222-96c2-8cb5dbc9af65",
    "fecha": "2026-12-15",
